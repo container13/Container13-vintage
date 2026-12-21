@@ -288,7 +288,7 @@
     "security": "No Alpaca calls, no Worker change, no Gen8-16 rerun; Gen17 DRAFT_ONLY PIT_UNVERIFIED trade/forward off"
   },
   "gen17PitReplayDraft20261221": {
-    "status": "DRAFT_ONLY_LOCAL_SYNTHETIC_PASS_PIT_UNVERIFIED",
+    "status": "DRAFT_ONLY_CI_SYNTHETIC_PASS_PIT_UNVERIFIED",
     "branch": "lina-gen17-pit-replay-draft-20261221",
     "baseCommit": "d17e113dc2201e8db7b9be474cdf344597bb6aec",
     "productionVersion": "V0.4.50",
@@ -298,7 +298,10 @@
       "new": 12,
       "total": 43,
       "passed": 43,
-      "githubCi": "UNVERIFIED"
+      "githubCi": "PASS",
+      "githubRun": 50826445708,
+      "githubJob": 156862167617,
+      "testedCommit": "e97c1fc4bac13847a836606c56654ccd0476c785"
     },
     "sourceEvidence": {
       "frozenSource": "5ac082c346db53fabccb9ab5009bb99527f764e1",
