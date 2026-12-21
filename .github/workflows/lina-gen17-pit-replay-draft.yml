@@ -1,0 +1,21 @@
+name: Lina Gen17 PIT replay draft (offline)
+on:
+  push:
+    branches: [lina-gen17-pit-replay-draft-20261221]
+    paths:
+      - 'linasopti/ci-corporate-actions/pit_replay_contract.DRAFT*.mjs'
+      - '.github/workflows/lina-gen17-pit-replay-draft.yml'
+permissions:
+  contents: read
+jobs:
+  offline:
+    if: github.ref == 'refs/heads/lina-gen17-pit-replay-draft-20261221'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Run existing lineage and draft PIT replay regression
+        run: node --test linasopti/ci-corporate-actions/revision_lineage.test.mjs linasopti/ci-corporate-actions/lineage_sse_reader.test.mjs linasopti/ci-corporate-actions/pit_replay_contract.DRAFT.test.mjs
