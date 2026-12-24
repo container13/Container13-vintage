@@ -162,3 +162,27 @@ Sökindexets ordträffar bevisar enbart att orden förekommer på samma sida, in
 
 ### Kontroll av köpebrevet 1956 inför jämförelse med 1944
 Återgranskning av den tillhandahållna akt 56:476, PDF Riksarkivet(2), s. 3–4. Köpeskillingen för Västtjärn 1:3 är 24 000 kr, med ytterligare 8 000 kr för kreatur och lös egendom. I uppräkningen står 5 kor, 1 häst, 1 kviga och 2 grisar samt ett antal kör- och jordbruksredskap. Köpebrevet anger livstids nyttjanderätt för Axel och Anna till rum och kök i mangårdsbyggnadens västra del på nedre våningen, ett rum på övervåningen samt tillgång till källare och vedbod. Dessa uppgifter ger en konkret jämförelsepunkt med jordbruksräkningen 1944. Ingen tidigare lagfartsakt för Axel eller andra fastigheter har identifierats i själva 1956 års köpebrev. Privata dokumentbilder och beställaruppgifter har inte publicerats.
+
+
+## Västtjärs nya primärkällor – 1869–1954
+
+### Avsöndring 21-NJU-AVS306, registrerad som Västtjär 1:5
+[Originalakt, 10 bilder](https://historiskakartor.lantmateriet.se/hk/viewer/internal/21-nju-avs306/0002vhjd/lm21/REG/21-nju-avs306/Avs%C3%B6ndring). Hela akten har hämtats och lästs. Bild 2 är registeromslaget 1:5. Bild 4 (original s. 2) hänvisar till 1775 års karta och beskrivning som grund för avgäldsberäkningen av jord från nr sub 1 (två öresland). Bilder 6–7 (s. 4–5) är Stefan Olofssons ansökan, Njutånger 27 januari 1872. Han önskar avgäld och att jordlägenheten läggs till sitt hemman nr 1. Bild 8–10 (s. 6–8) återger utdrag nr 53 ur lagfartsprotokollet vid Enångers tingslags hösteting på Njutångers gästgivaregård 30 september 1871, samt köpebrev av samma datum. Per Persson (signaturnamnet ser ut som Peter Petersson) sålde till Stefan Olofsson och hustrun Brita Persdotter en kilformad jordvidd ur Gammelgårdsägan av nr sub 1, 666 kvadratalnar (111 alnars längd och tolv alnars bredd i södra änden); priset läses som 75 riksdaler riksmynt. Bild 9 hänvisar uttryckligen till häradsrättens fastebrev **1 mars 1869** efter Per Persson och Brita Lena Persdotter, två öresland i Västtjär nr sub 1. Sök detta fastebrev och dess förvärvsgrund i Enångers tingslags arkiv. Det är inte styrkt att sub 1 var identisk med dagens 1:3; släktskap med Axel/Jonas ej belagt. Avsöndringens registerbeteckning är 1:5.
+
+### Alfabetiska originalregistret, 21-NJU-ALFV
+[Original, bild 20–21](https://historiskakartor.lantmateriet.se/hk/viewer/internal/21-nju-alfv/0005hkwe/lm21/REG/21-nju-alfv/Alfabetiska%20registret) visar ett antal förrättningar för Västtjär nr 1. Följande fyra akter omfattar uttryckligen 1:3 enligt registerkolumnen:
+- **21-NJU-74:** laga skifte 1886–1892, fastställt 4 april 1895. Även register 1:2, 1:7–1:9 och 1:10 syns i kolumnen. Sök Jonas Jonsson i förrättningsprotokoll och delägarförteckning.
+- **21-NJU-711:** gränsbestämning 1946–1947, fastställd 10 mars 1949, däribland 1:3.
+- **21-NJU-737:** enskild vägdelning 1943–1949, fastställd 4 februari 1950, däribland 1:3.
+- **21-NJU-861:** enskild vägdelning, vägar inom byn, 1953–1954, 1:3 anges. Ingen fastställelsedag i kolumnen. Särskilt intressant precis före överlåtelsen 1956.
+Registerbild 21 anger dessutom 1147 fastighetsreglering 1973 (1:3, R73-03-15) och 1157 avstyckning 1973 (1:3, 1:17, R73-10-11). Senare spår, inte granskade akter.
+Registerbild 20 bekräftar även 1817 års delning av öar och holmar fastställd **5 november 1818**, akt 30, omfattande 1:2–1:4. Den öppna karttjänsten ger inga träffar på exakt 21-NJU-74, vilket förklaras av att akter efter 1875 inte visas där enligt [Lantmäteriet](https://www.lantmateriet.se/sv/kartor/vara-karttjanster/Historiska-kartor/). [Förrättningsakter](https://www.lantmateriet.se/sv/fastighet-och-mark/information-om-fastigheter/Forrattningsakter/) beskriver möjligheten via Min fastighet eller kundcenter. Ägarnamn och eventuella underskrifter i 1895, 1949, 1950 och 1953–1954 års akter ska ännu inte anses verifierade. 21-NJU-35 söktes fram som referensakt, men titelbladet gäller Nickora laga skifte 1840 (sökresultatet anger 1825); inte ett direkt belägg för ägarkedjan på 1:3.
+
+Sju nya arkivbilder sparade från två originalakter (PDF-renderingar, ej förändrade i sak):
+- [Västtjär nr 1 · förrättningsregister, bild 20](kallor/21-nju-alfv/p-20.jpg)
+- [Västtjär nr 1 · förrättningsregister, bild 21](kallor/21-nju-alfv/p-21.jpg)
+- [Västtjär 1:5 · aktens försättsblad, bild 2](kallor/21-nju-avs306/p-02.jpg)
+- [Hänvisning till 1775 års karta, bild 4](kallor/21-nju-avs306/p-04.jpg)
+- [Stefan Olofssons ansökan, bild 7](kallor/21-nju-avs306/p-07.jpg)
+- [Köpebrev och uppbud 30 september 1871, bild 8](kallor/21-nju-avs306/p-08.jpg)
+- [Fastebrev 1 mars 1869 – hänvisning, bild 9](kallor/21-nju-avs306/p-09.jpg)
