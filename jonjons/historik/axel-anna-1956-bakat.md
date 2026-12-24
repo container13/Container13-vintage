@@ -208,3 +208,19 @@ Sex sparade bilder (rendering av original-PDF, två detaljutsnitt):
 Riksarkivet, Njutångers kyrkoarkiv AI:2 (1737–1789), [bild 573, s. 1095](https://sok.riksarkivet.se/bildvisning/C0031779_00573). Under Westtjär nr 1 anges Mårten Pehrsson (1759, 30 år), hans far Pehr Mårtensson (1734, 55 år) och Cecilia Olofsdotter (1723, 66 år); därefter Olof Andersson (1770, 19 år) med fadern Anders Olofsson (1731, 58 år) och Karin Matsdotter (1732, 57 år, namnform preliminär); därefter Jon Olofsson (1737, 52 år), Margta Ericsdotter (1734, 55 år), söner Olof (1770, 19 år) och Eric (1774, 15 år). Under nr 2 står drängen Eric Jonsson (1769, 20 år). Detta är en annan person och ett relevant alternativ när 1817 års innehavare ska identifieras. Västtjärs tre hemmansgrenar är väl dokumenterade, men Eric 1817 får inte likställas med sonen Erik 1774 utan kontroll i AI:3 (1781–1794), AI:4 (1795–1803), AI:6 (1812–1818) och överlåtelsehandlingar. Båda männen ska följas. Högupplöst bildnedladdning gav inget avslutat resultat; två verifierade, oretruscherade skärmbilder av källvisningen har sparats.
 - [1789 · Västtjärs tre hemmansgrenar](bilder/jonjons-1789-husforhor.jpg)
 - [1789 · Jon Olofsson och sonen Eric](bilder/jonjons-1789-husforhor-detalj.jpg)
+
+
+## Kvavtjär nr 2 och Redsjö nr 2 – registerspår
+
+[Lantmäteriet 21-NJU-ALFK](https://historiskakartor.lantmateriet.se/hk/viewer/internal/21-nju-alfk/0005hkw6/lm21/REG/21-nju-alfk/Alfabetiska%20registret), registerbilder 4, 5, 8–9. 21-NJU-48 är redan granskad: Erik Jonsson (2:2) och Fredrik Dahné (2:3) i laga skiftet 1861–1865, fastställt 9 augusti 1866. Registerbild 8: 109 återkallad hemmansklyvning 1918 och 116 rågångsutstakning 1921, Kvavtjär nr 2. Registerbild 5: 794 enskild vägdelning i Kvavtjärs by 1944–1953; tre kartor, en handlingsdel. Registerbild 9: 979 utomplansbestämmelser 1963–1964 (2:2 och 2:3), 1007 enskild vägdelning 1963–1965, 1023 ägoutbyte 1965–1966 (2:3 och 2:7), 1159 fastighetsreglering och fastighetsbestämning 1973. Förvärven efter Erik Jonsson och Fredrik Dahné är ännu inte utredda. Särskilt de tre akterna 109, 116 och 794 bör beställas för att identifiera historiska delägare.
+
+[Lantmäteriet 21-NIA-ALFR](https://historiskakartor.lantmateriet.se/hk/viewer/internal/21-nia-alfr/0005hkvu/lm21/REG/21-nia-alfr/Alfabetiska%20registret), registerbild 4: Redsjö nr 2, hänvisning till Njutånger akt 979, utomplansbestämmelser verkställda 1963, fastställda 16 mars 1964. Beteckningskolumnen läses som 2:2–2:26; intervallet omfattar 2:9 och 2:11. Detta fastställer inte deras exakta bildningsdatum eller ägare. Nästa post rör 2:14 och 2:20, fastighetsreglering 1975–1976. Redsjö 2:11:s lagfart och bildningsakt behövs för att bedöma eventuell överlåtelse 1956. Västtjär 1:3 är separat beteckning. Inget belägg för ett gemensamt förvärv i det granskade registret.
+
+Fem sparade bilder (renderade från original-PDF, ej retuscherade):
+- [Kvavtjärs by – äldre förrättningar](kallor/21-nju-alfk/p-04.jpg)
+- [Kvavtjärs by – vägdelning 1944–1953](kallor/21-nju-alfk/p-05.jpg)
+- [Kvavtjär nr 2 – 1866, 1918 och 1921](kallor/21-nju-alfk/p-08.jpg)
+- [Kvavtjär nr 2 – senare förändringar](kallor/21-nju-alfk/p-09.jpg)
+- [Redsjö nr 2 – register 1963–1976](kallor/21-nia-alfr/p-04.jpg)
+
+Riksarkivets katalog åtkomlighetskontroll hindrade kompletterande husförhörsforskning 1789–1817. Identiteten på Eric Jonsson 1817 förblir öppen; inga nyverifierade släktled har lagts till.
