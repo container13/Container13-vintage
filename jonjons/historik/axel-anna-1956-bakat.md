@@ -236,3 +236,12 @@ Den tidigare åtkomstspärren löstes genom användarens manuella hjälp. Komple
   - [Helbild](bilder/jonjons-1812-1818-eric-hel.jpg) · [Detalj](bilder/jonjons-1812-1818-eric-detalj.jpg)
 
 **Verifierat:** Eric född 1774 är son till Jon Olofsson och står därefter som bonde i Västtjär nr 1. Jon är antecknad som död 1811. **Slutsats med starkt källstöd:** Eric på 1817 års Bergönkarta är sannolikt samme man; de senare registerbeteckningarna för lott P knyter gårdsgrenen till 1:3. Äganderättens förvärvsgrund, drängen Eric född 1769 och släktkedjan efter 1818 återstår. Exakta datum kontrolleras i vigsel- och dödböcker. Bilderna är oretruscherade skärmbilder, inte nedladdade högupplösta original.
+
+
+## 1818–1956: nytt sekundärkällespår i Njutångers släktregister
+
+- [4V12, utdrag återgivet i artikeln om sågen vid Ljustjärn](https://dellenportalen.se/enanger/sagen-vid-ljustjarn/): Eric Jonsson Enqvist, född 20 september 1841, handlande, son till bonden Jon. Ersson i Västtjärn ss1. Jon. Ersson kan vara Jonas född 10 juni 1804, men detta är en ännu oprövad hypotes. Födelsenotisen för Eric ger en exakt sökpunkt i C:3.
+- [4V29, utdrag om arbetare vid Iggesunds bruk](https://dellenportalen.se/jarnhantering-2/arbetare-vid-iggesunds-bruk-2/): Axel Jonsson hänförs till Västtjärn ss1. Samma beteckning som i 4V12, som bör jämföras med 1890 års hushåll och kartorna. Inte bevis att beteckningen är identisk med dagens 1:3.
+- [4M12, Lars Jonsson född 10 november 1860](https://dellenportalen.se/forsa/linberedningsverket-pa-skansen/) och [Jonas Gradin född 22 september 1854](https://dellenportalen.se/forsa-kompani/soldater-i-forsa/): båda uppges ha bonden Jonas Jonsson i Västtjärn s1 som far. De ska inte blandas ihop med den Jonas Jonsson som föddes 1856 och var Axels far; Jonas Gradin är en separat person om födelsedatumen stämmer.
+- [Bokens bibliografiska uppgifter, X31, 1963](https://wiki.rotter.se/index.php?title=Sveriges_sl%C3%A4ktregister%3A_Njut%C3%A5nger-Nianfors). Sök framför allt 4V12, 4V29 och familjegrupperna omkring dem. 4M12 är ett separat forskningsspår.
+- [AI:7 1818–1823](https://sok.riksarkivet.se/bildvisning/C0031784) och [AI:8 1824–1829](https://sok.riksarkivet.se/bildvisning/C0031785) har öppnats via Njutångers arkivkatalog men gav båda “Unable to load manifest”. Inga nya originalbilder eller primärkälleverifierade släktled från dessa volymer. Prioritera födelsenotiser 1841 och 1856 samt fortsatt husförhör.
