@@ -192,7 +192,7 @@ Sju nya arkivbilder sparade från två originalakter (PDF-renderingar, ej förä
 
 [Originalakt 21-NJU-30, 35 PDF-bilder](https://historiskakartor.lantmateriet.se/hk/viewer/internal/21-nju-30/0002vhve/lm21/REG/21-nju-30/Delning,%20%C3%B6vrigt). Originalkartblad 1 visar Bergön nr 26 med lotter N, O, P och Q. Kartblad 2 har senare röd registerförteckning Västtjärn N = 1:2, O = 1:4, P = 1:3, Q = 2:1. Lantmäteriets alfabetiska förrättningsregister anger fastställelse 5 november 1818. PDF-bild 18, original s. 18, återger jordeboksextrakt för skattehemmanen. PDF-bild 28, s. 33–34, är själva kartbeskrivningen 1817: West-Tjär, Eric Jonsson, littera P, skifte Bergön (dito), senare R.N:r 1³. Skattetalet förefaller vara 2 öre 23¾ penningar; måttkolumnerna och enheten ska kontrolleras innan areal räknas om. Grannen O är Olof Andersson och Q förefaller vara Anders Pärsson. För N anges en änka; fullständigt namn ej sluttranskriberat.
 
-**Belagt:** Eric Jonsson innehade lott P 1817, som senare registeranteckningar knyter till Västtjär 1:3. **Hypotes:** samma Erik som föddes 1774 till Jon Olofsson och Margreta Eriksdotter enligt tidigare husförhör. Ägarövergången, identiteten samt moderna skiftesgränser behöver verifieras. Prioritera kyrkoböcker och uppbud/fastebrev efter 1775, samt förrättningsakt 74. Förrättningens samtliga textsidor har inte transkriberats.
+**Belagt:** Eric Jonsson innehade lott P 1817, som senare registeranteckningar knyter till Västtjär 1:3. **Starkt stöd genom senare komplettering:** husförhören 1795–1818 visar att Eric född 1774 är Jons son och därefter bonde vid nr 1. Det talar starkt för identiteten 1817. Ägarövergångens rättsgrund och moderna skiftesgränser behöver fortfarande verifieras. Prioritera kyrkoböcker och uppbud/fastebrev efter 1775, samt förrättningsakt 74. Förrättningens samtliga textsidor har inte transkriberats.
 
 Sex sparade bilder (rendering av original-PDF, två detaljutsnitt):
 - [1817 · Skärgårdskartan, blad 1](kallor/21-nju-30/kartblad-01.jpg)
@@ -205,7 +205,7 @@ Sex sparade bilder (rendering av original-PDF, två detaljutsnitt):
 
 ### Komplettering: 1789 års husförhör – två namnlika personer
 
-Riksarkivet, Njutångers kyrkoarkiv AI:2 (1737–1789), [bild 573, s. 1095](https://sok.riksarkivet.se/bildvisning/C0031779_00573). Under Westtjär nr 1 anges Mårten Pehrsson (1759, 30 år), hans far Pehr Mårtensson (1734, 55 år) och Cecilia Olofsdotter (1723, 66 år); därefter Olof Andersson (1770, 19 år) med fadern Anders Olofsson (1731, 58 år) och Karin Matsdotter (1732, 57 år, namnform preliminär); därefter Jon Olofsson (1737, 52 år), Margta Ericsdotter (1734, 55 år), söner Olof (1770, 19 år) och Eric (1774, 15 år). Under nr 2 står drängen Eric Jonsson (1769, 20 år). Detta är en annan person och ett relevant alternativ när 1817 års innehavare ska identifieras. Västtjärs tre hemmansgrenar är väl dokumenterade, men Eric 1817 får inte likställas med sonen Erik 1774 utan kontroll i AI:3 (1781–1794), AI:4 (1795–1803), AI:6 (1812–1818) och överlåtelsehandlingar. Båda männen ska följas. Högupplöst bildnedladdning gav inget avslutat resultat; två verifierade, oretruscherade skärmbilder av källvisningen har sparats.
+Riksarkivet, Njutångers kyrkoarkiv AI:2 (1737–1789), [bild 573, s. 1095](https://sok.riksarkivet.se/bildvisning/C0031779_00573). Under Westtjär nr 1 anges Mårten Pehrsson (1759, 30 år), hans far Pehr Mårtensson (1734, 55 år) och Cecilia Olofsdotter (1723, 66 år); därefter Olof Andersson (1770, 19 år) med fadern Anders Olofsson (1731, 58 år) och Karin Matsdotter (1732, 57 år, namnform preliminär); därefter Jon Olofsson (1737, 52 år), Margta Ericsdotter (1734, 55 år), söner Olof (1770, 19 år) och Eric (1774, 15 år). Under nr 2 står drängen Eric Jonsson (1769, 20 år). Detta är en annan person och ett relevant alternativ när 1817 års innehavare ska identifieras. Västtjärs tre hemmansgrenar är väl dokumenterade. Senare granskning av AI:4–AI:6 styrker Eric 1774 som son och därefter bonde; drängen 1769 har ännu inte följts vidare. Överlåtelsehandlingar återstår. Högupplöst bildnedladdning gav inget avslutat resultat; två verifierade, oretruscherade skärmbilder av källvisningen har sparats.
 - [1789 · Västtjärs tre hemmansgrenar](bilder/jonjons-1789-husforhor.jpg)
 - [1789 · Jon Olofsson och sonen Eric](bilder/jonjons-1789-husforhor-detalj.jpg)
 
@@ -223,4 +223,16 @@ Fem sparade bilder (renderade från original-PDF, ej retuscherade):
 - [Kvavtjär nr 2 – senare förändringar](kallor/21-nju-alfk/p-09.jpg)
 - [Redsjö nr 2 – register 1963–1976](kallor/21-nia-alfr/p-04.jpg)
 
-Riksarkivets katalog åtkomlighetskontroll hindrade kompletterande husförhörsforskning 1789–1817. Identiteten på Eric Jonsson 1817 förblir öppen; inga nyverifierade släktled har lagts till.
+Den tidigare åtkomstspärren löstes genom användarens manuella hjälp. Kompletteringen nedan ger nya kyrkoboksbelägg.
+
+
+## Jon Olofsson och Eric Jonsson 1795–1818 – tre nya husförhör
+
+- **1795–1803, AI:4, s. 18, bild 28:** [Originalkälla](https://sok.riksarkivet.se/bildvisning/C0031781_00028). Jon Olofsson är bonde, sonen Eric född 1774. Margta Ericsdotter är antecknad som död 1799. Brodern Olof född 1770 är antecknad som avliden 1797. Eric och Cherstin Ericsdotter (1771) förs som gift par längre ned; vigseldatum läses preliminärt som 4 november 1801.
+  - [Helbild](bilder/jonjons-1795-1803-jon-eric-hel.jpg) · [Detalj](bilder/jonjons-1795-1803-jon-eric-detalj.jpg)
+- **1804–1811, AI:5, s. 20, bild 30:** [Originalkälla](https://sok.riksarkivet.se/bildvisning/C0031782_00030). Eric Jonsson (1774) är bonde; hustru Kerstin Ericsdotter (1771); barn Jonas (1804), Margareta (1805–1806), Kathrina (1807–1808), Katharina (1809) och Eric (1811). Fadern Jon Olofsson (1737) står i samma hushåll och är antecknad som död 1811.
+  - [Helbild](bilder/jonjons-1804-1811-eric-hel.jpg) · [Detalj](bilder/jonjons-1804-1811-eric-detalj.jpg)
+- **1812–1818, AI:6, s. 19, bild 29:** [Originalkälla](https://sok.riksarkivet.se/bildvisning/C0031783_00029). Bonden Eric Jonsson (1774), Kerstin Ericsdotter (1771), Jonas (10 juni 1804), Katharina (1809), Eric (28 augusti 1811) och Olof (10 december 1813). Födelsedatum är lästa ur husförhöret; kontrollera dem mot födelsenotiser.
+  - [Helbild](bilder/jonjons-1812-1818-eric-hel.jpg) · [Detalj](bilder/jonjons-1812-1818-eric-detalj.jpg)
+
+**Verifierat:** Eric född 1774 är son till Jon Olofsson och står därefter som bonde i Västtjär nr 1. Jon är antecknad som död 1811. **Slutsats med starkt källstöd:** Eric på 1817 års Bergönkarta är sannolikt samme man; de senare registerbeteckningarna för lott P knyter gårdsgrenen till 1:3. Äganderättens förvärvsgrund, drängen Eric född 1769 och släktkedjan efter 1818 återstår. Exakta datum kontrolleras i vigsel- och dödböcker. Bilderna är oretruscherade skärmbilder, inte nedladdade högupplösta original.
