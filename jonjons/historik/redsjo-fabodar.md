@@ -1,0 +1,30 @@
+# Redsjö – fäbodar, skattläggning och fastighetsursprung
+
+Forskningsanteckning 2026-12-24. JonJons / Västtjär 1:3. Källfynd skiljs från hypoteser.
+
+## Säkra fynd
+
+- Lantmäteriets Historiska kartor har Redsjö under arkivserien **Nianfors socken**, Gävleborgs län. Samtidigt anges Njutångers socken i äldre handlingar; 1837 års konceptkarta och 1850 års jordebokshandling illustrerar skillnaden mellan äldre sockentillhörighet och kyrklig tillhörighet.
+- **1850, akt 21-NIA-40**, bild 2: aktens omslag avser Redsjö 2:1, Nianfors socken, skattläggning. Bild 3: Redsjö fäbodars mark hade till en del tidigare ingått i skifte med de byar de lydde under. Bilden beskriver också ett skogsanslag om 84 tunnland enligt utslag 16 januari 1822, Iggesunds bruks betesrätt enligt beslut 22 januari 1844 och utslag 31 december 1846 om fullständig skattläggning av fäbodägarnas mulbete, odlingar och skogsanslag. Bild 4: betet användes under tio veckor om året, fem på sommaren och fem på hösten, för 68 nötkreatur; halm fördes från hemgårdarna. Bild 6 sammanfattar Redsjö nr 2 som en fäbodelägenhet och anger kyrklig tillhörighet till Nianfors kapellförsamling. Detta styrker fäbodsamband med hemgårdar, men pekar inte ensamt ut Västtjär.
+- **1771, V35-16:2**: karta över Redsjö kronoallmänning; kartan granskad.
+- **1788, V35-16:3**, bilder 1–2: karta och fördelning av inägor för Redsjö nr 1–2; fyra littera A–D i beskrivningen. Personnamnen behöver en separat säker transkription.
+- **1838, V35-16:4**, bild 1: konceptkarta med årtalet 1837, över Redsjö bys hemägor på Redsjö kronoallmänning, Njutångers socken, inför skattläggningsberedning.
+- **1852, 21-NIA-14**, bilder 3–4: handlingar om utbrytning av skog vid Redsjö fäbodar. Full text ej genomgången.
+- **Alfabetiska register 21-NIA-ALFR**, bild 4 (Redsjö nr 2): refererar till Njutånger akt 979, utomplansbestämmelser, verkställd 1963 och fastställd 16 mars 1964. Registerbeteckningarna på raden förefaller omfatta ett intervall inom Redsjö nr 2; exakt avläsning och ingående fastigheter bör verifieras mot själva akten. Detta är inte en bildningsakt.
+- **1865, 21-NIA-17**: arealavmätning, ännu inte genomläst.
+
+## Källvisningar
+
+- [1771 V35-16:2](https://historiskakartor.lantmateriet.se/hk/viewer/internal/V35-16:2/4c4d535f5633352d31363a32/lms2/LMS/Nianfors%20socken%20Redsj%C3%B6%20nr%201-2/Avm%C3%A4tning)
+- [1788 V35-16:3](https://historiskakartor.lantmateriet.se/hk/viewer/internal/V35-16:3/4c4d535f5633352d31363a33/lms2/LMS/Nianfors%20socken%20Redsj%C3%B6%20nr%201-2/In%C3%A4godelning)
+- [1838 V35-16:4](https://historiskakartor.lantmateriet.se/hk/viewer/internal/V35-16:4/4c4d535f5633352d31363a34/lms2/LMS/Nianfors%20socken%20Redsj%C3%B6%20nr%201-2/Avm%C3%A4tning)
+- [1850 21-NIA-40](https://historiskakartor.lantmateriet.se/hk/viewer/internal/21-nia-40/0003h7e7/lm21/REG/21-nia-40/Skattl%C3%A4ggning)
+- [1852 21-NIA-14](https://historiskakartor.lantmateriet.se/hk/viewer/internal/21-nia-14/0002vhbs/lm21/REG/21-nia-14/%C3%96vrigt)
+- [1865 21-NIA-17](https://historiskakartor.lantmateriet.se/hk/viewer/internal/21-nia-17/0002vhbv/lm21/REG/21-nia-17/Arealavm%C3%A4tning)
+- [Alfabetiskt register 21-NIA-ALFR](https://historiskakartor.lantmateriet.se/hk/viewer/internal/21-nia-alfr/0005hkvu/lm21/REG/21-nia-alfr/Alfabetiska%20registret)
+
+## Öppet forskningsspår
+
+Redsjö 2:11 och 2:9 har samma traktnamn och blocknummer. Det bevisar inte samma bildningsförrättning eller direkt gemensam stamfastighet. En möjlig historisk förklaring är att hemgårdar i Västtjär haft fäbodmark i Redsjö som senare registrerats separat. Belägg för vilka specifika Västtjärsgårdar som hade del i fäbodarna återstår. Det är inte fastställt när 2:11 bildades eller hur den överläts 1956. Begär fullständiga fastighetsregisteruppgifter inklusive ursprung, tidigare beteckning och bildningsakt för 2:9 och 2:11, samt historiska lagfarter; kontrollera 2:10 vid behov. För äldre inskrivningar, Riksarkivet.
+
+Sök även i Västtjärs 1775–1776 skiftesakter efter Redsjö/Resjö, fäbodar och utägor. Originalbilderna i denna anteckning är länkade men ännu inte kopierade till bildarkivet.
