@@ -245,3 +245,7 @@ Den tidigare åtkomstspärren löstes genom användarens manuella hjälp. Komple
 - [4M12, Lars Jonsson född 10 november 1860](https://dellenportalen.se/forsa/linberedningsverket-pa-skansen/) och [Jonas Gradin född 22 september 1854](https://dellenportalen.se/forsa-kompani/soldater-i-forsa/): båda uppges ha bonden Jonas Jonsson i Västtjärn s1 som far. De ska inte blandas ihop med den Jonas Jonsson som föddes 1856 och var Axels far; Jonas Gradin är en separat person om födelsedatumen stämmer.
 - [Bokens bibliografiska uppgifter, X31, 1963](https://wiki.rotter.se/index.php?title=Sveriges_sl%C3%A4ktregister%3A_Njut%C3%A5nger-Nianfors). Sök framför allt 4V12, 4V29 och familjegrupperna omkring dem. 4M12 är ett separat forskningsspår.
 - [AI:7 1818–1823](https://sok.riksarkivet.se/bildvisning/C0031784) och [AI:8 1824–1829](https://sok.riksarkivet.se/bildvisning/C0031785) har öppnats via Njutångers arkivkatalog men gav båda “Unable to load manifest”. Inga nya originalbilder eller primärkälleverifierade släktled från dessa volymer. Prioritera födelsenotiser 1841 och 1856 samt fortsatt husförhör.
+
+
+### Familjekomplettering 24 december 2026
+Dagny Elisabet Jonsson, enligt sekundärkällan 4V29 född 26 maj 1916 och dotter till Axel Jonsson i Västtjärn ss1, var enligt muntlig familjeuppgift syster till Märtha (köparen av JonJons 1956). Därmed stärks identifieringen av rätt familj i 4V29. Kontrollera föräldrar och syskon i Njutångers församlingsbok; familjeuppgiften skiljs från kyrkoboksverifiering.
