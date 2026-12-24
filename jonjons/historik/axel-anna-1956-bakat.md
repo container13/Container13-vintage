@@ -66,3 +66,21 @@ Katalogposterna är kontrollerade; själva försäkringsbreven och namnposterna 
 
 ### Äldre Kvavtjärn 2
 Dellenportalens återgivning av bomärken i Njutånger anger Eric Andersson f. 1753 som bonde i Kvavtjärn 2 och son till Anders Ericsson där. Detta är sekundärkälla och släktsambandet till Olof Eriksson är inte fastställt. https://dellenportalen.se/bomarken/bomarken-i-njutanger/
+
+
+## Komplettering – tidigare generationer och två hemmansägare 1890
+
+Sök i Riksarkivets folkräkningsregister på Olof född 1861 i Kvavtjärn:
+- 1880: Olof, 19 år, ogift son, Qvaftjärn, s. 8 rad 29 (Folk_116222916). Föräldrar Erik Jonsson f. 1817, hemmansägare, Anna Olsdotter f. 1822, båda födda Njutånger. I hushållet finns även Jonas f. 1847 och Margreta f. 1850. https://sok.riksarkivet.se/bildvisning/Folk_821030-008
+- 1890: Erik Jonsson, f.d. bonde, änkling, Qvaftjärn 2, s. 8 rad 36 (Folk_104311721). Jonas Ersson f. 1847 är hemmansägare och Erik är hans far. I hushållet Margreta f. 1850 och Katrina f. 1855. På samma sida, i annat hushåll Qvaftjärn ss. 2, finns Olof Eriksson f. 1861, hemmansägare (Folk_104311727), med hustru och dotter Anna Helena. https://sok.riksarkivet.se/bildvisning/Folk_921030-008
+- 1900: Erik Jonsson, tidigare hemmansägare, änkling, far i Jonas Erssons hushåll, Qvaftjärn, s. 9 rad 1 (Folk_108806792). Jonas hemmansägare; Margreta f. 1850 kvar i hushållet. På samma sida finns Olof med familj. https://sok.riksarkivet.se/bildvisning/Folk_021032-009
+
+Slutsats: två bröder med egna hushåll och titeln hemmansägare 1890 i Kvavtjärn 2/ss. 2; 1900 båda kvar som hemmansägare i byn. Detta är belägg för två hushåll, inte i sig för moderna fastighetsnummer. En delning eller överlåtelse inom familjen är en prövbar hypotes. Sök lagfart/avsöndring/hemmansklyvning för båda bröderna, deras far Erik och fastigheterna 2:2, 2:3.
+
+Sök även Maria Margreta född 1860 i Njutånger:
+- 1880: Maria Margreta, ogift dotter i Södra Kyrkbyn, s. 8 rad 40 (Folk_116222926). Per Ersson f. 1822, hemmansägare, Lena Olsdotter f. 1825, båda födda Njutånger. Son Erik f. 1867 i samma familj. https://sok.riksarkivet.se/bildvisning/Folk_821030-008 . Födelseår, namn, socken och patronymikon stöder identifieringen med Olofs senare hustru. Vigsel/födelse fortfarande önskvärd för säker identitet.
+
+Källstatus: uppgifterna är lästa i Riksarkivets transkriberade folkräkningsposter. Originalbilden 1880 har identifierats men bildvisaren gav manifestfel; originalhandstilen är ej kontrollerad för dessa fynd. 1890/1900 bildlänkar sparade. Sannolik identitet Anna Helena som Axels hustru återstår att definitivt säkra.
+
+### Möjlig ytterligare generation (hypotes enbart)
+Dellenportalens återgivning av bomärken i Bergsjö nämner Jonas Jonsson, f. 26/12 1820, son till bonden Jon Eriksson i Kvavtjärn s2, Njutånger. https://dellenportalen.se/bomarken/bomarken-i-bergsjo/ . Eftersom Erik Jonsson f. 1817 bodde i Kvavtjärn och är född tre år tidigare kan Jon Eriksson vara en kandidat till hans far, men inget släktsamband är bevisat. Undersök Njutångers födelsebok 1817 och 1820/husförhörslängden innan någon slutsats dras.
