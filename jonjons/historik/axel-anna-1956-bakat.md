@@ -201,3 +201,10 @@ Sex sparade bilder (rendering av original-PDF, två detaljutsnitt):
 - [Jordeboksextrakt · PDF-bild 18, s. 17–18](kallor/21-nju-30/p-18-jordebok.jpg)
 - [Delningsbeskrivning · PDF-bild 28, s. 33–34](kallor/21-nju-30/p-28-delning.jpg)
 - [1817 · Eric Jonsson, Västtjär 1:3 (P)](kallor/21-nju-30/p-28-vasttjar-detalj.jpg)
+
+
+### Komplettering: 1789 års husförhör – två namnlika personer
+
+Riksarkivet, Njutångers kyrkoarkiv AI:2 (1737–1789), [bild 573, s. 1095](https://sok.riksarkivet.se/bildvisning/C0031779_00573). Under Westtjär nr 1 anges Mårten Pehrsson (1759, 30 år), hans far Pehr Mårtensson (1734, 55 år) och Cecilia Olofsdotter (1723, 66 år); därefter Olof Andersson (1770, 19 år) med fadern Anders Olofsson (1731, 58 år) och Karin Matsdotter (1732, 57 år, namnform preliminär); därefter Jon Olofsson (1737, 52 år), Margta Ericsdotter (1734, 55 år), söner Olof (1770, 19 år) och Eric (1774, 15 år). Under nr 2 står drängen Eric Jonsson (1769, 20 år). Detta är en annan person och ett relevant alternativ när 1817 års innehavare ska identifieras. Västtjärs tre hemmansgrenar är väl dokumenterade, men Eric 1817 får inte likställas med sonen Erik 1774 utan kontroll i AI:3 (1781–1794), AI:4 (1795–1803), AI:6 (1812–1818) och överlåtelsehandlingar. Båda männen ska följas. Högupplöst bildnedladdning gav inget avslutat resultat; två verifierade, oretruscherade skärmbilder av källvisningen har sparats.
+- [1789 · Västtjärs tre hemmansgrenar](bilder/jonjons-1789-husforhor.jpg)
+- [1789 · Jon Olofsson och sonen Eric](bilder/jonjons-1789-husforhor-detalj.jpg)
