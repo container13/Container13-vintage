@@ -28,3 +28,10 @@ Forskningsanteckning 2026-12-24. JonJons / Västtjär 1:3. Källfynd skiljs frå
 Redsjö 2:11 och 2:9 har samma traktnamn och blocknummer. Det bevisar inte samma bildningsförrättning eller direkt gemensam stamfastighet. En möjlig historisk förklaring är att hemgårdar i Västtjär haft fäbodmark i Redsjö som senare registrerats separat. Belägg för vilka specifika Västtjärsgårdar som hade del i fäbodarna återstår. Det är inte fastställt när 2:11 bildades eller hur den överläts 1956. Begär fullständiga fastighetsregisteruppgifter inklusive ursprung, tidigare beteckning och bildningsakt för 2:9 och 2:11, samt historiska lagfarter; kontrollera 2:10 vid behov. För äldre inskrivningar, Riksarkivet.
 
 Sök även i Västtjärs 1775–1776 skiftesakter efter Redsjö/Resjö, fäbodar och utägor. Originalbilderna i denna anteckning är länkade men ännu inte kopierade till bildarkivet.
+
+## Ortnamnsarkivet: Redsjövallen
+
+ISOF:s register för Nianfors socken, bebyggelsenamn/uppteckningar, innehåller två kort för Redsjö by och ett särskilt kort för Redsjövallen. Originalkortet, Lars Larsson 1932, kallar Redsjövallen för gamla fäbodar och hänvisar till Redsjö nr 2 i 1880 års jordebok (avläsningen av årtalet bör verifieras mot jordeboken). Det anger också lokalt uttal. Hemgårdarnas namn står inte på kortet. De båda bykorten avser Redsjö som by och ger inte heller någon uttrycklig koppling till Västtjär.
+
+- [ISOF – register Nianfors socken](https://www4.isof.se/NAU/scans/_s1xx001/511223d1.htm)
+- [Redsjövallen, Lars Larsson 1932, originalkort 0000076a](https://www4.isof.se/NAU/scans/_s2xx001/511223d1/p3/0000076a.pdf)
