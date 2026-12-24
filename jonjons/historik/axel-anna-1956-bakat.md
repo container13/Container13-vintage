@@ -44,3 +44,25 @@ Annas koppling till Kvavtjärn genom föräldrahemmet är ett konkret forsknings
 6. Ortsnamnsregister och äldre kartor samt ekonomiska kartan: lokalisera Slarmerna och husen i Kvavtjärn.
 
 Källprincip: skilj samtida dokument, registeruppgifter och muntlig tradition från hypotes. Bildlänkar är sparade; källbilderna har ännu inte lagts i bildgalleriet.
+
+
+## Komplettering 2026-12-24 – två fastighetsnummer och nytt arkivspår
+
+Muntlig familjeuppgift (ännu ej lagfartsverifierad): Kvavtjär 2:2 och Kvavtjär 2:3 är de två fastigheter som Axel och Anna uppges ha ägt. Annas sannolika föräldrahem registrerades som Qvaftjärn ss. 2 år 1890; det är relevant för en möjlig härledning från hemman nr 2, men ingen bevisad identitet mellan det historiska numret och de två moderna fastighetsbeteckningarna.
+
+Kvavtjär 2:2 är bekräftad som fastighetsbeteckning i Hudiksvalls byggnadsnämnds protokoll 2012-12-11, §141, Dnr BYGG.2012.556, s. 15–16. Källa: https://hudiksvall.se/rest-api/graph-service/download?currentPageId=4.1fc96f7a15aa40b071a5f24&documentId=01BIVRHKB23H4URD4AOVF3AJJLGQI6GVDN&name=BYGG+2012-12-11.pdf#page=15 . Detta styrker inte äldre ägande eller att nybyggnaden avser äldre bebyggelse.
+
+### Hälsinglands museums brandförsäkringsarkiv B46
+Ny källfamilj: Gelfeborgs läns brandstodsbolags arkiv, 1852–1973, försäkringsbrev, register och liggare. https://atom.halsinglandsmuseum.se/b46
+- B46-E-1-199: försäkringsbrev för Njutånger, inkluderar Kvavtjärn. https://atom.halsinglandsmuseum.se/b46-e-1-199
+- B46-E-1-201: försäkringsbrev för Njutånger, inkluderar Västtjärn. https://atom.halsinglandsmuseum.se/b46-e-1-201
+- B46-E-1-194: försäkringsbrev för Nianfors, inkluderar Redsjö. https://atom.halsinglandsmuseum.se/b46-e-1-194
+- B46-D-1-41: Njutångers fastighets- och lösöreslängd 1854–1910.
+- B46-G-5b-52: Njutångers debiterings- och uppbördslängd 1930–1933.
+- B46-G-5b-53: Njutångers debiterings- och uppbördslängd 1934–1939.
+- B46-G-5a-1 (1923) och B46-G-5a-5 (1927) inkluderar Njutånger.
+Arkivets egen beskrivning av serien B46-D anger att liggarna kan följa ägarbyten genom försäkringsnummer och att debiteringslängder kompletterar 1920–1930-talen: https://atom.halsinglandsmuseum.se/b46-d .
+Katalogposterna är kontrollerade; själva försäkringsbreven och namnposterna är ännu inte granskade. Beställ eller granskas på museet. Jämför Axel/Anna med Jonas Jonsson, Lisa Henriksdotter, Olof Eriksson och Maria Margreta Persdotter. Försök identifiera byggnadsbeskrivning, äldre gårdsnamn och försäkringsnummer.
+
+### Äldre Kvavtjärn 2
+Dellenportalens återgivning av bomärken i Njutånger anger Eric Andersson f. 1753 som bonde i Kvavtjärn 2 och son till Anders Ericsson där. Detta är sekundärkälla och släktsambandet till Olof Eriksson är inte fastställt. https://dellenportalen.se/bomarken/bomarken-i-njutanger/
