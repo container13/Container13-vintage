@@ -186,3 +186,18 @@ Sju nya arkivbilder sparade från två originalakter (PDF-renderingar, ej förä
 - [Stefan Olofssons ansökan, bild 7](kallor/21-nju-avs306/p-07.jpg)
 - [Köpebrev och uppbud 30 september 1871, bild 8](kallor/21-nju-avs306/p-08.jpg)
 - [Fastebrev 1 mars 1869 – hänvisning, bild 9](kallor/21-nju-avs306/p-09.jpg)
+
+
+## Bergön 1817–1818: Eric Jonsson på Västtjär 1:3
+
+[Originalakt 21-NJU-30, 35 PDF-bilder](https://historiskakartor.lantmateriet.se/hk/viewer/internal/21-nju-30/0002vhve/lm21/REG/21-nju-30/Delning,%20%C3%B6vrigt). Originalkartblad 1 visar Bergön nr 26 med lotter N, O, P och Q. Kartblad 2 har senare röd registerförteckning Västtjärn N = 1:2, O = 1:4, P = 1:3, Q = 2:1. Lantmäteriets alfabetiska förrättningsregister anger fastställelse 5 november 1818. PDF-bild 18, original s. 18, återger jordeboksextrakt för skattehemmanen. PDF-bild 28, s. 33–34, är själva kartbeskrivningen 1817: West-Tjär, Eric Jonsson, littera P, skifte Bergön (dito), senare R.N:r 1³. Skattetalet förefaller vara 2 öre 23¾ penningar; måttkolumnerna och enheten ska kontrolleras innan areal räknas om. Grannen O är Olof Andersson och Q förefaller vara Anders Pärsson. För N anges en änka; fullständigt namn ej sluttranskriberat.
+
+**Belagt:** Eric Jonsson innehade lott P 1817, som senare registeranteckningar knyter till Västtjär 1:3. **Hypotes:** samma Erik som föddes 1774 till Jon Olofsson och Margreta Eriksdotter enligt tidigare husförhör. Ägarövergången, identiteten samt moderna skiftesgränser behöver verifieras. Prioritera kyrkoböcker och uppbud/fastebrev efter 1775, samt förrättningsakt 74. Förrättningens samtliga textsidor har inte transkriberats.
+
+Sex sparade bilder (rendering av original-PDF, två detaljutsnitt):
+- [1817 · Skärgårdskartan, blad 1](kallor/21-nju-30/kartblad-01.jpg)
+- [1817–1818 · Skärgårdskartan, blad 2](kallor/21-nju-30/kartblad-02.jpg)
+- [Bergön · detalj av kartblad 1](kallor/21-nju-30/bergon-detalj.jpg)
+- [Jordeboksextrakt · PDF-bild 18, s. 17–18](kallor/21-nju-30/p-18-jordebok.jpg)
+- [Delningsbeskrivning · PDF-bild 28, s. 33–34](kallor/21-nju-30/p-28-delning.jpg)
+- [1817 · Eric Jonsson, Västtjär 1:3 (P)](kallor/21-nju-30/p-28-vasttjar-detalj.jpg)
