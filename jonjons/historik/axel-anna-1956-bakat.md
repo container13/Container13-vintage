@@ -84,3 +84,5 @@ Källstatus: uppgifterna är lästa i Riksarkivets transkriberade folkräkningsp
 
 ### Möjlig ytterligare generation (hypotes enbart)
 Dellenportalens återgivning av bomärken i Bergsjö nämner Jonas Jonsson, f. 26/12 1820, son till bonden Jon Eriksson i Kvavtjärn s2, Njutånger. https://dellenportalen.se/bomarken/bomarken-i-bergsjo/ . Eftersom Erik Jonsson f. 1817 bodde i Kvavtjärn och är född tre år tidigare kan Jon Eriksson vara en kandidat till hans far, men inget släktsamband är bevisat. Undersök Njutångers födelsebok 1817 och 1820/husförhörslängden innan någon slutsats dras.
+
+Njutångers kyrkoarkiv (SE/HLA/1010137) katalog: https://sok.riksarkivet.se/arkiv/yhJbS2tbr2NSp8Pr7Avlg0 . Födelse- och dopböcker C:3 (1781–1854, inklusive vigselbok 1797–1859), verifierad volymlänk https://sok.riksarkivet.se/bildvisning/C0031803 . Bildvisaren gav manifestfel vid öppning, så födelsen 1817 kunde inte läsas i original. C:5 (1854–1886) för Olof 1861 och Maria 1860: https://sok.riksarkivet.se/bildvisning/2d992053-cbb1-4825-bb64-d72b3c988beb .
