@@ -107,3 +107,15 @@ Lantmäterimyndigheternas arkiv, akt **21-NJU-48**, Njutånger, Laga skifte, äg
 Detaljerad ortssökning på Kvavtjär i Lantmäteriets katalog gav 1797 Storskifte (LMS, nr 1–2), 1804 Övrigt (21-NJU-26), 1818 Delning (21-NJU-30), 1865 Laga skifte (LMS, nr 1–2), 1866 Laga skifte/ägoutbyte (21-NJU-48), alfabetiskt register (21-NJU-ALFK).
 
 1818 **21-NJU-30**, 35 bilder, [originalakt](https://historiskakartor.lantmateriet.se/hk/viewer/internal/21-nju-30/0002vhve/lm21/REG/21-nju-30/Delning,%20%C3%B6vrigt). Bild 1 visar kust/öar. Katalogens berörda enheter omfattar uttryckligen Västtjär 1:2, 1:3, 1:4, 2:1, Västtjär S:6 och Kvavtjär S:3, bland många enheter i socknen. Detta gör akten viktig för JonJons och dess ö-skifte (Bergön), men det är ännu inte verifierat vilka öar, delägare eller andelar 1:3 erhöll. Läs aktens fördelningsprotokoll riktat; ingen slutsats om Bergön före genomgång.
+
+
+### Bevarade källbilder från 21-NJU-48, tillagda 2026-12-24
+Sex kontrollerade JPEG-renderingar från Lantmäteriets kompletta PDF, sparade i JonJons repo:
+- [Bild 1 – originalkarta](kallor/21-nju-48/map-01.jpg)
+- [Bild 6 – första sammanträde 10 juni 1861 och ägare](kallor/21-nju-48/p-06.jpg)
+- [Bild 7 – protokoll samt ägarnas attesteringar/bomärken](kallor/21-nju-48/p-07.jpg)
+- [Bild 81 – Erik Jonsson, Litt C, 2:2](kallor/21-nju-48/p-81.jpg)
+- [Bild 85 – Fredrik Dahlin, Litt D, 2:3](kallor/21-nju-48/p-85.jpg)
+- [Bild 89 – sammandrag efter laga skifte](kallor/21-nju-48/p-89.jpg)
+
+Originalakten har 94 bilder; urvalet ovan är inte hela akten. Git-blobarnas hash har kontrollerats mot de lokala JPEG-filerna.
