@@ -92,16 +92,16 @@ Njutångers kyrkoarkiv (SE/HLA/1010137) katalog: https://sok.riksarkivet.se/arki
 
 Lantmäterimyndigheternas arkiv, akt **21-NJU-48**, Njutånger, Laga skifte, ägoutbyte. 94 digitala bilder. [Originalakt](https://historiskakartor.lantmateriet.se/hk/viewer/internal/21-nju-48/0002vi0b/lm21/REG/21-nju-48/Laga%20skifte,%20%C3%A4goutbyte). Hela PDF-akten har laddats ned och utvalda sidor granskats. Hänvisningar nedan avser bildnumret i visaren (samma som PDF-sidnumret).
 
-- **Bild 6, original s. 1b:** vid första sammanträdet 10 juni 1861 finns alla fyra delägarna i skifteslaget förtecknade: N:o 1 Erik Andersson, Sub 1 Anders Jonsson, N:o 2 Erik Jonsson, Sub 2 herr Fr. Dahlin. Erik Jonsson skattar för 2 öresland 3 penningland, liksom Dahlin. Övriga två för 3 öresland vardera.
+- **Bild 6, original s. 1b:** vid första sammanträdet 10 juni 1861 finns alla fyra delägarna i skifteslaget förtecknade: N:o 1 Erik Andersson, Sub 1 Anders Jonsson, N:o 2 Erik Jonsson, Sub 2 herr Fr. Dahné. Erik Jonsson skattar för 2 öresland 3 penningland, liksom Dahné. Övriga två för 3 öresland vardera.
 - **Bild 7, original s. 2–3:** Erik Jonsson (nr 2) nämns i protokollet och hans namn/bomärke står bland delägarnas attesteringar. §4 uppger att ett äldre storskifte förrättats 1798, 1799 och 1800 men att handlingar och karta inte erhållits, samt att skiftet därför inte blivit fastställt. Detta förklarar varför katalogens storskiftesår 1797 inte skall förväxlas med ett slutfört skifte.
 - **Bild 1:** karta över alla ägor till Qvaftjerns by, upprättad vid laga skiftet 1861, 1862, 1863 och 1865 av R. Hedlund. Påteckningen av 9 augusti 1866 anger att Enångers tingslags ägodelningsrätt fastställde kartan och laga skiftet. Senare registerpåteckningar: Litt A = 1:2; B = 1:3; C = 2:2; D = 2:3; vägar = Kvavtjär S:1; Litt E, fig. 473 = Kvavtjär S:2.
 - **Bild 73, original s. 122:** Litt A, skattehemmanet N:o 1 om 3 öreslands skatt, ägs av bonden Erik Andersson; registerpåteckning 1:2.
 - **Bild 81, original s. 138:** direkt belägg: "Litt. C. Skattehemmanet N:o 2, om 2 öre 3 Penningland, eges af Bonden Erik Jonsson", med registerpåteckning **R.N:r 2² (Kvavtjär 2:2)**. Han erhåller ägor med kvarboenderätt. Bilder 81–85 specificerar ägorna, åker, sval, äng, skogsmark och impediment.
-- **Bild 85, original s. 145:** direkt belägg: Litt D, skattehemmanet Sub 2, om 2 öre 3 penninglands skatt, ägs av f. inspektoren Fredrik Dahlin (namnet läst ur handstilen). Registerpåteckning **R.N:r 2³ (Kvavtjär 2:3)**. Bilder 85–88 fortsätter ägobeskrivningen.
+- **Bild 85, original s. 145:** direkt belägg: Litt D, skattehemmanet Sub 2, om 2 öre 3 penninglands skatt, ägs av f. inspektoren Fredrik Dahné (namnet läst ur handstilen). Registerpåteckning **R.N:r 2³ (Kvavtjär 2:3)**. Bilder 85–88 fortsätter ägobeskrivningen.
 - **Bild 89, original s. 153–154:** sammandrag efter laga skifte 6 maj 1865. C/N:o 2 (2:2) erhåller två skiften; D/Sub 2 (2:3) ett skifte. Arealer kan räknas om med kontrollerad historisk måttenhet vid senare tillfälle; ej avlästa som säkra hektar här.
 - Arkivets katalog för akten förtecknar uttryckligen Kvavtjär 1:2, 1:3, 2:1, 2:2 och 2:3, S:1, S:2 samt Kyrkbyn 1:1.
 
-**Slutsats:** Erik Jonsson är direkt verifierad som ägare till den hemmansdel som fått beteckningen Kvavtjär 2:2. Namn, hemman och generation stämmer med Annas sannolika farfar Erik Jonsson f. 1817; slutlig personidentifiering kräver kyrkobokskontroll. Kvavtjär 2:3 hade vid skiftet en annan ägare, Fredrik Dahlin. Om Axel och Anna senare ägde båda krävs lagfart/övergång för 2:3 samt för 2:2. 1890 års två hemmansägande bröder Jonas och Olof får ännu inte tilldelas dessa två nummer utan ytterligare källor.
+**Slutsats:** Erik Jonsson är direkt verifierad som ägare till den hemmansdel som fått beteckningen Kvavtjär 2:2. Namn, hemman och generation stämmer med Annas sannolika farfar Erik Jonsson f. 1817; slutlig personidentifiering kräver kyrkobokskontroll. Kvavtjär 2:3 hade vid skiftet en annan ägare, Fredrik Dahné. Om Axel och Anna senare ägde båda krävs lagfart/övergång för 2:3 samt för 2:2. 1890 års två hemmansägande bröder Jonas och Olof får ännu inte tilldelas dessa två nummer utan ytterligare källor.
 
 ### Äldre kartspår och Västtjär
 Detaljerad ortssökning på Kvavtjär i Lantmäteriets katalog gav 1797 Storskifte (LMS, nr 1–2), 1804 Övrigt (21-NJU-26), 1818 Delning (21-NJU-30), 1865 Laga skifte (LMS, nr 1–2), 1866 Laga skifte/ägoutbyte (21-NJU-48), alfabetiskt register (21-NJU-ALFK).
@@ -115,7 +115,12 @@ Sex kontrollerade JPEG-renderingar från Lantmäteriets kompletta PDF, sparade i
 - [Bild 6 – första sammanträde 10 juni 1861 och ägare](kallor/21-nju-48/p-06.jpg)
 - [Bild 7 – protokoll samt ägarnas attesteringar/bomärken](kallor/21-nju-48/p-07.jpg)
 - [Bild 81 – Erik Jonsson, Litt C, 2:2](kallor/21-nju-48/p-81.jpg)
-- [Bild 85 – Fredrik Dahlin, Litt D, 2:3](kallor/21-nju-48/p-85.jpg)
+- [Bild 85 – Fredrik Dahné, Litt D, 2:3](kallor/21-nju-48/p-85.jpg)
 - [Bild 89 – sammandrag efter laga skifte](kallor/21-nju-48/p-89.jpg)
 
 Originalakten har 94 bilder; urvalet ovan är inte hela akten. Git-blobarnas hash har kontrollerats mot de lokala JPEG-filerna.
+
+
+### Identifiering av Litt D:s ägare – rättelse av handstilen
+Namnet i skiftesakten lästes först som Dahlin; kontroll mot två kompletterande källor visar att läsningen skall vara **Fredrik Dahné**. Dellenportalens tjänstemannaregister anger född 15/12 1811 i Sundsvall, inflyttad från Nianfors 1858, bruksinspektor vid Iggesund, bosatt i Kvavtjärn och död 25/11 1873. https://dellenportalen.se/jarnhantering-2/tjansteman-vid-iggesunds-bruk/
+Rötters Porträttfynd nr 221647 återger ett foto av Fredrik Dahné med albumanteckning om inspektorstjänst i Nianfors och dödsdatum 25/11 1873; födelsedag och födelseort skiljer sig från Dellenportalens uppgifter. https://www.rotter.se/faktabanken/portrattfynd/haelsingland/hudiksvall/j-o-wiklund/page9 . Kommentaren till foto 221634 hänvisar till Qvaftjärn, Njutånger AI:15 (1861–1870), s. 67, för familjen. Hustrun Anna Margreta/Greta Djurström f. 1831, döttrar Anna Margareta Mathilda f. 1859 och Tekla Vilhelmina f. 1862. Sekundärkällor, originalkyrkboken återstår. Sök bouppteckningen efter Fredrik 1873–1874 för ägarövergången för 2:3; väg även in hustruns bouppteckning och förmynderskap eftersom döttrarna var minderåriga.
