@@ -317,3 +317,17 @@ Riksarkivet, Inskrivningsdomarens i Sydöstra Hälsinglands domsaga arkiv, Lagfa
 **Fyra sparade källbilder:** [Blad 75 · Västtjär nr 1](bilder/jonjons-lagfart-1877-1883-blad75.svg); [Rum 3–4 · 1877 och 1883](bilder/jonjons-lagfart-1877-1883-rum3-4.svg); [Blad 255 · fortsättning från blad 77](bilder/jonjons-lagfart-1926-blad255.svg); [Rum 31 · köpebrev 7 april 1926](bilder/jonjons-lagfart-1926-rum31.svg). Skärmbilder från originalvisaren, inte fullupplösta original-JPEG.
 
 **Nästa källspår:** Enångers tingslags lagfarts-/uppbudsprotokoll omkring december 1852; följ Kvavtjär nr 2 i samma band för att testa 2:2/2:3. Originalvisningen är nu tillgänglig. 1916 års tre jordbruksbilder granskades: B0002332_04070 är en Iggesund-lista, B0002332_07590 en Boda-blankett, och B0002420_05868 en överstruken post; inget säkert belägg för Västtjär/Kvavtjär på just dessa bilder.
+
+
+### 1919 — Kvavtjär 2:3 direkt verifierad, och 2:2 till Ida (25 december 2026)
+Samma lagfartsbok SE/HLA/1040193/C I a/2, blad 62, 63 och 236. [Blad 62](https://sok.riksarkivet.se/bildvisning/H0006310_00065) · [Blad 63](https://sok.riksarkivet.se/bildvisning/H0006310_00066) · [Blad 236](https://sok.riksarkivet.se/bildvisning/H0006310_00223).
+
+- Blad 62, rum 1: Jon Ersson och Olof Ersson, hälften vardera från Erik Jonsson; lagfartsnotering 4 maj 1882 § 16. Äldre fasta 9 mars 1844 anges; originalet ej läst. Köpebrevets datum behöver slutläsas. Detta stödjer starkt den tidigare folkräkningsidentifieringen av Jonas och Olof som bröder.
+- Rum 4: Lars Erik Åkerblom och h.h. Anna Olofsdotter från Olof Olsson och Brita Persdotter (fasta 13 januari 1875), köpebrev 26 april 1897, lagfart 19 oktober 1897 § 14; hänvisning till rum 8.
+- Blad 63, rum 8: Olof Eriksson och h.h. Maria Margareta Persdotter från Lars Erik Åkerblom och h.h. Anna Olofsdotter, rum 4, köpebrev 13 september 1902; lagfart 8 april 1903 § 9. Hänvisning till rum 16.
+- Blad 236, rum 16: Kvavtjär 2:3, Axel Jonsson och h.h. Anna Jonsson från Olof Eriksson och h.h. Margareta Eriksson, rum 8, köp 2 juni 1919; lagfartsnotering 5 juni § 22. **Verifierat.**
+- Blad 236, rum 18: Kvavtjär 2:2, Ida Olsson från Olof Eriksson och h.h. Margareta Eriksson, köpebrev 10 november 1919; lagfartsnotering 20 november § 42.
+
+**Familjeuppgift mottagen 25 december 2026:** Ida var användarens mammas mormors syster, dvs. syster till Anna, och gift med Konrad Mickelsson. Detta ger starkt stöd för att Ida Olsson i rum 18 är samma person som Ida Katrina f. 1899, tidigare noterad som syster till Anna Helena i folkräkningen. Kyrklig originalkontroll av identitet och vigsel återstår. Säljarparet Olof Eriksson/Margareta Eriksson kan starkt identifieras med Annas föräldrar via rum 8 (Maria Margareta Persdotter) och tidigare folkräkningar. Förvärv av Kvavtjär 2:2 av Axel eller Anna efter Ida är ännu inte belagt. Sök fastighetsbok från 1933 under Ida Olsson/Mickelsson och Konrad Mickelsson (stavningsvarianter), senare lagfartsakter samt 1919 års båda köpebrev; fastställ också länken Fredrik Dahné 1866–fasta 1875.
+
+**Bevarade bilder:** [Blad 62 · Kvavtjär nr 2](bilder/jonjons-kvavtjar-lagfart-blad62.svg); [Blad 63 · rum 8, 1903](bilder/jonjons-kvavtjar-lagfart-1903-rum8.svg); [Blad 236 · Kvavtjär nr 2](bilder/jonjons-kvavtjar-lagfart-blad236.svg); [Rum 16–18 · köpen 1919](bilder/jonjons-kvavtjar-lagfart-1919-rum16-18.svg). Fyra skärmbilder ur tre originaluppslag.
