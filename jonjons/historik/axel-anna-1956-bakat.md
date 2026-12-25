@@ -307,7 +307,7 @@ Kontroll av vad som redan var gjort: JonJons historik v2.15 innehåller tidnings
 ### 1877–1926 — verifierade lagfartsuppslag för Västtjär 1:3 (25 december 2026)
 Riksarkivet, Inskrivningsdomarens i Sydöstra Hälsinglands domsaga arkiv, Lagfartsböcker Enångers tingslag, SE/HLA/1040193/C I a/2 (1876–1932), band II, blad 75, 77, 255. [Blad 75](https://sok.riksarkivet.se/bildvisning/H0006310_00078) · [Blad 77](https://sok.riksarkivet.se/bildvisning/H0006310_00080) · [Blad 255](https://sok.riksarkivet.se/bildvisning/H0006310_00242).
 
-- Rum 3, blad 75: Nils Jonsson, köpebrev den 3 januari 1877, från Jan Eriksson. Äldre fastebrev för Jan läses preliminärt 8 december 1852; kontrollera original. Lagfart 22 mars 1877, § 49. Beteckning (1³).
+- Rum 3, blad 75: Nils Jonsson, köpebrev den 3 januari 1877, från Jan Eriksson. Äldre fastebrev för Jan anges den 8 december 1852; senare detaljläsning bekräftar datumet i lagfartsboken. Kontrollera själva originalfastebrevet. Lagfart 22 mars 1877, § 49. Beteckning (1³).
 - Rum 4, blad 75: Jon Jonsson, köpebrev den 26 februari 1883, från Nils Jonsson (rum 3). Västtjär 1³. Lagfart 5 april 1883, § 24. Ange namnformen Jon som den läses, inte en normalisering till Jonas. Anteckning om ny ägare i rum 31, samt avsöndring rum 19.
 - Blad 77 hänvisar till blad 255. Rum 31, blad 255: Axel Jonsson och h.h. Anna Jonsson, köpebrev den 7 april 1926, från Jonas Jonsson och Lisa Jonsson; föregående fångesmans rum 4. Beteckning (1³), lagfartsnotering 8 april 1926, § 21. Detta är direkt juridisk anknytning till exakt fastighet och föregående ägare.
 - Sedan tidigare: överlåtelse 1956 från Axel och Anna till dottern Märtha (56:476); tillträde 1 juli.
@@ -335,3 +335,25 @@ Samma lagfartsbok SE/HLA/1040193/C I a/2, blad 62, 63 och 236. [Blad 62](https:/
 
 ### Reviderad familjeuppgift om Kvavtjär (25 december 2026)
 Efter att ha sett lagfartsbeläggen bedömer användaren att Axel och Anna troligen aldrig ägde båda fastigheterna. I stället är den sannolika förklaringen att föräldrarna överlät varsin fastighet till de två systrarna genom separata försäljningar 1919: Axel och Anna fick 2:3 genom köp 2 juni, Ida köpte 2:2 den 10 november (blad 236, rum 16 och 18). Den äldre uppgiften om båda fastigheterna i Axel och Annas ägo ersätts som arbetshypotes. Att de aldrig ägde 2:2 är inte bevisat; det finns dock inget sådant belägg i hittills granskade källor. Orden ”fick varsin” avser den sannolika familjefördelningen, inte en dokumenterad gåva: lagfartsboken anger köp för båda förvärven. Fortsatt forskning prioriterar Västtjär 1:3 före 1852 samt vid behov Idas separata ägarlinje för 2:2. Inga nya källbilder.
+
+
+## 25 december 2026 – AI:14 s. 33: Jon Ersson och sönerna Nils/Jonas
+
+**Ny primärkälla:** Njutångers kyrkoarkiv, SE/HLA/1010137/A I/14 (1851–1860), s. 33, C0031791_00043, bild 43, [original](https://sok.riksarkivet.se/bildvisning/C0031791_00043). Rubrik Westtjär. Ortsregistret (bild 9) läses som s. 31; s. 31–33 verifierade i själva volymen. 
+
+- Bonde Jon Ersson, f. 10 juni 1804. Ovanför namnet finns titeln **Nämndeman**. En annan anteckning ovanför är ännu inte slutläst. 
+- Hustru Karin Nilsdotter, f. 1811, födelseort Nianfors.
+- S. Eric f. 1841, D. Anna f. 1843, S. Nils f. 1846, D. Cathrina f. 1850, S. Jonas f. 1854 (korsmarkerad/avliden), S. Jonas f. 1856. Förnamnen, årtalen och familjerollerna är lästa i källan; exakta födelsedagar behöver jämföras mot dopboken.
+- Längre ned i samma uppslag: Eric Ersson, f. 28 augusti 1811 (bror, enligt AI:6 och senare register).
+
+**Slutsats:** Jon och Eric har samma exakta födelsedatum som bröderna Jonas och Eric i AI:6 (1812–1818, s. 19). Nils och Jonas står som söner i samma familj. Detta ger direkt släktbelägg för att de var bröder, och mycket starkt stöd för identifieringen av Jan/Jon som säljare 1877, Nils Jonsson Sandin som köpare 1877/säljare 1883 och Jonas Jonsson Vester som köpare 1883. Lagfartsboken länkar samma fastighet till 1926 och 1956. Separata förvärvshandlingar och födelsenotiser ska fortfarande kollationeras. Nämndemannaskapet är belagt i husförhöret; tjänstgöringsperioden är inte fastställd. Axels nämndemannatitel finns i tidigare pressindex; det är två skilda personer och olika typer av källor.
+
+**Källbilder:** [Helbild](bilder/jonjons-1851-1860-ai14-s33.svg) och [förstorad detalj](bilder/jonjons-1851-1860-ai14-s33-detalj.svg).
+
+### Fastebrevet 1852 – exakt arkivvolym
+
+Lagfartsboken blad 75, [H0006310_00078](https://sok.riksarkivet.se/bildvisning/H0006310_00078), hänvisar till ”Fastebref den 8 December 1852 å samma skattetal”. Enångers tingslags häradsrätts arkiv, SE/HLA/1040043, serie A II Småprotokoll, innefattar uppbuds- och lagfartsprotokoll. Exakt relevant volym är **SE/HLA/1040043/A II/6 (1846–1853)**, [volympost](https://sok.riksarkivet.se/arkiv/eDVUxOJGbqAzPVIiIEqJt3), Riksarkivet i Härnösand, depå Saltvik. Katalogen anger läsesal och saknar digitala bilder. Originalfastebrevet är alltså lokaliserat på volymnivå, inte läst. Ingen beställning gjord. Även småprotokollen A II:13 (1877), A II:18 (1883), A II:48 (1919) och A II:51 (1926) har läsesalsåtkomst enligt den granskade serieförteckningen; relevanta händelser och §§ ska beställas separat vid behov.
+
+**Fortsättning:** Njutångers AI:7 1818–1823, AI:8 1824–1829, AI:9 1829–1834, AI:10 1834–1840, AI:11 1840–1844, AI:12 1845–1849. Alla har bildvisning i katalogen. Prioritera när Jon tar över hemmansbruket och hur Eric Jonssons ägande övergår. Kontrollera födelsenotiser för Nils och Jonas. Notera att det äldre hemmansskattetalet i AI:14 inte utan separat kontroll får översättas till modernt fastighetsnummer. 
+
+Arkivversion 2.21: 121 sparade källbilder (två nya bilder från ett uppslag). 
