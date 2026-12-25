@@ -357,3 +357,25 @@ Lagfartsboken blad 75, [H0006310_00078](https://sok.riksarkivet.se/bildvisning/H
 **Fortsättning:** Njutångers AI:7 1818–1823, AI:8 1824–1829, AI:9 1829–1834, AI:10 1834–1840, AI:11 1840–1844, AI:12 1845–1849. Alla har bildvisning i katalogen. Prioritera när Jon tar över hemmansbruket och hur Eric Jonssons ägande övergår. Kontrollera födelsenotiser för Nils och Jonas. Notera att det äldre hemmansskattetalet i AI:14 inte utan separat kontroll får översättas till modernt fastighetsnummer. 
 
 Arkivversion 2.21: 121 sparade källbilder (två nya bilder från ett uppslag). 
+
+
+## 25 december 2026 – generationsskiftet kring 1840 verifierat i fyra uppslag
+
+| Volym | Sida och bildid | Belägg |
+|---|---|---|
+| AI:7 1818–1823 | [s. 22, C0031784_00031](https://sok.riksarkivet.se/bildvisning/C0031784_00031) | Erik Jonsson bonde i Westtjär nr sub 1; hustru Kerstin Ericsdotter, barn Jonas, Cathrina, Erik, Olof. |
+| AI:10 1834–1840 | [s. 29, C0031787_00041](https://sok.riksarkivet.se/bildvisning/C0031787_00041) | Eric Jonsson ännu bonde med samma familj och son Jonas f. 10 juni 1804. |
+| AI:11 1840–1844 | [s. 32, C0031788_00044](https://sok.riksarkivet.se/bildvisning/C0031788_00044) | Eric antecknad som gamle bonden; son Jonas hänvisas nedåt, där Jon Ersson har samma födelsedatum och hänvisning uppåt. Jon är bonde, gift 1840, Karin Nilsdotter från Nianfors 1840, barn Eric 1841 & Anna 1843. |
+| AI:12 1845–1849 | [s. 33, C0031789_00045](https://sok.riksarkivet.se/bildvisning/C0031789_00045) | Jon bonde med hustrun och barnen, inklusive Christina 1845 (struken, död), Nils 1846, Cathrina 1850 (tillägg). Fadern, gamle bonden Eric Jonsson, dödsantecknad 1846 (preliminär läsning 14 december), Kerstin Ericsdotter 7 oktober 1849. |
+
+**Avgörande:** AI:11 s. 32 visar samma födelsedatum för sonen Jonas och bonden Jon Ersson, med hänvisningar mellan raderna. Det bekräftar direkt identiteten samt generationsskiftet i brukandet kring 1840, och AI:12 anger Eric uttryckligen som fadern. Detta knyter den sedan tidigare dokumenterade familjen hos Eric Jonsson (1774) till nästa generation och således via AI:14 till sönerna Nils (1846) och Jonas (1856). Den juridiska ägarövergången före det i lagfartsboken angivna fastebrevet 8 december 1852 återstår. Skattetal och exakt datum för dödsnotiserna kollationeras. Sök bouppteckningarna efter Eric och Kerstin (1846, 1849), möjliga arvskifteshandlingar och det i läsesal lokaliserade fastebrevet 1852. Familjen kan ha överfört ägandet tidigare eller först i samband med arvet; ingetdera är ännu bevisat.
+
+**Källbilder:** sex bilder (fyra uppslag och två detaljer):
+- [AI:7 (1818–1823), s. 22, Eric Jonsson med familj](bilder/jonjons-1818-1823-ai7-s22.svg)
+- [AI:10 (1834–1840), s. 29, Eric Jonsson med familj](bilder/jonjons-1834-1840-ai10-s29.svg)
+- [AI:11 (1840–1844), s. 32, två generationer på Westtjär](bilder/jonjons-1840-1844-ai11-s32.svg)
+- [AI:11 s. 32, detalj: Jon Ersson gift 1840, gamle bonden Eric Jonsson](bilder/jonjons-1840-1844-ai11-s32-detalj.svg)
+- [AI:12 (1845–1849), s. 33, Jons hushåll](bilder/jonjons-1845-1849-ai12-s33.svg)
+- [AI:12 s. 33, detalj: fadern Eric och Kerstin med dödsanteckningar](bilder/jonjons-1845-1849-ai12-s33-detalj.svg)
+
+Arkivversion 2.22, 127 bildfiler (åtta nya sedan 2.20). Uppdaterat personregister, tidslinje, källregister, ägarkedja, forskningslogg. 
