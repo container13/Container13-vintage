@@ -1,8 +1,8 @@
 'use strict';
 // Upgrade the version when publishing any application asset in this directory.
-const CACHE='jonjons-skogsbruksplan-v3.0.1';
+const CACHE='jonjons-skogsbruksplan-v3.0.2';
 const ROOT=new URL(self.registration.scope);
-const files=['index.html','manifest.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png','near-map.bin'];
+const files=['index.html','manifest.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png'];
 const urls=files.map(p=>new URL(p,ROOT).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
