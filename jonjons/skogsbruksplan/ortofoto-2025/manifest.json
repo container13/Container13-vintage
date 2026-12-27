@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "bytes": 55493179,
+  "source": "Ortofoto Nedladdning 2025, © Lantmäteriet, bearbetat, CC BY 4.0",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "parts": [
+    {
+      "name": "part-000.bin",
+      "bytes": 59517
+    },
+    {
+      "name": "part-001.bin",
+      "bytes": 4320000
+    },
+    {
+      "name": "part-002.bin",
+      "bytes": 8640000
+    },
+    {
+      "name": "part-003.bin",
+      "bytes": 8640000
+    },
+    {
+      "name": "part-004.bin",
+      "bytes": 8640000
+    },
+    {
+      "name": "part-005.bin",
+      "bytes": 8640000
+    },
+    {
+      "name": "part-006.bin",
+      "bytes": 8640000
+    },
+    {
+      "name": "part-007.bin",
+      "bytes": 7913662
+    }
+  ]
+}
