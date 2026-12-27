@@ -1,8 +1,8 @@
 'use strict';
 // Upgrade the version when publishing any application asset in this directory.
-const CACHE='jonjons-skogsbruksplan-v3.5.5';
+const CACHE='jonjons-skogsbruksplan-v3.5.6';
 const ROOT=new URL(self.registration.scope);
-const files=['index.html','manifest.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png','topo-00.bin','topo-01.bin','topo-02.bin','topo-03.bin','topo-04.bin','topo-05.bin','topo-06.bin','topo-07.bin','topo-08.bin','parcel-import.js'];
+const files=['index.html','manifest.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png','topo-00.bin','topo-01.bin','topo-02.bin','topo-03.bin','topo-04.bin','topo-05.bin','topo-06.bin','topo-07.bin','topo-08.bin','parcel-import.js','jordbruk-2025.js'];
 const urls=files.map(p=>new URL(p,ROOT).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
@@ -22,3 +22,4 @@ self.addEventListener('fetch',event=>{
  if(!key)return;
  event.respondWith((async()=>{const cache=await caches.open(CACHE);const cached=await cache.match(key);return cached||fetch(request)})());
 });
+
