@@ -1,6 +1,6 @@
 'use strict';
 // Upgrade the version when publishing any application asset in this directory.
-const CACHE='jonjons-skogsbruksplan-v3.6.5';
+const CACHE='jonjons-skogsbruksplan-v3.7.0';
 const ROOT=new URL(self.registration.scope);
 const files=['index.html','manifest.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png','topo-00.bin','topo-01.bin','topo-02.bin','topo-03.bin','topo-04.bin','topo-05.bin','topo-06.bin','topo-07.bin','topo-08.bin','parcel-import.js','jordbruk-2025.js'];
 const urls=files.map(p=>new URL(p,ROOT).href);
