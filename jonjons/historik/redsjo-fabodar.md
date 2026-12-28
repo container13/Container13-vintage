@@ -1,6 +1,6 @@
 # Redsjö – fäbodar, skattläggning och fastighetsursprung
 
-Forskningsanteckning 2026-12-24. JonJons / Västtjär 1:3. Källfynd skiljs från hypoteser.
+Forskningsanteckning 2026-12-24, uppdaterad 2026-12-28. JonJons / Västtjär 1:3. Källfynd skiljs från hypoteser.
 
 ## Säkra fynd
 
@@ -11,7 +11,7 @@ Forskningsanteckning 2026-12-24. JonJons / Västtjär 1:3. Källfynd skiljs frå
 - **1838, V35-16:4**, bild 1: konceptkarta med årtalet 1837, över Redsjö bys hemägor på Redsjö kronoallmänning, Njutångers socken, inför skattläggningsberedning.
 - **1852, 21-NIA-14**, bilder 3–4: handlingar om utbrytning av skog vid Redsjö fäbodar. Full text ej genomgången.
 - **Alfabetiska register 21-NIA-ALFR**, bild 4 (Redsjö nr 2): refererar till Njutånger akt 979, utomplansbestämmelser, verkställd 1963 och fastställd 16 mars 1964. Registerbeteckningarna på raden förefaller omfatta ett intervall inom Redsjö nr 2; exakt avläsning och ingående fastigheter bör verifieras mot själva akten. Detta är inte en bildningsakt.
-- **1865, 21-NIA-17**: arealavmätning, ännu inte genomläst.
+- **1865, 21-NIA-17**: arealavmätning. Originalakten har hämtats i sin helhet (13 PDF-sidor). På PDF-sida 6, protokollets s. 3, anges uttryckligen en bonde på hemmanet Västtjär nr 1 som delägare i Redsjö fäbodlag. Se ny källkontroll nedan.
 
 ## Källvisningar
 
@@ -25,7 +25,7 @@ Forskningsanteckning 2026-12-24. JonJons / Västtjär 1:3. Källfynd skiljs frå
 
 ## Öppet forskningsspår
 
-Redsjö 2:11 och 2:9 har samma traktnamn och blocknummer. Det bevisar inte samma bildningsförrättning eller direkt gemensam stamfastighet. En möjlig historisk förklaring är att hemgårdar i Västtjär haft fäbodmark i Redsjö som senare registrerats separat. Belägg för vilka specifika Västtjärsgårdar som hade del i fäbodarna återstår. Det är inte fastställt när 2:11 bildades eller hur den överläts 1956. Begär fullständiga fastighetsregisteruppgifter inklusive ursprung, tidigare beteckning och bildningsakt för 2:9 och 2:11, samt historiska lagfarter; kontrollera 2:10 vid behov. För äldre inskrivningar, Riksarkivet.
+Redsjö 2:11 och 2:9 har samma traktnamn och blocknummer. Det bevisar inte samma bildningsförrättning eller direkt gemensam stamfastighet. En möjlig historisk förklaring är att hemgårdar i Västtjär haft fäbodmark i Redsjö som senare registrerats separat. Västtjär nr 1 är uttryckligen belagt som hemman med en delägare i fäbodlaget 1865. Vilken modern fastighetsgren och exakt marklott som avsågs återstår. Det är inte fastställt när 2:11 bildades eller hur den överläts 1956. Begär fullständiga fastighetsregisteruppgifter inklusive ursprung, tidigare beteckning och bildningsakt för 2:9 och 2:11, samt historiska lagfarter; kontrollera 2:10 vid behov. För äldre inskrivningar, Riksarkivet.
 
 Sök även i Västtjärs 1775–1776 skiftesakter efter Redsjö/Resjö, fäbodar och utägor. Originalbilderna i denna anteckning är länkade men ännu inte kopierade till bildarkivet.
 
@@ -35,3 +35,11 @@ ISOF:s register för Nianfors socken, bebyggelsenamn/uppteckningar, innehåller 
 
 - [ISOF – register Nianfors socken](https://www4.isof.se/NAU/scans/_s1xx001/511223d1.htm)
 - [Redsjövallen, Lars Larsson 1932, originalkort 0000076a](https://www4.isof.se/NAU/scans/_s2xx001/511223d1/p3/0000076a.pdf)
+
+## Ny källkontroll 28 december 2026 – Västtjär i Redsjö fäbodlag 1865
+
+- **21-NIA-17, PDF-sida 6, protokollets s. 3 (23 oktober 1865):** tydlig läsning av sakuppgiften: en bonde på hemmanet Westtjärn nr 1, ”delegare i Redsjö fäbodlag”, var personligen närvarande. Namnet läses preliminärt som Staffan Olsson (stavningen bör kontrolleras). Möjlig identitet: Stefan Olofsson i akt 21-NJU-AVS306 från 1871–1872; samma hemman men identiteten är inte slutligt styrkt. Detta är ett direkt samtida belägg för Västtjärs fäbodanknytning, inte ett bevis för att just dagens 1:3 hade dagens 2:11 då.
+- PDF-sida 10, original s. 10: fullmakt från Njutånger, daterad 22 oktober 1865; flera namn och bomärken. Fullständig transkription återstår.
+- Kartan, protokoll och arealtabeller finns i den kompletta originalakten. Ingen säker geografisk identifiering av dagens 2:11 i 1865 års karta ännu.
+- Fastighetsregistrets anmärkning kontrollerad i originalutdrag daterat 25 november 2026: den uttryckliga anknytningen mellan Västtjär 1:3 och Redsjö 2:11 hänvisar till akt **21-NIA-23**. Sökning på aktnumret i öppna Historiska kartor (Nianfors) gav ingen träff. Sökning på orten Redsjö gav 11 poster, inte denna akt. Aktens innehåll, datum och juridiska betydelse är därför fortfarande okända. Begär akt och ursprungsuppgifter via Lantmäteriet; dra inte slutsats om bildningsår från aktnumret.
+- [Originalakt 21-NIA-17](https://historiskakartor.lantmateriet.se/hk/viewer/internal/21-nia-17/0002vhbv/lm21/REG/21-nia-17/Arealavm%C3%A4tning).
