@@ -130,6 +130,9 @@ body:has(#standSheet:not([hidden])){overflow:hidden}
 #app .mapSettings .panelHead,#app .mapSettings .layers,#app .mapSettings .seg,#app .mapSettings .nearSwitches{padding:10px;gap:8px}
 body.toolsOpen #planKeyLegend:not([hidden]){display:block}
 #floatingCloseTools:not([hidden]){display:block!important;z-index:27}
+}@media (min-width:851px), (orientation:landscape) and (min-width:600px){
+#app .mapSettings:not([hidden]){inset:max(54px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));width:auto;max-width:none;padding:14px 14px 80px}
+#app .mapSettings .tablewrap{max-width:100%;overflow-x:auto}
 }</style>
 </head>
 <body>
@@ -599,7 +602,7 @@ $('quickFly').onclick=()=>{if(!satellite||orthoMode)$('sat').click()};
 function noBasemap(){leaveOrtho();satellite=false;setTopoMode(false);basemapNone=true;$('sat').classList.remove('active');$('sat').textContent='Flygfoto online';$('noneMap').classList.add('active');$('noneMap').setAttribute('aria-pressed','true');draw()}
 $('noneMap').onclick=noBasemap;$('quickNone').onclick=()=>{if(!basemapNone)noBasemap()};
 $('quickOrtho').onclick=async()=>{if(orthoMode||orthoBusy)return;if(orthoRestorePromise)await orthoRestorePromise;if(orthoMode||orthoBusy)return;if(!ortho&&$('mapSettings').hidden)$('toolsToggle').click();$('orthoMap').click()};
-const APP_VERSION='3.7.1';let pwaRegistration=null,hadController=false,updatePending=false,reloading=false;
+const APP_VERSION='3.7.2';let pwaRegistration=null,hadController=false,updatePending=false,reloading=false;
 function pwaStatus(msg){$('pwaStatus').textContent='Version '+APP_VERSION+' · '+msg}
 function applyUpdate(){if(reloading)return;reloading=true;const el=document.activeElement;if(el&&typeof el.blur==='function')el.blur();location.reload()}
 $('applyUpdate').onclick=applyUpdate;
