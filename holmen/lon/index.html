@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="sv">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="app-version" content="0.5.46"><meta name="theme-color" content="#153a37"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-studio.png">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="app-version" content="0.5.47"><meta name="theme-color" content="#153a37"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-studio.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-studio-192.png">
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Lön">
@@ -433,6 +433,60 @@ body[data-design="original"] .simple-transfer-row:not([hidden]),body[data-design
 #designDialog .view-preview--original .view-preview-body i:nth-child(n+5){display:none}
 @media(max-width:350px){#designDialog .design-options{padding:10px}#designDialog .view-choice{column-gap:8px;padding:9px 10px;grid-template-columns:46px minmax(0,1fr) 22px}#designDialog .view-preview{width:46px;height:61px}#designDialog .view-choice small{font-size:11.5px}}
 @media(prefers-reduced-motion:reduce){#designDialog .view-choice{transition:none}}
+</style><style>
+/* Small salary-history affordance in the existing form; no additional main-screen row. */
+.salary-history-field{position:relative}
+.salary-history-field>#salary{padding-right:44px!important}
+#salaryHistoryOpen{position:absolute;right:2px;bottom:2px;width:40px;height:40px;min-height:40px;display:grid;place-items:center;background:transparent;border:0;border-left:1px solid var(--line);border-radius:0 7px 7px 0;padding:0;color:var(--accent);box-shadow:none}
+#salaryHistoryOpen .clock-symbol{width:17px;height:17px;border:1.75px solid currentColor;border-radius:50%;position:relative}
+#salaryHistoryOpen .clock-symbol::before{content:"";position:absolute;left:6px;top:3px;width:5px;height:5px;border-left:1.75px solid currentColor;border-bottom:1.75px solid currentColor}
+#salary[readonly]{cursor:pointer}
+#manageQuick{display:grid;gap:8px;margin:0 0 4px}
+#manageQuick button{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;background:#e8f1eb;color:#17694f;border-color:#dbe5dc}
+#aboutDialog,#salaryHistoryDialog{--info-dark:#142e31;--info-lime:#bce99f;width:min(460px,calc(100% - 24px));max-height:calc(100dvh - 26px);padding:0;border-radius:20px;background:#f6f7f3;color:#172e31;box-shadow:0 24px 70px #081e2559;overflow:auto}
+#aboutDialog::backdrop,#salaryHistoryDialog::backdrop{background:#10282bb2;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+#aboutDialog .info-head,#salaryHistoryDialog .info-head{padding:18px 18px 16px;background:var(--info-dark);color:#f5faf7;display:flex;gap:10px;justify-content:space-between;align-items:flex-start}
+#aboutDialog .info-head h2,#salaryHistoryDialog .info-head h2{color:#f5faf7;margin:5px 0 3px;font-size:23px;font-weight:750;line-height:1.16;letter-spacing:-.03em}
+#aboutDialog .info-head small,#salaryHistoryDialog .info-head small{color:#b4ccc4}
+#aboutDialog .info-head .x,#salaryHistoryDialog .info-head .x{min-height:44px;min-width:40px;color:#e5efeb;background:#ffffff0b;border-color:#ffffff30;box-shadow:none}
+#aboutDialog .info-mark{display:grid;place-items:center;width:34px;height:34px;border:1.5px solid var(--info-lime);border-radius:50%;color:var(--info-lime);font-size:23px;font-weight:750;margin:0 0 9px}
+#aboutDialog .info-body,#salaryHistoryDialog .info-body{padding:16px;display:grid;gap:12px}
+#aboutDialog p,#salaryHistoryDialog p{margin:0;font-size:14px;line-height:1.5}
+#aboutDialog h3,#salaryHistoryDialog h3{margin:0;font-size:15px}
+#aboutDialog .info-note{padding:13px;border:1px solid #d6e3d8;background:#e6efe5;border-radius:12px;display:grid;gap:5px}
+#aboutDialog .info-views{display:grid;gap:7px}
+#aboutDialog .info-views>div{display:grid;grid-template-columns:74px 1fr;gap:7px;align-items:baseline}
+#aboutDialog .info-views strong{font-size:14px}
+#aboutDialog .info-views small{font-size:13px;line-height:1.4;color:#566a6c}
+#aboutDialog details{margin:0;border:1px solid #dbe3dd;padding:10px 12px;border-radius:10px;background:white}
+#aboutDialog ul{font-size:13px;padding-left:18px;margin:8px 0;color:#43595a}
+#aboutDialog li+li{margin-top:5px}
+#aboutDialog .info-bottom{display:grid;gap:8px;text-align:center;padding:0 16px 16px}
+#aboutDialog #aboutDone{background:var(--info-lime);color:#142e31;border:0;border-radius:12px;min-height:46px;font-weight:750}
+#salaryHistoryDialog .history-summary{background:#e5efe3;padding:13px;border-radius:12px;display:grid;gap:3px}
+#salaryHistoryDialog .history-summary strong{font-size:23px;line-height:1.25;color:#17694f;font-variant-numeric:tabular-nums}
+#salaryHistoryDialog .history-base{display:grid;grid-template-columns:1fr auto;align-items:end;gap:8px}
+#salaryHistoryDialog .history-base button{min-height:44px}
+#salaryHistoryDialog #salaryHistoryList{display:grid;gap:7px}
+#salaryHistoryDialog .history-row{background:#fff;border:1px solid #dce5df;border-radius:12px;padding:12px;display:grid;gap:7px}
+#salaryHistoryDialog .history-row>div:first-child{display:flex;justify-content:space-between;gap:6px;align-items:baseline}
+#salaryHistoryDialog .history-row strong{font-variant-numeric:tabular-nums;color:#17694f}
+#salaryHistoryDialog .history-row small{color:#566a6c}
+#salaryHistoryDialog .history-actions{display:flex;gap:6px;justify-content:flex-end}
+#salaryHistoryDialog .history-actions button{min-height:36px;font-size:12px;padding:5px 10px}
+#salaryHistoryDialog .history-actions button:last-child{color:#9e3333}
+#salaryHistoryDialog #salaryHistoryForm{display:grid;gap:10px;background:white;border:1px solid #dbe3dd;padding:12px;border-radius:12px}
+#salaryHistoryDialog #salaryHistoryForm .form-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#salaryHistoryDialog #salaryHistoryForm input,.salary-revision-fields input{min-width:0;font-size:16px}
+#salaryHistoryDialog .history-save-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#salaryHistoryDialog .history-save-actions .primary{background:#17694f;color:white;border-color:#17694f}
+#salaryHistoryDialog #salaryHistoryAdd{border:1px dashed #7ca997;color:#17694f;background:#eef5ed;min-height:44px}
+#salaryHistoryDialog .history-message{font-size:13px;color:#17694f}
+#salaryHistoryDialog #salaryHistoryError{color:#9e3333;font-size:13px}
+.salary-revision-fields{padding:12px;border:1px solid #c9ddd1;border-radius:10px;background:#f0f7ef;margin:8px 0}
+.salary-revision-fields p{font-size:13px;margin:0 0 8px}
+@media(max-width:350px){#salaryHistoryDialog #salaryHistoryForm .form-grid,.salary-revision-fields .form-grid{grid-template-columns:1fr}}
+@media print{#salaryHistoryOpen{display:none!important}}
 </style></head>
 <body><header><div class="salary-header"><button id="designOpen" type="button" aria-label="Välj design" title="Välj design"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M10 9v12"/></svg></button><button id="manageOpen" type="button" aria-label="Inställningar" title="Inställningar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/><path d="M10 2h4l.6 3 2 .9 2.6-1.6 2.8 2.8-1.6 2.6.9 2 3 .6v4l-3 .6-.9 2 1.6 2.6-2.8 2.8-2.6-1.6-2 .9-.6 3h-4l-.6-3-2-.9-2.6 1.6L2 21.5l1.6-2.6-.9-2-3-.6v-4l3-.6.9-2L2 7.1l2.8-2.8 2.6 1.6 2-.9z" transform="translate(2 0) scale(.83)"/></svg></button><a href="../skiftbyte/">← Skiftbyteskalkylator</a><h1>Lönekalkylator</h1><p>Iggesund · Cellulosa &amp; KM 1–2 · Rullande 6-veckorsschema</p></div></header>
 <div id="update" class="update" hidden>Ny version finns. <button id="reload">Uppdatera nu</button></div>
@@ -441,10 +495,38 @@ body[data-design="original"] .simple-transfer-row:not([hidden]),body[data-design
 <section class="card month-card"><div class="annual-heading"><h2>Arbetsmånad</h2><div class="annual-summary" title="Tolv utbetalningar januari–december för valt år, med nuvarande månadslön och registrerade händelser."><span id="annualLabel">Prel. årslön brutto</span><strong id="annualGross">–</strong></div></div><div class="nav"><div><div class="nav-group"><button id="prev" aria-label="Föregående månad">‹</button><select id="month" hidden aria-hidden="true" tabindex="-1"></select><output id="monthDisplay" class="nav-value" aria-live="polite"></output><button id="next" aria-label="Nästa månad">›</button></div></div><div><div class="nav-group"><button id="prevYear" aria-label="Föregående år">‹</button><select id="year" hidden aria-hidden="true" tabindex="-1"></select><output id="yearDisplay" class="nav-value" aria-live="polite"></output><button id="nextYear" aria-label="Nästa år">›</button></div></div></div><p id="monthInfo" class="muted"></p><p id="cutoffInfo" class="muted" style="margin-bottom:0"></p></section>
 <section class="summary-card"><div class="card salary-card"><div class="muted" id="totalLabel">Beräknad utbetalning</div><div class="total" id="gross">–</div><div id="net" class="muted"></div><div id="payInfo" class="muted" style="margin-top:5px"></div><div id="diff" class="diff"></div><div id="actualPay" class="actual-pay" hidden></div><div class="wage-grid" id="manualMetrics"><div class="metric">Schemalagd tid<strong id="scheduled">–</strong></div><div class="metric">Arbetad tid<strong id="worked">–</strong></div><div class="metric">Övertid<strong id="summaryOt">–</strong></div><div class="metric">Frånvaro<strong id="summaryAbs">–</strong></div></div></div><div class="card" style="margin-top:12px"><div class="card-heading"><h2 id="payPartsHeading">Lönens delar</h2><button id="print" type="button">Skriv ut / PDF</button></div><div id="lines" class="lineitems"></div><section id="slipCompare" class="slip-compare" hidden></section><div id="warnings" class="note" hidden></div><details id="rates"><summary>Visa timmar och ersättningsnivåer</summary><div id="rateLines" class="lineitems"></div><p class="muted">M = fast månadslön före U-avdrag. Övertid räknas utan ytterligare OB. Vid komp sparas en timme per arbetad ÖT-timme och M/175 per timme dras från utbetalningen. Se beräkningsunderlaget nedan.</p></details></div></section>
 <section class="card calendar-card"><div class="calendar-heading"><h2 id="calendarMonth" aria-live="polite">Din kalender</h2><div class="calendar-nav"><button id="calendarPrev" type="button" aria-label="Föregående månad">‹</button><button id="calendarNext" type="button" aria-label="Nästa månad">›</button></div></div><p class="muted calendar-help" id="calendarHelp"></p><div class="week" aria-hidden="true"><span>Mån</span><span>Tis</span><span>Ons</span><span>Tor</span><span>Fre</span><span>Lör</span><span>Sön</span></div><div id="cal" class="calendar"></div><div class="legend"><span><b class="F">F</b>Förmiddag</span><span><b class="E">E</b>Eftermiddag</span><span><b class="N">N</b>Natt</span><span><b class="D">APT</b>Träff</span><span><b class="U">U</b>Ej utlagd U-tid</span><span><b style="background:#e8d8f6;color:#5f367d">SH</b>Storhelg</span><span><b style="background:#e9e3f2;color:#5f4771">H+</b>Före storhelg</span><span><b style="background:#ffdf9a;color:#684007">25</b>25-kronan</span></div><p id="slipLegend" class="muted" hidden><span class="flag slip-import">SEM / KOMP</span> Lila = från lönespec</p><div class="month-events"><h3>Inlagda händelser</h3><div id="eventList"></div><div id="importedEvents" class="imported-events" hidden></div></div></section>
-<section class="card foot"><details style="border-top:0;margin:0;padding:0"><summary>Så räknas lönen · avtal och begränsningar</summary><p>Vald arbetsmånad löper från den första dagen kl. 06.00 till nästa månads första dag kl. 06.00. Grundlönen för utbetalningsmånaden plus föregående arbetsmånads OB, övertid och U-tid visas. Registrerade avdrag och övriga avvikelser antas också följa nästa lönekörning; kontrollera individuella löneposter. Samma angivna månadslön används tills vidare för båda månaderna. Grundschemat är en löpande 42-dagarscykel förankrad i det faktiska 2027-schemat. Utanför 2027 är grundpass och U-perioder extrapolerade, inte verifierade historiska eller framtida bemanningslistor. APT-datum är inlagda från 2027 års schema; andra år kan APT registreras i kalendern. Underlag: lokalavtal Iggesund 2025 §§ 8–11, 13; Pappers centralavtal 2025–2027 §§ 4, 8, 9, 11, 13 och 12-timmarsschemat 2027.</p><p>Ordinarie OB: M/528 vardagskväll/natt, M/237 helg, M/132 vid trettondagen, Kristi himmelsfärdsdag och allhelgona enligt avtalets klockslag. Storhelgs-OB M/69 och ÖT M/50 räknas automatiskt från kl. 06 på första storhelgsdagen till kl. 06 efter sista storhelgsdagen: nyår 48 h (från nyårsafton), påsk 96 h (från långfredagen), första maj 24 h, pingst 48 h (från pingstafton), nationaldagen 24 h, midsommar 72 h (från midsommarafton) och jul 72 h (från julafton). Kvällen före respektive första storhelgsdag, kl. 17–06, gäller OB M/99 och ÖT M/70. Brytpunkten 06 är bekräftad av användaren; längder och ersättningsnivåer följer centralavtalets §4 A mom 2 a, §8 mom 1 c och §9 mom 3 samt lokalavtalets §§8–9. Lokala ändringar kan anges under fler inställningar. Vid överlappande helgperioder räknas endast en nivå, den särskilda storhelgsnivån har företräde. 25-kronan räknas automatiskt på arbetad tid mellan kl. 14 och 06 på midsommar-, jul- och nyårsafton: förhöjt prisbasbelopp/648, med timpriset avrundat till ören. Natten räknas till aftonens år. För 2006–2027 är förhöjda prisbasbelopp inlagda; vid andra år flaggas saknat belopp. Utkastet räknar även tillägget vid extra arbete i intervallet; kontrollera lokal tillämpning vid övertid, U-tid, delpass och helgens 12-timmarsskift. Källa: lokalavtal 2025 s. 19 samt <a href="https://www.faronline.se/dokument/fakta-och-siffror/fs_basbelopp/" target="_blank" rel="noopener">historiska basbelopp</a>, <a href="https://www.scb.se/hitta-statistik/statistik-efter-amne/priser-och-ekonomiska-tendenser/priser/konsumentprisindex-kpi/pong/statistiknyhet/prisbasbeloppet-for-ar-2026/" target="_blank" rel="noopener">SCB 2026</a> och <a href="https://www.regeringen.se/artiklar/2026/09/prisbasbelopp-for-2027-faststallt" target="_blank" rel="noopener">2027 års beslut</a>. Arbete och rengöring registreras som antal gånger gånger ett eget à-pris (23 kr/st är bekräftat för 2026). Det är ett rörligt tillägg och påverkar inte OB-/ÖT-underlaget. Anmäld U-tid M/277 plus OB; icke anmäld U-tid M/99 plus OB. Årsvalet för utfyllnadstid är 0, 42, 84 eller 125 timmar (lokalavtal §4 B). U-tiden förläggs flexibelt; registrera faktiskt arbetade pass. U-tidsvalet sätter årsramen, inte fiktiva pass. Månadsavdraget för 0 skift är 5,95 % av fasta månadslönen, kontrollräknat mot lönespecifikationer. För 1 och 2 skift uppskattas avdraget proportionellt mot de bortvalda årstimmarna (3,95 % respektive 1,95 %); exakta nivåer behöver bekräftas. 3 skift innebär inget sådant avdrag. Du kan ange en egen bekräftad avdragsprocent under fler inställningar. Avdraget är oberoende av inlagda arbetspass och dras för utbetalningsmånaden. Timpriser för OB, ÖT och U-tid avrundas till ören före summering. Icke anmäld U-tid registreras särskilt och betalas M/99 plus ordinarie OB enligt bekräftad lokal tillämpning. Den räknas inte av från det tecknade årsvalet.</p><p>Betald semester: 0,8 % av månadslönen per registrerad betald semesterdag. Lokalt ska semester på schematid normalt återarbetas, annars M/175 i avdrag per timme. Tillägget betalas enligt lokalavtalet följande månad; här visas intjänat tillägg. Övriga semestertillägg, X-skiftsavtal, individuella tillägg, produktionsövertid och kompbankens saldo ingår inte. Vid övertid som sparas till kompbanken avräknas M/175 per timme från övertidsersättningen enligt centralavtalets § 4 C mom 2. Verktyget visar intjänade timmar, men hanterar inte bankens saldo, överföringsgränser eller eventuella utbetalningar av överskott. Komp­ledighet modelleras utan grundlöneavdrag och utan OB för den frånvarande tiden; eventuella särskilda utbetalningar behöver läggas in manuellt.</p><p>Sjukfrånvaro: enligt centrala § 15 mom 2 och lokala §§ 4 A och 15 gäller 36 timmars helgfri arbetsvecka, sjukavdrag M/158 per frånvarotimme och karens under 7,2 frånvarotimmar per sjuklöneperiod. Därefter 80 % av grundlön och bortfallande OB under dag 1–14; lediga dagar i en pågående period räknas som kalenderdagar. Ange sammanhängande sjukperioder inklusive lediga dagar. Återinsjuknande inom fem kalenderdagar räknas ihop, och registrerad historik används för högst tio karenstillfällen på tolv månader. Tidigare sjukfall som inte är registrerade är okända. Vid planerad U-tid används registrerade pass; om en U-vecka inte är planerad används lokalavtalets 6,2 timmar måndag–onsdag enligt U-val samt M/237 för måndag vid 125 h. Eventuellt bortfall av U-tidstillägg och 25-kronan behöver kontrolleras. Från dag 15 kan avdrag och ersättningar behöva läggas in manuellt; sjukpenning/AGS ingår inte. VAB: timavdrag M/158, ingen ersättning från Försäkringskassan ingår. Vid VAB under hela kalendermånaden behöver löneavdrag kontrolleras separat.</p><p>Föräldraledighet: timavdrag M/175 för kort period (högst fem arbetsdagar). Längre, deltid eller återkommande period kräver kontroll/manuell avdragsuppgift. Ingen ersättning från Försäkringskassan eller föräldralön ingår. Ingen automatisk kontroll av godkännande, arbetstidsgränser, dygnsvila eller veckovila. Vid övergång till sommartid betalas hela det schemalagda passet (12 h normalt) med ordinarie OB. Vid återgång till normaltid betalas den extra timmen med M/175 jämte tillämpligt OB enligt centralavtalets § 4 A mom 2 e. Extra pass över omställningen räknas på betald tid; delpass i omställningstimmen och frånvaro behöver kontrolleras separat.</p><p>Avtalsnivåer utanför perioden 1 april 2025–31 mars 2027 är en simulering med 2025 års nivåer. Kalkylen är ett planeringsstöd, inte ett lönebesked. Inmatade uppgifter sparas i webbläsaren på enheten, separat per skiftlag, och skickas inte till någon server.</p></details><div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px"><span>Version <span id="version">0.5.46</span> · Testutkast</span></div></section>
+<section class="card foot"><details style="border-top:0;margin:0;padding:0"><summary>Så räknas lönen · avtal och begränsningar</summary><p>Vald arbetsmånad löper från den första dagen kl. 06.00 till nästa månads första dag kl. 06.00. Grundlönen för utbetalningsmånaden plus föregående arbetsmånads OB, övertid och U-tid visas. Registrerade avdrag och övriga avvikelser antas också följa nästa lönekörning; kontrollera individuella löneposter. Samma angivna månadslön används tills vidare för båda månaderna. Grundschemat är en löpande 42-dagarscykel förankrad i det faktiska 2027-schemat. Utanför 2027 är grundpass och U-perioder extrapolerade, inte verifierade historiska eller framtida bemanningslistor. APT-datum är inlagda från 2027 års schema; andra år kan APT registreras i kalendern. Underlag: lokalavtal Iggesund 2025 §§ 8–11, 13; Pappers centralavtal 2025–2027 §§ 4, 8, 9, 11, 13 och 12-timmarsschemat 2027.</p><p>Ordinarie OB: M/528 vardagskväll/natt, M/237 helg, M/132 vid trettondagen, Kristi himmelsfärdsdag och allhelgona enligt avtalets klockslag. Storhelgs-OB M/69 och ÖT M/50 räknas automatiskt från kl. 06 på första storhelgsdagen till kl. 06 efter sista storhelgsdagen: nyår 48 h (från nyårsafton), påsk 96 h (från långfredagen), första maj 24 h, pingst 48 h (från pingstafton), nationaldagen 24 h, midsommar 72 h (från midsommarafton) och jul 72 h (från julafton). Kvällen före respektive första storhelgsdag, kl. 17–06, gäller OB M/99 och ÖT M/70. Brytpunkten 06 är bekräftad av användaren; längder och ersättningsnivåer följer centralavtalets §4 A mom 2 a, §8 mom 1 c och §9 mom 3 samt lokalavtalets §§8–9. Lokala ändringar kan anges under fler inställningar. Vid överlappande helgperioder räknas endast en nivå, den särskilda storhelgsnivån har företräde. 25-kronan räknas automatiskt på arbetad tid mellan kl. 14 och 06 på midsommar-, jul- och nyårsafton: förhöjt prisbasbelopp/648, med timpriset avrundat till ören. Natten räknas till aftonens år. För 2006–2027 är förhöjda prisbasbelopp inlagda; vid andra år flaggas saknat belopp. Utkastet räknar även tillägget vid extra arbete i intervallet; kontrollera lokal tillämpning vid övertid, U-tid, delpass och helgens 12-timmarsskift. Källa: lokalavtal 2025 s. 19 samt <a href="https://www.faronline.se/dokument/fakta-och-siffror/fs_basbelopp/" target="_blank" rel="noopener">historiska basbelopp</a>, <a href="https://www.scb.se/hitta-statistik/statistik-efter-amne/priser-och-ekonomiska-tendenser/priser/konsumentprisindex-kpi/pong/statistiknyhet/prisbasbeloppet-for-ar-2026/" target="_blank" rel="noopener">SCB 2026</a> och <a href="https://www.regeringen.se/artiklar/2026/09/prisbasbelopp-for-2027-faststallt" target="_blank" rel="noopener">2027 års beslut</a>. Arbete och rengöring registreras som antal gånger gånger ett eget à-pris (23 kr/st är bekräftat för 2026). Det är ett rörligt tillägg och påverkar inte OB-/ÖT-underlaget. Anmäld U-tid M/277 plus OB; icke anmäld U-tid M/99 plus OB. Årsvalet för utfyllnadstid är 0, 42, 84 eller 125 timmar (lokalavtal §4 B). U-tiden förläggs flexibelt; registrera faktiskt arbetade pass. U-tidsvalet sätter årsramen, inte fiktiva pass. Månadsavdraget för 0 skift är 5,95 % av fasta månadslönen, kontrollräknat mot lönespecifikationer. För 1 och 2 skift uppskattas avdraget proportionellt mot de bortvalda årstimmarna (3,95 % respektive 1,95 %); exakta nivåer behöver bekräftas. 3 skift innebär inget sådant avdrag. Du kan ange en egen bekräftad avdragsprocent under fler inställningar. Avdraget är oberoende av inlagda arbetspass och dras för utbetalningsmånaden. Timpriser för OB, ÖT och U-tid avrundas till ören före summering. Icke anmäld U-tid registreras särskilt och betalas M/99 plus ordinarie OB enligt bekräftad lokal tillämpning. Den räknas inte av från det tecknade årsvalet.</p><p>Betald semester: 0,8 % av månadslönen per registrerad betald semesterdag. Lokalt ska semester på schematid normalt återarbetas, annars M/175 i avdrag per timme. Tillägget betalas enligt lokalavtalet följande månad; här visas intjänat tillägg. Övriga semestertillägg, X-skiftsavtal, individuella tillägg, produktionsövertid och kompbankens saldo ingår inte. Vid övertid som sparas till kompbanken avräknas M/175 per timme från övertidsersättningen enligt centralavtalets § 4 C mom 2. Verktyget visar intjänade timmar, men hanterar inte bankens saldo, överföringsgränser eller eventuella utbetalningar av överskott. Komp­ledighet modelleras utan grundlöneavdrag och utan OB för den frånvarande tiden; eventuella särskilda utbetalningar behöver läggas in manuellt.</p><p>Sjukfrånvaro: enligt centrala § 15 mom 2 och lokala §§ 4 A och 15 gäller 36 timmars helgfri arbetsvecka, sjukavdrag M/158 per frånvarotimme och karens under 7,2 frånvarotimmar per sjuklöneperiod. Därefter 80 % av grundlön och bortfallande OB under dag 1–14; lediga dagar i en pågående period räknas som kalenderdagar. Ange sammanhängande sjukperioder inklusive lediga dagar. Återinsjuknande inom fem kalenderdagar räknas ihop, och registrerad historik används för högst tio karenstillfällen på tolv månader. Tidigare sjukfall som inte är registrerade är okända. Vid planerad U-tid används registrerade pass; om en U-vecka inte är planerad används lokalavtalets 6,2 timmar måndag–onsdag enligt U-val samt M/237 för måndag vid 125 h. Eventuellt bortfall av U-tidstillägg och 25-kronan behöver kontrolleras. Från dag 15 kan avdrag och ersättningar behöva läggas in manuellt; sjukpenning/AGS ingår inte. VAB: timavdrag M/158, ingen ersättning från Försäkringskassan ingår. Vid VAB under hela kalendermånaden behöver löneavdrag kontrolleras separat.</p><p>Föräldraledighet: timavdrag M/175 för kort period (högst fem arbetsdagar). Längre, deltid eller återkommande period kräver kontroll/manuell avdragsuppgift. Ingen ersättning från Försäkringskassan eller föräldralön ingår. Ingen automatisk kontroll av godkännande, arbetstidsgränser, dygnsvila eller veckovila. Vid övergång till sommartid betalas hela det schemalagda passet (12 h normalt) med ordinarie OB. Vid återgång till normaltid betalas den extra timmen med M/175 jämte tillämpligt OB enligt centralavtalets § 4 A mom 2 e. Extra pass över omställningen räknas på betald tid; delpass i omställningstimmen och frånvaro behöver kontrolleras separat.</p><p>Avtalsnivåer utanför perioden 1 april 2025–31 mars 2027 är en simulering med 2025 års nivåer. Kalkylen är ett planeringsstöd, inte ett lönebesked. Inmatade uppgifter sparas i webbläsaren på enheten, separat per skiftlag, och skickas inte till någon server.</p></details><div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px"><span>Version <span id="version">0.5.47</span> · Testutkast</span></div></section>
 </main>
 <section id="printSheet" class="print-sheet" aria-label="Lönesammanställning"></section>
-<dialog id="designDialog" aria-labelledby="designTitle"><div class="dialog-top"><h2 id="designTitle" tabindex="-1" autofocus>Välj vy</h2><button class="x" id="designClose" type="button" aria-label="Stäng"><span aria-hidden="true"></span></button></div><div class="design-options"><button type="button" class="view-choice" data-choice="simple"><span class="view-preview view-preview--simple" aria-hidden="true"><span class="view-preview-header"></span><span class="view-preview-fields"><i></i><i></i><i></i></span><span class="view-preview-pay"><i></i><i></i></span><span class="view-preview-body"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="view-preview-footer"><i></i><i></i><i></i></span></span><span class="view-choice-copy"><strong>Enkel</strong><small>Löneprognos och kalender på en skärm</small></span><span class="view-choice-check" aria-hidden="true"></span></button><button type="button" class="view-choice" data-choice="studio"><span class="view-preview view-preview--studio" aria-hidden="true"><span class="view-preview-header"></span><span class="view-preview-fields"><i></i><i></i><i></i></span><span class="view-preview-pay"><i></i><i></i></span><span class="view-preview-body"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="view-preview-footer"><i></i><i></i><i></i></span></span><span class="view-choice-copy"><strong>Studio</strong><small>Översikt, kalender och lönedetaljer</small></span><span class="view-choice-check" aria-hidden="true"></span></button><button type="button" class="view-choice" data-choice="original"><span class="view-preview view-preview--original" aria-hidden="true"><span class="view-preview-header"></span><span class="view-preview-fields"><i></i><i></i><i></i></span><span class="view-preview-pay"><i></i><i></i></span><span class="view-preview-body"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="view-preview-footer"><i></i><i></i><i></i></span></span><span class="view-choice-copy"><strong>Original</strong><small>Fullständig kalkyl i klassisk layout</small></span><span class="view-choice-check" aria-hidden="true"></span></button></div></dialog><dialog id="manageData" aria-labelledby="manageTitle"><div class="dialog-top"><h2 id="manageTitle">Inställningar</h2><button type="button" class="x" id="manageClose" aria-label="Stäng">×</button></div><div style="display:grid;gap:12px;padding:12px"><h3>Importerade lönespecifikationer</h3><div id="manageSlips"></div><button id="manageAllSlips" type="button">Radera alla lönespecifikationer</button><h3>Egna kalenderhändelser</h3><div class="manage-year"><button id="managePrev" type="button" aria-label="Föregående år">‹</button><strong id="manageYearText"></strong><button id="manageNext" type="button" aria-label="Nästa år">›</button></div><div id="manageMonths"></div><button id="manageDelete" type="button" style="color:#a32222"></button><p class="muted" id="manageCount"></p><h3>Säkerhetskopia</h3><button id="manageExport" type="button">Säkerhetskopiera</button><label>Återställ säkerhetskopia<input id="manageImport" type="file" accept=".json,application/json"></label><button id="manageReset" type="button" style="color:#a32222">Återställ hela kalkylatorn</button></div></dialog><dialog id="editor" aria-labelledby="editorTitle"><div id="editorScroll"><div class="dialog-top"><div><h2 id="editorTitle"></h2><p class="muted" id="editorShift"></p></div><button type="button" id="close" class="x" aria-label="Stäng" autofocus>×</button></div><div id="dayPay" class="daypay"></div><div id="dayEvents"></div><form id="eventForm"><label class="field">Händelse<select id="eventType"></select></label><div id="wholeWrap" class="field" hidden><label class="check"><input type="checkbox" id="whole" checked>Hela ordinarie passet</label></div><div id="sickWrap" class="field" hidden><label>Sjuk till och med<input id="sickEnd" type="date"></label><p class="muted" id="sickPeriodHint">Hela sjukperioden, även lediga dagar. Välj samma datum för en enda dag.</p><label class="check"><input id="sickNoKarens" type="checkbox">Utan karens (bekräftat undantag, välj vid periodens start)</label></div><div id="presetWrap" class="field" hidden><label id="presetLabel">Välj skift</label><div id="shiftPresets" class="shift-presets" role="group" aria-labelledby="presetLabel"></div></div><div id="times" class="form-grid"><label>Från<input id="start" type="time" step="60" value="06:00"></label><label>Till<input id="end" type="time" step="60" value="14:00"></label></div><p id="timeHint" class="muted"></p><div id="brokenWrap" class="field" hidden><label class="check"><input type="checkbox" id="brokenVacation">Bruten semester – alltid ÖT M/70</label></div><div id="otPayWrap" class="field" hidden><label>Övertidsersättning<select id="otPay"><option value="cash">Betalt</option><option value="comp">Komp – spara timmar</option></select></label><p id="otPayHint" class="muted" hidden></p></div><div id="vacWrap" hidden class="field"><label>Semester på schemalagd arbetstid<select id="vacMode"><option value="deduct">Löneavdrag M/175 per timme</option><option value="repay">Återarbetas timme mot timme</option></select></label></div><div id="parentWrap" hidden class="field"><label>Hur ska avdrag räknas?<select id="parentMode"><option value="short">Kort period – M/175 per timme</option><option value="manual">Ange avdrag själv</option></select></label></div><div id="cleanWrap" class="form-grid field" hidden><label>Antal (st)<input id="cleanCount" type="number" inputmode="numeric" min="1" max="10000" step="1" placeholder="T.ex. 12"></label><label>À-pris (kr/st)<input id="cleanRate" type="number" inputmode="decimal" min="0" max="10000" step="0.01" value="23"></label></div><div id="amountWrap" hidden class="field"><label id="amountLabel" for="amount">Belopp (kr)</label><input id="amount" type="number" step="0.01" inputmode="decimal" placeholder="T.ex. 500"></div><p id="typeHint" class="muted"></p></form></div><div class="slip-footer"><div id="formError" class="error" role="alert" hidden></div><div class="slip-footer-actions"><button type="button" id="cancelEdit">Avbryt</button><button type="submit" form="eventForm" class="primary" id="saveEvent">Lägg till</button></div></div></dialog>
+<dialog id="aboutDialog" aria-labelledby="aboutTitle">
+<div class="info-head"><div><span class="info-mark" aria-hidden="true">i</span><h2 id="aboutTitle" tabindex="-1">Din lön – innan lönebeskedet</h2><small>Holmen Iggesund · Cellulosa &amp; KM 1–2</small></div><button id="aboutClose" class="x" type="button" aria-label="Stäng">×</button></div>
+<div class="info-body"><p>Lönekalkylatorn ger dig en uppskattning av kommande bruttolön utifrån skiftschema, månadslön, tillägg och frånvaro.</p>
+<div class="info-note"><h3>Bra att veta</h3><p>Beräkningarna är vägledande. Den faktiska lönen kan avvika, till exempel vid individuella lönevillkor, särskilda ersättningar eller ändrade avtal. Kalkylatorn är ett fristående hjälpmedel, inte ett officiellt lönebesked från Holmen.</p></div>
+<h3>Välj den vy som passar dig</h3><div class="info-views"><div><strong>Enkel</strong><small>Snabb prognos och kalender på en skärm.</small></div><div><strong>Studio</strong><small>Modern översikt, kalender och lönedetaljer.</small></div><div><strong>Original</strong><small>Fullständig kalkyl i klassisk layout.</small></div></div>
+<p>I Studio och Original kan du importera lönespecifikationer, jämföra beräknad och faktisk bruttolön samt hämta egna uppgifter från Enkel.</p>
+<h3>Dina uppgifter</h3><p>Löneuppgifterna sparas lokalt i din webbläsare. Gör gärna en säkerhetskopia under Inställningar.</p>
+<details><summary>Källor och begränsningar</summary><ul><li>Lokalavtal Iggesund 2025 §§ 8–11, 13 och 15 a.</li><li>Pappers centralavtal 2025–2027 §§ 4, 8, 9, 11 och 13.</li><li>Rullande 12-timmarsschemat 2027 och kontroll mot lönespecifikationer.</li><li>Förhöjda prisbasbelopp enligt <a href="https://www.scb.se/" target="_blank" rel="noopener">SCB</a> och historiska basbelopp.</li></ul><p>U-tidsavdrag för 1–2 skift är uppskattade. Avtalsnivåer utanför april 2025–mars 2027 är simulerade; APT-datum utanför 2027 behöver kontrolleras. Retroaktiv lön är en uppskattning om du inte anger det faktiska beloppet.</p></details>
+</div><div class="info-bottom"><button id="aboutDone" type="button">Kom igång</button><small id="aboutVersion"></small></div>
+</dialog>
+<dialog id="salaryHistoryDialog" aria-labelledby="salaryHistoryTitle">
+<div class="info-head"><div><h2 id="salaryHistoryTitle" tabindex="-1">Lönehistorik</h2><small id="salaryHistoryContext">Månadslön före U-avdrag</small></div><button id="salaryHistoryClose" class="x" type="button" aria-label="Stäng">×</button></div>
+<div class="info-body">
+<div class="history-summary"><small id="historyCurrentLabel"></small><strong id="historyCurrentSalary"></strong><small id="historyCurrentNote"></small></div>
+<div class="history-base"><label>Lön före första ändringen (kr)<input type="number" id="historyBaseline" min="0.01" max="200000" step="0.01" inputmode="decimal"></label><button type="button" id="historySaveBase">Spara</button></div>
+<p class="muted">Denna lön används för månader innan första registrerade löneändringen.</p>
+<div id="salaryHistoryList"></div><button type="button" id="salaryHistoryAdd">+ Lägg till löneändring</button>
+<form id="salaryHistoryForm" hidden>
+<h3 id="historyFormTitle">Ny löneändring</h3>
+<label>Ny månadslön (kr)<input id="historyNewSalary" type="number" min="0.01" max="200000" step="0.01" inputmode="decimal" required></label>
+<div class="form-grid"><label>Gäller från<input id="historyFrom" type="month" min="1900-01" max="2100-12" required></label><label>Första nya utbetalning<input id="historyPay" type="month" min="1900-01" max="2100-12" required></label></div>
+<p class="muted" id="historyDelayText">Välj samma månad om höjningen betalas ut direkt.</p>
+<label id="historyRetroWrap" hidden>Retroaktiv bruttolön (valfritt, kr)<input type="number" id="historyRetro" min="-1000000" max="1000000" step="0.01" inputmode="decimal" placeholder="Beräkna automatiskt"></label>
+<p id="historyRetroPreview" class="history-message" hidden></p>
+<div class="history-save-actions"><button type="button" id="historyCancel">Avbryt</button><button type="submit" class="primary">Spara ändring</button></div>
+</form>
+<p id="salaryHistoryError" role="alert" hidden></p><p id="salaryHistoryStatus" role="status" class="history-message"></p>
+<p class="muted">Löneändringar gäller från månadens första dag. Retroaktiv beräkning utgår från samma U-tidsval och registrerade tillägg. Registrera inte samma retroaktiva belopp som manuell justering också. Importerade lönespecifikationer har företräde i årsinkomsten.</p>
+</div></dialog><dialog id="designDialog" aria-labelledby="designTitle"><div class="dialog-top"><h2 id="designTitle" tabindex="-1" autofocus>Välj vy</h2><button class="x" id="designClose" type="button" aria-label="Stäng"><span aria-hidden="true"></span></button></div><div class="design-options"><button type="button" class="view-choice" data-choice="simple"><span class="view-preview view-preview--simple" aria-hidden="true"><span class="view-preview-header"></span><span class="view-preview-fields"><i></i><i></i><i></i></span><span class="view-preview-pay"><i></i><i></i></span><span class="view-preview-body"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="view-preview-footer"><i></i><i></i><i></i></span></span><span class="view-choice-copy"><strong>Enkel</strong><small>Löneprognos och kalender på en skärm</small></span><span class="view-choice-check" aria-hidden="true"></span></button><button type="button" class="view-choice" data-choice="studio"><span class="view-preview view-preview--studio" aria-hidden="true"><span class="view-preview-header"></span><span class="view-preview-fields"><i></i><i></i><i></i></span><span class="view-preview-pay"><i></i><i></i></span><span class="view-preview-body"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="view-preview-footer"><i></i><i></i><i></i></span></span><span class="view-choice-copy"><strong>Studio</strong><small>Översikt, kalender och lönedetaljer</small></span><span class="view-choice-check" aria-hidden="true"></span></button><button type="button" class="view-choice" data-choice="original"><span class="view-preview view-preview--original" aria-hidden="true"><span class="view-preview-header"></span><span class="view-preview-fields"><i></i><i></i><i></i></span><span class="view-preview-pay"><i></i><i></i></span><span class="view-preview-body"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="view-preview-footer"><i></i><i></i><i></i></span></span><span class="view-choice-copy"><strong>Original</strong><small>Fullständig kalkyl i klassisk layout</small></span><span class="view-choice-check" aria-hidden="true"></span></button></div></dialog><dialog id="manageData" aria-labelledby="manageTitle"><div class="dialog-top"><h2 id="manageTitle">Inställningar</h2><button type="button" class="x" id="manageClose" aria-label="Stäng">×</button></div><div style="display:grid;gap:12px;padding:12px"><div id="manageQuick"><button id="manageHistory" type="button">Lönehistorik <span aria-hidden="true">›</span></button><button id="manageAbout" type="button">Om lönekalkylatorn <span aria-hidden="true">›</span></button></div><h3>Importerade lönespecifikationer</h3><div id="manageSlips"></div><button id="manageAllSlips" type="button">Radera alla lönespecifikationer</button><h3>Egna kalenderhändelser</h3><div class="manage-year"><button id="managePrev" type="button" aria-label="Föregående år">‹</button><strong id="manageYearText"></strong><button id="manageNext" type="button" aria-label="Nästa år">›</button></div><div id="manageMonths"></div><button id="manageDelete" type="button" style="color:#a32222"></button><p class="muted" id="manageCount"></p><h3>Säkerhetskopia</h3><button id="manageExport" type="button">Säkerhetskopiera</button><label>Återställ säkerhetskopia<input id="manageImport" type="file" accept=".json,application/json"></label><button id="manageReset" type="button" style="color:#a32222">Återställ hela kalkylatorn</button></div></dialog><dialog id="editor" aria-labelledby="editorTitle"><div id="editorScroll"><div class="dialog-top"><div><h2 id="editorTitle"></h2><p class="muted" id="editorShift"></p></div><button type="button" id="close" class="x" aria-label="Stäng" autofocus>×</button></div><div id="dayPay" class="daypay"></div><div id="dayEvents"></div><form id="eventForm"><label class="field">Händelse<select id="eventType"></select></label><div id="wholeWrap" class="field" hidden><label class="check"><input type="checkbox" id="whole" checked>Hela ordinarie passet</label></div><div id="sickWrap" class="field" hidden><label>Sjuk till och med<input id="sickEnd" type="date"></label><p class="muted" id="sickPeriodHint">Hela sjukperioden, även lediga dagar. Välj samma datum för en enda dag.</p><label class="check"><input id="sickNoKarens" type="checkbox">Utan karens (bekräftat undantag, välj vid periodens start)</label></div><div id="presetWrap" class="field" hidden><label id="presetLabel">Välj skift</label><div id="shiftPresets" class="shift-presets" role="group" aria-labelledby="presetLabel"></div></div><div id="times" class="form-grid"><label>Från<input id="start" type="time" step="60" value="06:00"></label><label>Till<input id="end" type="time" step="60" value="14:00"></label></div><p id="timeHint" class="muted"></p><div id="brokenWrap" class="field" hidden><label class="check"><input type="checkbox" id="brokenVacation">Bruten semester – alltid ÖT M/70</label></div><div id="otPayWrap" class="field" hidden><label>Övertidsersättning<select id="otPay"><option value="cash">Betalt</option><option value="comp">Komp – spara timmar</option></select></label><p id="otPayHint" class="muted" hidden></p></div><div id="vacWrap" hidden class="field"><label>Semester på schemalagd arbetstid<select id="vacMode"><option value="deduct">Löneavdrag M/175 per timme</option><option value="repay">Återarbetas timme mot timme</option></select></label></div><div id="parentWrap" hidden class="field"><label>Hur ska avdrag räknas?<select id="parentMode"><option value="short">Kort period – M/175 per timme</option><option value="manual">Ange avdrag själv</option></select></label></div><div id="cleanWrap" class="form-grid field" hidden><label>Antal (st)<input id="cleanCount" type="number" inputmode="numeric" min="1" max="10000" step="1" placeholder="T.ex. 12"></label><label>À-pris (kr/st)<input id="cleanRate" type="number" inputmode="decimal" min="0" max="10000" step="0.01" value="23"></label></div><div id="amountWrap" hidden class="field"><label id="amountLabel" for="amount">Belopp (kr)</label><input id="amount" type="number" step="0.01" inputmode="decimal" placeholder="T.ex. 500"></div><p id="typeHint" class="muted"></p></form></div><div class="slip-footer"><div id="formError" class="error" role="alert" hidden></div><div class="slip-footer-actions"><button type="button" id="cancelEdit">Avbryt</button><button type="submit" form="eventForm" class="primary" id="saveEvent">Lägg till</button></div></div></dialog>
 <dialog id="slipDialog" aria-labelledby="slipTitle">
  <div id="slipScroll">
  <div class="dialog-top"><div><h2 id="slipTitle">Importera lönespec</h2><p class="muted">Importera skärmdumpar från Kivra eller välj PDF-filer.</p></div><button type="button" class="x" id="slipClose" aria-label="Stäng">×</button></div>
@@ -469,7 +551,7 @@ body[data-design="original"] .simple-transfer-row:not([hidden]),body[data-design
   <input type="hidden" id="slipPay"><div class="slip-period-grid"><label>Lönemånad<select id="slipMonth" aria-label="Utbetalningsmånad"></select></label><label>År<select id="slipYear" aria-label="Utbetalningsår"></select></label><label>Skiftlag<select id="slipTeam"></select></label></div>
   <p class="muted" id="slipPeriod"></p>
   <div class="form-grid"><label>Fast månadslön (kr)<input id="slip_salary" type="number" step=".01" min="0" max="200000" inputmode="decimal"></label><label>U-avdrag (kr)<input id="slip_ud" type="number" step=".01" max="0" inputmode="decimal"></label></div><p id="slipSalarySource" hidden></p>
-  <label class="check"><input type="checkbox" id="slipApplySalary">Använd fast månadslön i kalkylatorn (alla månader)</label>
+  <label class="check"><input type="checkbox" id="slipApplySalary"><span id="slipApplySalaryLabel">Använd månadslönen i kalkylatorn</span></label><div id="slipRevisionWrap" class="salary-revision-fields" hidden><p>Kontrollera från vilken månad lönen gäller. Lönespecen visar inte alltid det datumet.</p><div class="form-grid"><label>Gäller från<input id="slipSalaryFrom" type="month" min="1900-01" max="2100-12"></label><label>Första nya utbetalning<input id="slipSalaryPay" type="month" min="1900-01" max="2100-12"></label></div><p class="muted">Om första utbetalningen är senare räknas retroaktiv lön preliminärt. Du kan ändra den i lönehistoriken.</p></div>
   <label>U-tidsval i kalkylatorn<select id="slipLevel"><option value="">Ändra inte</option><option value="0">0 skift</option><option value="1">1 skift</option><option value="2">2 skift</option><option value="3">3 skift</option></select></label>
   <div class="field"><label>Bruttolön (kr)<input type="number" step=".01" id="slip_gross" inputmode="decimal"></label><input type="hidden" id="slip_net"></div>
   <details><summary>Kontrollera fler lönerader</summary><div class="form-grid" id="slipExtra"></div><input id="slip_tax" type="hidden"></details>
@@ -701,9 +783,75 @@ function calculate(team,m,salary,events={},meet=true,opts={}){
  out.mil=Object.entries(out.milBy).reduce((sum,[r,n])=>sum+cents(Number(r)*n),0);
  out.gross=cents(out.base-out.uDeduct+out.ob+out.k25+out.clean+out.mil+out.ot-out.otCompDeduct+out.u+out.unreg+out.dstExtraPay+out.vac-out.deduct-out.sickDeduct+out.sickPay+out.sickOB-out.vabDeduct+out.adjust);return out;
 }
+
+// Salary changes use effective months and first payout months.
+const salaryValid=n=>Number.isFinite(Number(n))&&Number(n)>0&&Number(n)<=200000;
+function salaryMonth(s){if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(String(s)))return NaN;let [y,m]=String(s).split('-').map(Number);return (y-YEAR)*12+m-1}
+const salaryMonthKey=m=>iso(firstDay(m)).slice(0,7);
+function salaryHistoryRows(opts){
+ const a=Array.isArray(opts?.salaryHistory)?opts.salaryHistory:[],seen=new Set(),paid=new Set(),out=[];
+ for(const raw of a.slice(0,250)){let from=salaryMonth(raw?.from),pay=salaryMonth(raw?.pay),amount=Number(raw?.salary),retro=raw?.retro===''||raw?.retro==null?null:Number(raw.retro);
+  if(!Number.isInteger(from)||from<MINMONTH||from>MAXMONTH||!Number.isInteger(pay)||pay<from||pay>MAXMONTH||pay-from>36||!salaryValid(amount)||seen.has(from)||paid.has(pay)||retro!==null&&(!Number.isFinite(retro)||Math.abs(retro)>1000000))continue;
+  seen.add(from);paid.add(pay);out.push({from:raw.from,pay:raw.pay,salary:cents(amount),retro:pay>from?retro:null});
+ }return out.sort((a,b)=>a.from.localeCompare(b.from));
+}
+function salaryRate(opts,month,asOf=Infinity){let rate=salaryValid(opts.salary)?Number(opts.salary):0;for(const r of salaryHistoryRows(opts)){if(salaryMonth(r.from)<=month&&salaryMonth(r.pay)<=asOf)rate=r.salary;}return rate}
+function salaryFixedNet(n,opts){return cents(n-uDeduction(n,opts.uLevel,opts.uCustom).amount)}
+function salaryVariable(team,m,rate,events,meet,opts){const a=calculate(team,m,rate,events,meet,opts);return cents(a.gross-a.base+a.uDeduct)}
+function salaryRetro(team,p,events,meet,opts){
+ const r=salaryHistoryRows(opts).find(x=>salaryMonth(x.pay)===p&&salaryMonth(x.from)<p);
+ if(!r)return {amount:0,estimated:false,active:false};
+ if(r.retro!==null)return {amount:r.retro,estimated:false,active:true};
+ let sum=0,start=salaryMonth(r.from);
+ // Only already-due amounts; the prior work month's additions are paid normally this month.
+ for(let h=start;h<p;h++){
+  let old=salaryRate(opts,h,p-1),now=salaryRate(opts,h,p);
+  if(old!==now)sum+=salaryFixedNet(now,opts)-salaryFixedNet(old,opts);
+ }
+ for(let w=start;w<p-1;w++){
+  let old=salaryRate(opts,w,p-1),now=salaryRate(opts,w,p);
+  if(old!==now)sum+=salaryVariable(team,w,now,events,meet,opts)-salaryVariable(team,w,old,events,meet,opts);
+ }
+ return {amount:cents(sum),estimated:true,active:true};
+}
+function calculatePay(team,m,events,meet,opts){
+ const p=m+1,workSalary=salaryRate(opts,m,p),fixedSalary=salaryRate(opts,p,p);
+ const a=calculate(team,m,workSalary,events,meet,opts),u=uDeduction(fixedSalary,opts.uLevel,opts.uCustom),retro=salaryRetro(team,p,events,meet,opts);
+ a.gross=cents(a.gross+fixedSalary-a.base-(u.amount-a.uDeduct)+retro.amount);
+ a.base=fixedSalary;a.uDeduct=u.amount;a.uPct=u.pct;a.uEstimated=u.estimated;
+ a.workSalary=workSalary;a.fixedSalary=fixedSalary;a.retro=retro.amount;a.retroEstimated=retro.estimated;a.retroActive=retro.active;
+ if(retro.active&&retro.estimated)a.unresolved.push('Retroaktiv lön är uppskattad utifrån grundlön, aktuellt U-tidsval och registrerade händelser för tidigare månader. Kontrollera mot lönespecen.');
+ return a;
+}
+function salaryYearTotal(opts,year,events){
+ let total=0,actual=0,estimated=0;const start=(year-YEAR)*12;
+ for(let p=start;p<start+12;p++){
+  const m=p-1,v=opts.payslips?.[opts.team]?.[salaryMonthKey(m)];
+  if(Number.isFinite(v?.gross)){total+=v.gross;actual++}
+  else if(salaryRate(opts,p,p)>0){total+=calculatePay(opts.team,m,events,opts.meet,opts).gross;estimated++}
+ }
+ return {gross:cents(total),actual,estimated};
+}
+function validateSalaryChange(opts,row,replaceFrom=''){
+ const from=salaryMonth(row.from),pay=salaryMonth(row.pay),retro=row.retro===''||row.retro==null?null:Number(row.retro);
+ if(!salaryValid(opts.salary))return 'Ange lönen före den första ändringen.';
+ if(!salaryValid(row.salary))return 'Ange en giltig månadslön.';
+ if(!Number.isInteger(from)||from<MINMONTH||from>MAXMONTH||!Number.isInteger(pay)||pay<from||pay>MAXMONTH)return 'Välj giltiga månader. Utbetalningen får inte vara före giltighetsmånaden.';
+ if(pay-from>36)return 'För retroaktivitet över 36 månader, ange beloppet som en manuell justering.';
+ if(retro!==null&&(!Number.isFinite(retro)||Math.abs(retro)>1000000||pay===from))return 'Ange ett giltigt retroaktivt belopp, bara vid fördröjd utbetalning.';
+ const rest=salaryHistoryRows(opts).filter(r=>r.from!==replaceFrom);
+ if(rest.some(r=>r.from===row.from))return 'Det finns redan en löneändring för den månaden. Ändra den befintliga raden.';
+ if(rest.some(r=>r.pay===row.pay))return 'Det finns redan en löneändring med samma utbetalningsmånad. Ange en gemensam ändring.';
+ if(rest.some(r=>(r.from<row.from&&r.pay>row.pay)||(r.from>row.from&&r.pay<row.pay)))return 'Utbetalningsmånaderna måste följa löneändringarnas ordning.';
+ return '';
+}
+function setSalaryChange(opts,row,replaceFrom=''){
+ const err=validateSalaryChange(opts,row,replaceFrom);if(err)return err;
+ opts.salaryHistory=[...salaryHistoryRows(opts).filter(r=>r.from!==replaceFrom),{from:row.from,pay:row.pay,salary:cents(Number(row.salary)),retro:row.retro===''||row.retro==null?null:cents(Number(row.retro))}].sort((a,b)=>a.from.localeCompare(b.from));return '';
+}
 function printRows(a,sal){
  let rows=[],add=(label,quantity,rate,amount)=>rows.push({label,quantity,rate,amount}),rate=div=>hourly(sal,div),hours=(label,h,div,amount)=>add(label,nfmt(h)+' h',rate(div),amount);
- add('Fast månadslön','1 mån',sal,a.base);
+ add('Fast månadslön','1 mån',a.base,a.base);
  if(a.uPct===null)add('U-tidsavdrag (nivå saknas)','–','–',null);else if(a.uDeduct||a.uPct)add('U-tidsavdrag',percent(a.uPct)+' %','–',-a.uDeduct);
  const obNames={528:'Vardags-OB',237:'Helg-OB',132:'Lätthelgs-OB',99:'OB före storhelg',69:'Storhelgs-OB'};
  for(let div of [528,237,132,99,69])if(a.obBy[div])hours(obNames[div]+' · M/'+div,a.obBy[div],div,payRate(sal,div,a.obBy[div]));
@@ -719,7 +867,7 @@ function printRows(a,sal){
  if(a.sickH){hours('Sjukavdrag · M/158',a.sickH,158,-a.sickDeduct);add('Sjuklön 80 % (karens '+nfmt(a.sickKarensH)+' h)',nfmt(a.sickPaidH)+' h','80 %',a.sickPay);add('Sjuk-OB 80 %','–','80 %',a.sickOB);}
  if(a.vabH)hours('VAB – löneavdrag · M/158',a.vabH,158,-a.vabDeduct);
  if(a.deduct||a.parentH)add('Övriga löneavdrag',a.parentH?nfmt(a.parentH)+' h FL':'–','–',-a.deduct);
- if(a.adjust)add('Manuell justering','–','–',a.adjust);
+ if(a.retroActive)add('Retroaktiv lön'+(a.retroEstimated?' (uppskattad)':''),'–','–',a.retro);if(a.adjust)add('Manuell justering','–','–',a.adjust);
  return rows;
 }
 function slipAmounts(line){
@@ -816,12 +964,14 @@ function parsePayslip(raw){
  return {values:v,pay,level,notes,header,headerKind,salaryMismatch,uPct,rows};
 }
 
-const $=id=>document.getElementById(id),KEY='holmen-lon-2027-v1',VERSION='0.5.46',flagText={clean:"AR",mil:"MIL",ot:'ÖT',u:'U+',unreg:'U99',apt:'APT+',comp:'K',vac:'SEM',parent:'FL',sick:'SJ',vab:'VAB',adjust:'±KR'},codes={F:'Förmiddag',E:'Eftermiddag',N:'Natt',D:'APT',U:'U-tid ej utlagd',free:'Ledigt'};
-let state={team:'E',salary:'',tax:'',afterTax:'',uLevel:'',uCustom:{},holidayStarts:{},month:0,meet:true,byTeam:{}},selected=null,editing=null,storageOK=true;
+const $=id=>document.getElementById(id),KEY='holmen-lon-2027-v1',VERSION='0.5.47',flagText={clean:"AR",mil:"MIL",ot:'ÖT',u:'U+',unreg:'U99',apt:'APT+',comp:'K',vac:'SEM',parent:'FL',sick:'SJ',vab:'VAB',adjust:'±KR'},codes={F:'Förmiddag',E:'Eftermiddag',N:'Natt',D:'APT',U:'U-tid ej utlagd',free:'Ledigt'};
+let state={team:'E',salary:'',salaryHistory:[],tax:'',afterTax:'',uLevel:'',uCustom:{},holidayStarts:{},month:0,meet:true,byTeam:{}},selected=null,editing=null,storageOK=true;
 let simpleRootState=null;
 try{let stored=JSON.parse(localStorage.getItem(KEY)||'null');if(stored&&typeof stored==='object')state={...state,...stored};}catch(e){storageOK=false}
 if(!TEAMS.includes(state.team))state.team='E';state.month=clamp(Number(state.month)||0,MINMONTH,MAXMONTH);if(!state.byTeam||typeof state.byTeam!=='object')state.byTeam={};
 function entries(){return state.byTeam[state.team]??(state.byTeam[state.team]={})}
+function syncSalaryField(){const input=$('salary'),locked=salaryHistoryRows(state).length>0;input.readOnly=locked;const val=locked?(salaryRate(state,state.month+1,state.month+1)||''):state.salary;if(String(input.value)!==String(val))input.value=val;input.title=locked?'Lön för utbetalningsmånaden – tryck för att öppna lönehistoriken':'Månadslön före U-avdrag'}
+
 function save(){try{localStorage.setItem(KEY,JSON.stringify(simpleRootState||state));return true}catch(e){storageOK=false;return false}}
 function hfmt(h){return nfmt(h)+' h'}
 function money(n){return state.salary!==''&&Number(state.salary)>0?exactKr(n):'–'}
@@ -874,7 +1024,7 @@ function renderPrintSpec(a,sal,m,warnings){
  if(!hasSalary)notes.push('Månadslön saknas.');
  sheet.classList.toggle('compact',rows.length>22);
  sheet.innerHTML='<div class="print-head"><div><h1>Lönesammanställning</h1><p>Holmen Iggesund · Cellulosa &amp; KM 1–2</p></div><div class="print-status">'+(a.sickBeyondDays?'OFULLSTÄNDIG BERÄKNING':'PRELIMINÄR LÖNEBERÄKNING')+'</div></div>'+
- '<div class="print-meta">'+meta('Arbetsmånad',cap(monthName(m))+' '+monthYear(m))+meta('Utbetalningsmånad',cap(payMonth(m)))+meta('Skiftlag',state.team)+meta('Månadslön',hasSalary?exactKr(sal):'–')+meta('U-tidsval',state.uLevel===''?'Ej valt':state.uLevel+' skift/år')+meta('Grundschema / betald tid',hfmt(a.scheduled)+' / '+hfmt(a.worked))+'</div>'+
+ '<div class="print-meta">'+meta('Arbetsmånad',cap(monthName(m))+' '+monthYear(m))+meta('Utbetalningsmånad',cap(payMonth(m)))+meta('Skiftlag',state.team)+meta('Månadslön vid utbetalning',hasSalary?exactKr(a.base):'–')+meta('U-tidsval',state.uLevel===''?'Ej valt':state.uLevel+' skift/år')+meta('Grundschema / betald tid',hfmt(a.scheduled)+' / '+hfmt(a.worked))+'</div>'+
  '<p class="print-period">Löneperiod: '+iso(firstDay(m))+' kl. 06.00 – '+iso(lastDay(m))+' kl. 06.00</p>'+
  '<table class="print-table"><thead><tr><th>Lönepost</th><th>Antal</th><th>À-pris</th><th>Belopp</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+r.label+'</td><td>'+r.quantity+'</td><td>'+fmt(r.rate)+'</td><td>'+amount(r.amount)+'</td></tr>').join('')+'<tr class="print-total"><td>Bruttolön</td><td></td><td></td><td>'+amount(a.gross)+'</td></tr>'+ 
  (hasTax?'<tr><td>Preliminär skatt</td><td>'+nfmt(tax)+' %</td><td>–</td><td>'+amount(-a.gross*tax/100)+'</td></tr>'+(afterTax?'<tr><td>Övriga avdrag efter skatt</td><td>–</td><td>–</td><td>'+amount(-afterTax)+'</td></tr>':''):'')+'</tbody></table>'+
@@ -884,9 +1034,9 @@ function renderPrintSpec(a,sal,m,warnings){
 function removeAutoSlipEvents(){for(let days of Object.values(state.byTeam||{})){for(let [d,rows] of Object.entries(days)){if(!Array.isArray(rows))continue;let keep=rows.filter(e=>!/^slip-(mil|comp)-/.test(String(e.id||'')));if(keep.length!==rows.length){if(keep.length)days[d]=keep;else delete days[d];}}}}
 function render(){
  removeAutoSlipEvents();
- let m=state.month,es=entries(),imported=slipRowsForMonth(state.team,m),sal=Math.max(0,Number(state.salary)||0),a=calculate(state.team,m,sal,es,state.meet,state),base=calculate(state.team,m,sal,{},state.meet,state),diff=a.gross-base.gross;
+ let m=state.month,es=entries(),imported=slipRowsForMonth(state.team,m),a=calculatePay(state.team,m,es,state.meet,state),base=calculatePay(state.team,m,{},state.meet,state),sal=a.workSalary,diff=a.gross-base.gross;syncSalaryField();
  renderHolidayInputs(monthYear(m));$('month').value=mod(m,12);$('year').value=monthYear(m);$('monthDisplay').textContent=cap(months[mod(m,12)]);$('yearDisplay').textContent=monthYear(m);text('calendarMonth',cap(months[mod(m,12)])+' '+monthYear(m));text('calendarHelp','Skiftlag '+state.team+' · Tryck på en dag för att registrera');$('calendarPrev').disabled=m===MINMONTH;$('calendarNext').disabled=m===MAXMONTH;$('prev').disabled=m===MINMONTH;$('next').disabled=m===MAXMONTH;$('prevYear').disabled=monthYear(m)<=1900;$('nextYear').disabled=monthYear(m)>=2100;
- let annualGross=0,actualMonths=0;for(let i=-1;i<11;i++){let am=Math.floor(m/12)*12+i,v=state.payslips?.[state.team]?.[slipMonthKey(am)];if(Number.isFinite(v?.gross)){annualGross+=v.gross;actualMonths++}else if(sal>0)annualGross+=calculate(state.team,am,sal,es,state.meet,state).gross;}text('annualLabel',(actualMonths===12?'Faktisk årslön brutto ':sal>0?'Prel. årslön brutto ':'Inläst bruttolön · '+actualMonths+'/12 mån · ')+monthYear(m));text('annualGross',sal>0||actualMonths?kr(annualGross):'–');
+ let yr=salaryYearTotal(state,monthYear(m),es),annualGross=yr.gross,actualMonths=yr.actual;text('annualLabel',(actualMonths===12?'Faktisk årslön brutto ':yr.estimated?'Prel. årslön brutto ':'Inläst bruttolön · '+actualMonths+'/12 mån · ')+monthYear(m));text('annualGross',yr.estimated||actualMonths?kr(annualGross):'–');
  text('monthInfo','Skiftlag '+state.team+' · '+a.eventCount+' '+(a.eventCount===1?'händelse':'händelser')+' · '+hfmt(a.scheduled)+' i grundschemat');
  text('cutoffInfo','Löneperiod: '+sd(firstDay(m))+' kl. 06–'+sd(lastDay(m))+' kl. 06. Utbetalning i '+payMonth(m)+'.');
  let annual={s:firstDay(Math.floor(m/12)*12)*24+6,e:firstDay(Math.floor(m/12)*12+12)*24+6},uYear=Object.entries(es).reduce((sum,[d,list])=>sum+list.filter(e=>e.type==='u').reduce((n,e)=>{let q=eventInterval(Number(d),e,null);let s=q?Math.max(q.s,annual.s):0,e2=q?Math.min(q.e,annual.e):0;return n+(e2>s?paidHours({s,e:e2}):0)},0),0),uTarget=state.uLevel===''?null:ULEVELS[Number(state.uLevel)];
@@ -894,9 +1044,9 @@ function render(){
  text('totalLabel',a.sickBeyondDays?'Ofullständig lön i '+payMonth(m)+' (sjukdag 15+)':(a.reviewH||a.k25UnknownH||a.k25ExtraH||a.k25OtherShiftH||a.cleanEstimate||a.unresolved.length||a.uEstimated||uTarget===null||m>2||m<-21||monthYear(m)!==2027?'Preliminär lön i ':'Beräknad lön i ')+payMonth(m));
  text('gross',money(a.gross));text('scheduled',hfmt(a.scheduled));text('worked',hfmt(a.actualWorked));text('summaryOt',hfmt(a.actualOt));text('summaryAbs',hfmt(a.absenceHours));let tax=Number(state.tax);
  let afterTax=Math.max(0,Number(state.afterTax)||0);text('net',sal>0&&state.tax!==''&&tax>=0&&tax<=100?'Efter '+nfmt(tax)+' % egen skatt'+(afterTax?' och övriga avdrag':'')+': '+exactKr(a.gross*(1-tax/100)-afterTax):'Bruttolön före skatt');
- text('payInfo','Grundlön '+monthName(m+1)+' + tillägg från '+monthName(m)+'.');
+ text('payInfo','Grundlön '+monthName(m+1)+' + tillägg från '+monthName(m)+(a.retroActive?' + retroaktiv lön':'')+'.');
  text('diff',sal>0&&(a.eventCount||Math.abs(diff)>0.01)?(diff>=0?'+':'')+kr(diff)+' jämfört med grundschemat':'');$('diff').classList.toggle('negative',diff<0);
- $('lines').innerHTML=line('Fast månadslön '+monthName(m+1),money(a.base))+line('U-tidsavdrag',a.uPct===null?'–':sal>0&&a.uDeduct?'−'+exactKr(a.uDeduct):money(0),a.uPct===null?'Välj U-tidsnivå':(a.uEstimated?'Preliminärt · ':'')+percent(a.uPct)+' % · '+state.uLevel+' skift/år')+obLines(a,sal)+(a.k25H?line('25-kronan',a.k25UnknownH?(a.k25?exactKr(a.k25)+' + ?':'Okänt'):exactKr(a.k25),hfmt(a.k25H)+' · utöver OB'):'')+(a.cleanCount?line('Arbete och rengöring',exactKr(a.clean),nfmt(a.cleanCount)+' st'):'')+(a.milCount?line('MIL-ersättning',exactKr(a.mil),nfmt(a.milCount)+' st'):'')+(a.dstExtraH?line('Omställning till vintertid',money(a.dstExtraPay),hfmt(a.dstExtraH)+' · M/175 (OB ingår ovan)'):'')+line('Övertid',money(a.ot),hfmt(a.otH))+(a.otCompH?line('Avdrag för sparad komp',sal>0?'−'+exactKr(a.otCompDeduct):'–',hfmt(a.otCompH)+' till kompbanken · M/175'):'')+line('Anmäld U-tid',money(a.u),hfmt(a.uH))+line('Icke anmäld U-tid',money(a.unreg),hfmt(a.unregH))+line('Semestertillägg',money(a.vac),a.vacDays+' betalda dagar')+(a.sickH?line('Sjukavdrag',sal>0?'−'+exactKr(a.sickDeduct):'–',hfmt(a.sickH)+' · M/158')+line('Sjuklön 80 %',money(a.sickPay),hfmt(a.sickPaidH)+' · karens '+hfmt(a.sickKarensH))+line('Sjuk-OB 80 %',money(a.sickOB),'Av uteblivet OB efter karens'):'')+(a.vabH?line('VAB – löneavdrag',sal>0?'−'+exactKr(a.vabDeduct):'–',hfmt(a.vabH)+' · M/158'):'')+line('Löneavdrag',a.deduct&&sal>0?'−'+exactKr(a.deduct):money(0),a.parentH||a.compH?hfmt(a.parentH)+' föräldraledigt · '+hfmt(a.compH)+' komp':'')+(a.adjust?line('Manuell justering',(a.adjust>0?'+':'')+kr(a.adjust)):'');
+ $('lines').innerHTML=line('Fast månadslön '+monthName(m+1),money(a.base))+line('U-tidsavdrag',a.uPct===null?'–':sal>0&&a.uDeduct?'−'+exactKr(a.uDeduct):money(0),a.uPct===null?'Välj U-tidsnivå':(a.uEstimated?'Preliminärt · ':'')+percent(a.uPct)+' % · '+state.uLevel+' skift/år')+obLines(a,sal)+(a.k25H?line('25-kronan',a.k25UnknownH?(a.k25?exactKr(a.k25)+' + ?':'Okänt'):exactKr(a.k25),hfmt(a.k25H)+' · utöver OB'):'')+(a.cleanCount?line('Arbete och rengöring',exactKr(a.clean),nfmt(a.cleanCount)+' st'):'')+(a.milCount?line('MIL-ersättning',exactKr(a.mil),nfmt(a.milCount)+' st'):'')+(a.dstExtraH?line('Omställning till vintertid',money(a.dstExtraPay),hfmt(a.dstExtraH)+' · M/175 (OB ingår ovan)'):'')+line('Övertid',money(a.ot),hfmt(a.otH))+(a.otCompH?line('Avdrag för sparad komp',sal>0?'−'+exactKr(a.otCompDeduct):'–',hfmt(a.otCompH)+' till kompbanken · M/175'):'')+line('Anmäld U-tid',money(a.u),hfmt(a.uH))+line('Icke anmäld U-tid',money(a.unreg),hfmt(a.unregH))+line('Semestertillägg',money(a.vac),a.vacDays+' betalda dagar')+(a.sickH?line('Sjukavdrag',sal>0?'−'+exactKr(a.sickDeduct):'–',hfmt(a.sickH)+' · M/158')+line('Sjuklön 80 %',money(a.sickPay),hfmt(a.sickPaidH)+' · karens '+hfmt(a.sickKarensH))+line('Sjuk-OB 80 %',money(a.sickOB),'Av uteblivet OB efter karens'):'')+(a.vabH?line('VAB – löneavdrag',sal>0?'−'+exactKr(a.vabDeduct):'–',hfmt(a.vabH)+' · M/158'):'')+line('Löneavdrag',a.deduct&&sal>0?'−'+exactKr(a.deduct):money(0),a.parentH||a.compH?hfmt(a.parentH)+' föräldraledigt · '+hfmt(a.compH)+' komp':'')+(a.retroActive?line('Retroaktiv lön',money(a.retro),a.retroEstimated?'Uppskattad mellanskillnad':'Eget angivet bruttobelopp'):'')+(a.adjust?line('Manuell justering',(a.adjust>0?'+':'')+kr(a.adjust)):'');
  let warnings=[];if(uTarget===null)warnings.push('U-tidsval saknas, månadsavdraget ingår inte.');if(a.uEstimated)warnings.push('U-tidsavdraget för '+state.uLevel+' skift är uppskattat. Ange bekräftad procentsats under fler inställningar.');if(m>2||m<-21)warnings.push('Avtalsnivåer utanför april 2025–mars 2027 är simulerade.');if(monthYear(m)!==2027)warnings.push('Rullande schema: APT-datum och individuella ändringar för '+monthYear(m)+' är inte verifierade. Lägg in faktiska APT-pass.');
  if(a.k25UnknownH)warnings.push(hfmt(a.k25UnknownH)+' berättigar till 25-kronan men årets förhöjda prisbasbelopp saknas; de ingår inte.');if(a.k25ExtraH||a.k25OtherShiftH)warnings.push('25-kronan är medräknad även för extra arbete/andra skifttyper i tidsintervallet. Kontrollera lokal tillämpning.');if(a.cleanEstimate)warnings.push('À-priset för Arbete och rengöring är förvalt från 2026 och behöver kontrolleras för detta år.');if(a.unknownU&&uTarget!==0)warnings.push(a.unknownU+' dagar med ej utlagd U-tid. Lägg in faktiska pass själv.');if(uTarget!==null&&uYear>uTarget)warnings.push('Registrerad U-tid överstiger årsvalet. Kontrollera klassificeringen.');if(a.dstPartial)warnings.push('Delpass i tidsomställningstimmen: kontrollera betald tid manuellt.');warnings.push(...a.unresolved);if(!storageOK)warnings.push('Webbläsaren kan inte spara uppgifterna lokalt.');
  let w=$('warnings');w.hidden=!warnings.length;w.replaceChildren();if(warnings.length){let b=document.createElement('strong');b.textContent='Att kontrollera';let ul=document.createElement('ul');for(let s of warnings){let li=document.createElement('li');li.textContent=s;ul.append(li)}w.append(b,ul)}
@@ -909,10 +1059,10 @@ function render(){
  for(let d=lo;d<hi;d++){let sick=(es[d]||[]).find(e=>e.type==='sick');if(sick){if(!sickBlock||sickBlock.end!==d-1){let fold=document.createElement('details'),head=document.createElement('summary');fold.append(head);list.append(fold);sickBlock={start:d,end:d,fold,head};}sickBlock.end=d;sickBlock.head.textContent='Sjukfrånvaro '+sd(sickBlock.start)+(sickBlock.end>sickBlock.start?' – '+sd(sickBlock.end):'')+' · '+(sickBlock.end-sickBlock.start+1)+' dag'+(sickBlock.end>sickBlock.start?'ar':'');sickBlock.fold.append(eventRow(d,sick,true));}else sickBlock=null;for(let e of es[d]||[])if(e.type!=='sick')list.append(eventRow(d,e,true));}if(!list.childElementCount){let p=document.createElement('p');p.className='event-none';p.textContent='Inga registrerade händelser.';list.append(p)}
 }
 function sync(){save();render()}
-$('team').addEventListener('change',e=>{state.team=e.target.value;selected=null;sync()});$('uLevel').addEventListener('change',e=>{state.uLevel=e.target.value;syncOverride();sync()});$('salary').addEventListener('input',e=>{state.salary=e.target.value;sync()});$('tax').addEventListener('input',e=>{state.tax=e.target.value;sync()});$('afterTax').addEventListener('input',e=>{state.afterTax=e.target.value;sync()});$('uOverride').addEventListener('input',e=>{if(state.uLevel==='')return;let v=e.target.value;if(v!==''&&(+v<0||+v>100))return;(state.uCustom??(state.uCustom={}))[state.uLevel]=v;sync()});syncOverride();$('meet').addEventListener('change',e=>{if(Object.values(entries()).some(es=>es.some(e=>ABS.has(e.type)&&!e.whole))&&!confirm('Ändrade samverkansträffar kan påverka tidigare delregistrerad ledighet. Fortsätt?')){e.target.checked=state.meet;return}state.meet=e.target.checked;sync()});
+$('team').addEventListener('change',e=>{state.team=e.target.value;selected=null;sync()});$('uLevel').addEventListener('change',e=>{state.uLevel=e.target.value;syncOverride();sync()});$('salary').addEventListener('input',e=>{if(salaryHistoryRows(state).length)return;state.salary=e.target.value;sync()});$('tax').addEventListener('input',e=>{state.tax=e.target.value;sync()});$('afterTax').addEventListener('input',e=>{state.afterTax=e.target.value;sync()});$('uOverride').addEventListener('input',e=>{if(state.uLevel==='')return;let v=e.target.value;if(v!==''&&(+v<0||+v>100))return;(state.uCustom??(state.uCustom={}))[state.uLevel]=v;sync()});syncOverride();$('meet').addEventListener('change',e=>{if(Object.values(entries()).some(es=>es.some(e=>ABS.has(e.type)&&!e.whole))&&!confirm('Ändrade samverkansträffar kan påverka tidigare delregistrerad ledighet. Fortsätt?')){e.target.checked=state.meet;return}state.meet=e.target.checked;sync()});
 $('calendarPrev').onclick=()=>moveMonth(state.month-1);$('calendarNext').onclick=()=>moveMonth(state.month+1);function moveMonth(m){state.month=clamp(m,MINMONTH,MAXMONTH);selected=null;sync()}$('month').addEventListener('change',e=>moveMonth(Math.floor(state.month/12)*12+Number(e.target.value)));$('year').addEventListener('change',e=>{let y=Number(e.target.value);if(!e.target.value||!Number.isInteger(y)||y<1900||y>2100){e.target.value=monthYear(state.month);return}moveMonth((y-YEAR)*12+mod(state.month,12))});$('prev').addEventListener('click',()=>moveMonth(state.month-1));$('next').addEventListener('click',()=>moveMonth(state.month+1));$('prevYear').addEventListener('click',()=>moveMonth(state.month-12));$('nextYear').addEventListener('click',()=>moveMonth(state.month+12));$('print').addEventListener('click',()=>window.print());
 function renderDayPay(){
- let d=selected,sal=Math.max(0,Number(state.salary)||0),ob={},ot={},k25={},dstExtra=0,dstSpring=0,u=0,unreg=0,otCompH=0,review=0,work=0,extra25=0,uncertain25=false,clean={},mil={};
+ let d=selected,sal=salaryRate(state,monthIndex(d),monthIndex(d)+1),ob={},ot={},k25={},dstExtra=0,dstSpring=0,u=0,unreg=0,otCompH=0,review=0,work=0,extra25=0,uncertain25=false,clean={},mil={};
  const add=(o,k,h)=>o[k]=(o[k]||0)+h;
  for(let q of getWork(d,state.team,entries(),state.meet)){
   if(!Number.isFinite(q.s)||!Number.isFinite(q.e)||q.e<=q.s)continue;
@@ -957,7 +1107,7 @@ function updateOtPayHint(){
  if(!active)return;
  let s=parseTime($('start').value),e=parseTime($('end').value);
  if(e<s)e+=24;
- let h=Number.isFinite(s)&&Number.isFinite(e)&&e>s?paidHours({s:selected*24+s,e:selected*24+e}):0,sal=Math.max(0,Number(state.salary)||0);
+ let h=Number.isFinite(s)&&Number.isFinite(e)&&e>s?paidHours({s:selected*24+s,e:selected*24+e}):0,sal=salaryRate(state,monthIndex(selected),monthIndex(selected)+1);
  text('otPayHint',h>0?hfmt(h)+' sparas i kompbanken'+(sal>0?' · avdrag '+exactKr(payRate(sal,175,h)):' · avdrag M/175 per timme')+'. Resten av ÖT-ersättningen betalas ut.':'Ange arbetstid för att beräkna sparad komp (M/175 per timme).');
 }
 let editorType='ot';
@@ -1014,7 +1164,7 @@ function setSlipPay(pay){let [y,m]=String(pay).split('-');y=/^(19|20|21)\d{2}$/.
 
 const slipMonthKey=m=>iso(firstDay(m)).slice(0,7);
 function slipWorkMonth(pay){if(!/^\d{4}-\d{2}$/.test(pay))return NaN;let [y,m]=pay.split('-').map(Number);return (y-YEAR)*12+m-2}
-function slipPeriod(){let p=$('slipPay').value,m=slipWorkMonth(p);text('slipSave',p&&Number.isFinite(m)?'Spara '+slipMonths[Number(p.slice(5))-1].toLowerCase()+'-'+p.slice(2,4):'Spara lönespec');text('slipPeriod',p&&Number.isFinite(m)?'Jämför med arbetad månad: '+monthName(m)+' '+monthYear(m)+'.':'Välj utbetalningsmånad och år.');renderSlipReviewRows()}
+function slipPeriod(){let p=$('slipPay').value,m=slipWorkMonth(p);text('slipSave',p&&Number.isFinite(m)?'Spara '+slipMonths[Number(p.slice(5))-1].toLowerCase()+'-'+p.slice(2,4):'Spara lönespec');text('slipPeriod',p&&Number.isFinite(m)?'Jämför med arbetad månad: '+monthName(m)+' '+monthYear(m)+'.':'Välj utbetalningsmånad och år.');renderSlipReviewRows();syncSlipSalaryChoice()}
 for(let id of ['slipMonth','slipYear'])$(id).addEventListener('change',()=>setSlipPay($('slipYear').value+'-'+$('slipMonth').value));
 let slipDraftRows=[],slipDraftPay='',slipRawText='',slipGeneration=0,slipWorker=null,slipLoading=false,slipScript=null,slipQueue=[],slipQueueIndex=0,slipSaved=0;
 function syncSlipFooter(){let ready=!slipLoading&&!$('slipReview').hidden;$('slipSave').disabled=!ready;$('slipReviewOpen').hidden=!ready;$('slipTextOpen').disabled=slipLoading}
@@ -1040,12 +1190,22 @@ $('slipDialog').addEventListener('cancel',e=>{e.preventDefault();cancelSlip()});
 $('slipReview').addEventListener('input',clearSlipSaveError);
 $('slipReview').addEventListener('change',clearSlipSaveError);
 $('slipDialog').addEventListener('close',()=>{closeSlipReview();if($('slipTextDialog').open)$('slipTextDialog').close();slipRawText='';slipDraftRows=[];slipDraftPay='';slipGeneration++;slipLoading=false;let w=slipWorker;slipWorker=null;if(w)w.terminate().catch(()=>{});$('slipText').value='';resetSlipInputs();resetSlipQueue();slipPickLocked(false);$('slipReview').hidden=true;clearSlipSaveError();syncSlipFooter();for(let k in SLIP_FIELDS)$('slip_'+k).value=''});
+function slipSalaryProposal(){const p=salaryMonth($('slipPay').value),n=Number($('slip_salary').value);return {p,n,diff:salaryValid(state.salary)&&salaryValid(n)&&Number.isFinite(p)&&Math.abs(salaryRate(state,p,p)-n)>.01}}
+function syncSlipSalaryChoice(reset=false){
+ const v=slipSalaryProposal(),hasBase=salaryValid(state.salary),checked=$('slipApplySalary').checked;
+ text('slipApplySalaryLabel',hasBase?(v.diff?'Lägg till ny lön i lönehistoriken':'Använd den avlästa månadslönen'):'Använd månadslönen som grundlön');
+ if(reset){$('slipSalaryFrom').value='';$('slipSalaryPay').value=$('slipPay').value||'';}
+ $('slipRevisionWrap').hidden=!(hasBase&&v.diff&&checked);
+ if(!$('slipRevisionWrap').hidden&&!$('slipSalaryPay').value)$('slipSalaryPay').value=$('slipPay').value||'';
+}
+$('slipApplySalary').addEventListener('change',()=>syncSlipSalaryChoice());
+$('slip_salary').addEventListener('input',()=>syncSlipSalaryChoice());
 function fillSlip(r){
  for(let k in SLIP_FIELDS)$('slip_'+k).value=Number.isFinite(r.values[k])?r.values[k]:'';
  slipDraftRows=Array.isArray(r.rows)?r.rows:[];slipDraftPay=r.pay||'';setSlipPay(r.pay||'');
  const source=r.headerKind==='summary'?'Avläst från Summa månlön fg mån (före U-avdrag).':r.headerKind==='generic'?'Avläst från sidhuvudet (före U-avdrag).':'';$('slipSalarySource').textContent=source;$('slipSalarySource').hidden=!source;
- $('slipLevel').value=state.uLevel===''&&r.level!==''?r.level:'';$('slipApplySalary').checked=!(Number(state.salary)>0)&&r.values.salary>0;
- let notes=[...r.notes];if(!r.pay)notes.push('Utbetalningsmånaden kunde inte läsas säkert – välj månad och år innan du sparar.');if(!Object.keys(r.values).length)notes.push('Inga säkra belopp hittades. Fyll i uppgifterna manuellt.');if(r.level!=='')notes.push('Avläst U-tidsval: '+r.level+' skift/år.');
+ $('slipLevel').value=state.uLevel===''&&r.level!==''?r.level:'';$('slipApplySalary').checked=!salaryValid(state.salary)&&r.values.salary>0;syncSlipSalaryChoice(true);
+ let notes=[...r.notes];if(slipSalaryProposal().diff)notes.push('Månadslönen skiljer sig från kalkylen. Välj om du vill lägga till en löneändring; bekräfta när den gäller från.');if(!r.pay)notes.push('Utbetalningsmånaden kunde inte läsas säkert – välj månad och år innan du sparar.');if(!Object.keys(r.values).length)notes.push('Inga säkra belopp hittades. Fyll i uppgifterna manuellt.');if(r.level!=='')notes.push('Avläst U-tidsval: '+r.level+' skift/år.');
  $('slipNotes').textContent=notes.join(' ');$('slipNotes').hidden=!notes.length;$('slipReview').hidden=false;slipPeriod();clearSlipSaveError();syncSlipFooter();
 }
 function showSlipReview(){if(slipLoading||$('slipReview').hidden||!$('slipDialog').open||$('slipReviewDialog').open)return;$('slipReviewScroll').scrollTop=0;$('slipReviewDialog').showModal()}
@@ -1166,10 +1326,17 @@ async function startSlipImages(files){
 }
 $('slipSkip').addEventListener('click',()=>{if(!slipLoading)advanceSlip(false)});
 $('slipReview').addEventListener('submit',e=>{e.preventDefault();if(slipLoading||$('slipReview').hidden)return;clearSlipSaveError();let m=slipWorkMonth($('slipPay').value),t=$('slipTeam').value;if(!Number.isFinite(m)||m<MINMONTH||m>MAXMONTH){slipSaveError('Välj giltig utbetalningsmånad och år.');return}if(slipDraftPay&&$('slipPay').value!==slipDraftPay&&!confirm('Vald utbetalningsmånad avviker från läst datum. Spara ändå? De daterade löneposterna behåller originaldatumen.'))return;let values={};for(let k in SLIP_FIELDS){if(k==='tax'||k==='net')continue;let raw=$('slip_'+k).value;if(raw!==''&&Number.isFinite(Number(raw)))values[k]=cents(Number(raw))}if(!Object.keys(values).length){slipSaveError('Fyll i minst ett belopp.');return}
- if($('slipApplySalary').checked&&!(values.salary>0)){slipSaveError('Ange en giltig månadslön.');return}
+ if($('slipApplySalary').checked&&!salaryValid(values.salary)){slipSaveError('Ange en giltig månadslön.');return}
+ let proposedChange=null,replaceFrom='';
+ if($('slipApplySalary').checked&&slipSalaryProposal().diff){
+  proposedChange={from:$('slipSalaryFrom').value,pay:$('slipSalaryPay').value,salary:values.salary,retro:null};
+  const existing=salaryHistoryRows(state).find(r=>r.from===proposedChange.from);
+  if(existing){if(!confirm('Ersätta löneändringen för '+existing.from+'?'))return;replaceFrom=existing.from;proposedChange.retro=existing.pay===proposedChange.pay?existing.retro:null;}
+  const err=validateSalaryChange(state,proposedChange,replaceFrom);if(err){slipSaveError(err);return;}
+ }
  let key=slipMonthKey(m),old=state.payslips?.[t]?.[key];if(old&&!confirm('Ersätta sparad lönespec för denna månad?'))return;
  (state.payslips??={})[t]??={};state.payslips[t][key]={...values,rows:slipDraftRows,rowsImported:true};
- if($('slipApplySalary').checked){state.salary=String(values.salary);$('salary').value=state.salary}
+ if($('slipApplySalary').checked){if(!salaryValid(state.salary))state.salary=String(values.salary);else if(proposedChange)setSalaryChange(state,proposedChange,replaceFrom);syncSalaryField()}
  if($('slipLevel').value!==''){state.uLevel=$('slipLevel').value;$('uLevel').value=state.uLevel;syncOverride()}
  state.team=t;$('team').value=t;state.month=m;selected=null;sync();closeSlipReview();if(advanceSlip(true))return;$('slipDialog').close();$('cal').scrollIntoView({block:'nearest'});
 });
@@ -1215,7 +1382,7 @@ function renderSlipComparison(a,sal,m){
  function row(vals,head=false){let r=document.createElement('div');r.className='slip-c-row'+(head?' slip-c-head':vals[0]==='Bruttolön'?' slip-gross-row':'');vals.slice(0,3).forEach((s,i)=>{let x=document.createElement('span');x.textContent=s;if(i===2&&!head)x.className='slip-c-actual';if(i===3&&!head&&s!=='–'&&s!=='0,00'){x.style.fontWeight='700';x.style.color='#865b22'}r.append(x)});el.append(r)}
  let fmt=n=>new Intl.NumberFormat('sv-SE',{minimumFractionDigits:2,maximumFractionDigits:2}).format(cents(n));row(['Lönerad',((a.actualWorked!==a.scheduled||a.actualOt||a.absenceHours)?'Planerat':'Schema')+' ('+state.team+')','Lönespec'],true);
  for(let k of ['gross','salary','ud','ob','ot','u','unreg','k25','clean','mil','vac','vacPay','vacDeduct','sick'])if(Number.isFinite(v[k])){let n=sal>0?c[k]:null;row([SLIP_FIELDS[k],Number.isFinite(n)?fmt(n):'–',fmt(v[k]),Number.isFinite(n)?(v[k]-n>0?'+':'')+fmt(v[k]-n):'–'])}
- let undated=(v.rows||[]).filter(r=>r.flag&&(!r.from||!r.to));if(undated.length){let f=document.createElement('details'),head=document.createElement('summary'),p=document.createElement('p');head.textContent='Löneposter utan datum ('+undated.length+')';p.className='muted';p.textContent='Beloppen hör till lönespecen, men visas inte i kalendern. De läggs inte till kalkylen automatiskt.';f.append(head,p);for(let r of undated)f.append(slipRowNode(r,false));el.append(f)}
+ if(a.retroActive)row(['Retroaktiv lön'+(a.retroEstimated?' (uppskattad)':''),fmt(a.retro),'–','–']);let undated=(v.rows||[]).filter(r=>r.flag&&(!r.from||!r.to));if(undated.length){let f=document.createElement('details'),head=document.createElement('summary'),p=document.createElement('p');head.textContent='Löneposter utan datum ('+undated.length+')';p.className='muted';p.textContent='Beloppen hör till lönespecen, men visas inte i kalendern. De läggs inte till kalkylen automatiskt.';f.append(head,p);for(let r of undated)f.append(slipRowNode(r,false));el.append(f)}
  let actions=document.createElement('div');actions.className='slip-c-actions';let edit=document.createElement('button');edit.type='button';edit.textContent='Ändra';edit.onclick=()=>openSlip(v);let del=document.createElement('button');del.type='button';del.textContent='Ta bort';del.onclick=()=>{if(confirm('Ta bort lönespecen och dess importerade markeringar? Beräknade kalenderhändelser (även bekräftade MIL-/komppass) och löneinställningar behålls.')){delete state.payslips[state.team][slipMonthKey(m)];sync()}};actions.append(edit,del);el.append(actions)
 }
 
@@ -1235,7 +1402,7 @@ $('manageDelete').onclick=()=>manageRemove();
 $('manageAllSlips').onclick=()=>{if(confirm('Radera alla importerade lönespecifikationer för alla skiftlag? Kalenderhändelser behålls.')){state.payslips={};sync();manageRefresh()}};
 $('manageExport').onclick=()=>{let url=URL.createObjectURL(new Blob([JSON.stringify({format:KEY,state:simpleRootState||state},null,2)],{type:'application/json'}));let a=document.createElement('a');a.href=url;a.download='holmen-lon-sakerhetskopia-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 $('manageImport').onchange=async e=>{let f=e.target.files[0];e.target.value='';if(!f)return;try{let b=JSON.parse(await f.text()),v=b.state;if(b.format!==KEY||!v||!TEAMS.includes(v.team)||!v.byTeam||typeof v.byTeam!=='object'||Array.isArray(v.byTeam)||!Number.isFinite(v.month)||Object.values(v.byTeam).some(t=>!t||typeof t!=='object'||Object.values(t).some(es=>!Array.isArray(es)||es.some(x=>!x||typeof x!=='object'))))throw Error();if(!confirm('Ersätta alla nuvarande uppgifter med säkerhetskopian?'))return;localStorage.setItem(KEY,JSON.stringify(v));location.reload()}catch(err){alert('Säkerhetskopian kunde inte läsas eller sparas. Befintliga uppgifter har inte ändrats.')}};
-$('manageReset').onclick=()=>{if(confirm('Radera ALLA löneuppgifter, lönespecifikationer och inställningar på denna enhet?')&&confirm('Är du helt säker? Åtgärden kan inte ångras utan säkerhetskopia.')){try{localStorage.removeItem(KEY);localStorage.removeItem('holmen-lon-design');location.reload()}catch(e){alert('Återställning misslyckades.')}}};
+$('manageReset').onclick=()=>{if(confirm('Radera ALLA löneuppgifter, lönespecifikationer och inställningar på denna enhet?')&&confirm('Är du helt säker? Åtgärden kan inte ångras utan säkerhetskopia.')){try{localStorage.removeItem(KEY);localStorage.removeItem('holmen-lon-design');localStorage.removeItem('holmen-lon-about-seen-v1');location.reload()}catch(e){alert('Återställning misslyckades.')}}};
 
 render();
 </script><script>if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)){const a=document.getElementById("kivraOpen");a.href="kivra://";a.removeAttribute("target");document.getElementById("kivraWeb").hidden=false;}</script>
@@ -1318,8 +1485,8 @@ render();
  function scenarioFrom(root){
   const existing=root.simpleForecast;
   const valid=existing&&typeof existing==='object'&&existing!==root&&TEAMS.includes(existing.team)&&existing.byTeam&&typeof existing.byTeam==='object'&&!Array.isArray(existing.byTeam)&&Object.values(existing.byTeam).every(t=>t&&typeof t==='object'&&!Array.isArray(t)&&Object.values(t).every(es=>Array.isArray(es)&&es.every(x=>x&&typeof x==='object')));
-  const seed={team:root.team,salary:root.salary,uLevel:root.uLevel,uCustom:copy(root.uCustom,{}),holidayStarts:copy(root.holidayStarts,{}),tax:'',afterTax:'',month:root.month,meet:root.meet,byTeam:{},payslips:{}};
-  const scenario=valid?{...seed,...existing}:seed;
+  const seed={team:root.team,salary:root.salary,salaryHistory:copy(root.salaryHistory,[]),uLevel:root.uLevel,uCustom:copy(root.uCustom,{}),holidayStarts:copy(root.holidayStarts,{}),tax:'',afterTax:'',month:root.month,meet:root.meet,byTeam:{},payslips:{}};
+  const scenario=valid?{...seed,...existing,salaryHistory:copy(existing.salaryHistory,[])}:seed;
   scenario.month=clamp(Number(scenario.month)||0,MINMONTH,MAXMONTH);
   scenario.payslips={};delete scenario.simpleForecast;
   return scenario;
@@ -1330,7 +1497,7 @@ render();
  }
  function update(){
   if(!isSimple()||!simpleRootState)return;
-  const m=state.month,hasSalary=Number(state.salary)>0,hasULevel=['0','1','2','3'].includes(String(state.uLevel)),ready=hasSalary&&hasULevel;
+  const m=state.month,hasSalary=salaryRate(state,m+1,m+1)>0,hasULevel=['0','1','2','3'].includes(String(state.uLevel)),ready=hasSalary&&hasULevel;
   const partial=q('totalLabel').textContent.startsWith('Ofullständig');
   q('simplePayLabel').textContent=(partial?'Ofullst. brutto ':'Brutto ')+monthName(m+1)+' '+monthYear(m+1);
   q('simpleYearLabel').textContent='Prel. årslön '+monthYear(m);
@@ -1381,7 +1548,7 @@ render();
   const result={copied:0,skipped:0,already:0,settings:false};
   if(options.settings){
    if(validTeam(source.team))root.team=source.team;
-   if(validSalary(source.salary))root.salary=String(source.salary);
+   // Salary and history are copied only through their own explicit choice.
    if(validU(source.uLevel))root.uLevel=String(source.uLevel);
    // Copy an explicit U-time override used by the forecast, if provided.
    const level=String(source.uLevel);
@@ -1393,6 +1560,7 @@ render();
    }
    result.settings=true;
   }
+  if(options.history&&validSalary(source.salary)){root.salary=String(source.salary);root.salaryHistory=clone(salaryHistoryRows(source));}
   if(options.events){
    root.byTeam??={};
    for(const team of TEAMS){
@@ -1422,35 +1590,110 @@ render();
  row.innerHTML='<button id="simpleTransferOpen" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Hämta uppgifter från Enkel</button><span id="simpleTransferResult" role="status" aria-live="polite"></span>';
  document.querySelector('.settings-heading').after(row);
  const dialog=document.createElement('dialog');dialog.id='simpleTransferDialog';dialog.setAttribute('aria-labelledby','simpleTransferTitle');
- dialog.innerHTML='<div class="dialog-top"><h2 id="simpleTransferTitle">Hämta från Enkel</h2><button class="x" id="simpleTransferClose" type="button" aria-label="Stäng">×</button></div><div class="transfer-body"><p>Välj vad du vill kopiera. Enkel förblir en egen prognos. Original och Studio delar samma uppgifter.</p><label class="transfer-choice"><input id="simpleTransferSettings" type="checkbox"><span><strong>Grunduppgifter</strong><small id="simpleTransferSummary"></small><small>Ersätter de motsvarande uppgifterna i fullversionen.</small></span></label><label class="transfer-choice"><input id="simpleTransferEvents" type="checkbox"><span><strong>Egna kalenderhändelser</strong><small id="simpleTransferDates"></small><small>Kopieras bara till datum utan befintliga händelser. Sjukperioder med konflikter hoppas över i sin helhet.</small></span></label><p class="muted">Dina importerade lönespecifikationer och befintliga kalenderhändelser behålls.</p><div class="transfer-actions"><button type="button" id="simpleTransferCancel">Avbryt</button><button type="button" id="simpleTransferConfirm">Kopiera</button></div><p id="simpleTransferError" role="alert" hidden></p></div>';
+ dialog.innerHTML='<div class="dialog-top"><h2 id="simpleTransferTitle">Hämta från Enkel</h2><button class="x" id="simpleTransferClose" type="button" aria-label="Stäng">×</button></div><div class="transfer-body"><p>Välj vad du vill kopiera. Enkel förblir en egen prognos. Original och Studio delar samma uppgifter.</p><label class="transfer-choice"><input id="simpleTransferSettings" type="checkbox"><span><strong>Grunduppgifter</strong><small id="simpleTransferSummary"></small><small>Kopierar skiftlag och U-tidsval. Om lönehistorik finns, välj lönen separat nedan.</small></span></label><label class="transfer-choice"><input id="simpleTransferHistory" type="checkbox"><span><strong>Månadslön och lönehistorik</strong><small id="simpleTransferHistorySummary"></small><small>Ersätter lönen och lönehistoriken i fullversionen.</small></span></label><label class="transfer-choice"><input id="simpleTransferEvents" type="checkbox"><span><strong>Egna kalenderhändelser</strong><small id="simpleTransferDates"></small><small>Kopieras bara till datum utan befintliga händelser. Sjukperioder med konflikter hoppas över i sin helhet.</small></span></label><p class="muted">Dina importerade lönespecifikationer och befintliga kalenderhändelser behålls.</p><div class="transfer-actions"><button type="button" id="simpleTransferCancel">Avbryt</button><button type="button" id="simpleTransferConfirm">Kopiera</button></div><p id="simpleTransferError" role="alert" hidden></p></div>';
  document.body.append(dialog);
  const source=()=>!simple()&&!simpleRootState?state.simpleForecast:null;
  const basics=s=>!!s&&(validSalary(s.salary)||validU(s.uLevel));
  function refresh(){const s=source();row.hidden=!(s&&(basics(s)||sourceDays(s).length));}
- function enabled(){q('simpleTransferConfirm').disabled=!q('simpleTransferSettings').checked&&!q('simpleTransferEvents').checked}
- q('simpleTransferSettings').onchange=q('simpleTransferEvents').onchange=enabled;
+ function enabled(){q('simpleTransferConfirm').disabled=!q('simpleTransferSettings').checked&&!q('simpleTransferEvents').checked&&!q('simpleTransferHistory').checked}
+ q('simpleTransferSettings').onchange=q('simpleTransferEvents').onchange=q('simpleTransferHistory').onchange=enabled;
  q('simpleTransferOpen').onclick=()=>{
   const s=source();if(!s)return;
   const dates=sourceDays(s).length,settings=basics(s);
   q('simpleTransferSummary').textContent=[validTeam(s.team)?'Skiftlag '+s.team:'',validSalary(s.salary)?nfmt(Number(s.salary))+' kr/mån':'Lön ej angiven',validU(s.uLevel)?'U-tid '+s.uLevel+' skift':'U-tid ej vald'].filter(Boolean).join(' · ');
   q('simpleTransferDates').textContent=dates?dates+' '+(dates===1?'registrerad dag':'registrerade dagar')+' från Enkel':'Inga egna kalenderhändelser';
   q('simpleTransferSettings').disabled=!settings;q('simpleTransferSettings').checked=settings;
+  q('simpleTransferHistory').disabled=!validSalary(s.salary);q('simpleTransferHistory').checked=validSalary(s.salary)&&!salaryHistoryRows(state).length;q('simpleTransferHistorySummary').textContent=(validSalary(s.salary)?nfmt(Number(s.salary))+' kr i grundlön':'Lön ej angiven')+' · '+salaryHistoryRows(s).length+' löneändringar';
   q('simpleTransferEvents').disabled=!dates;q('simpleTransferEvents').checked=!!dates;
   q('simpleTransferError').hidden=true;enabled();dialog.showModal();
  };
  q('simpleTransferClose').onclick=q('simpleTransferCancel').onclick=()=>dialog.close();
  q('simpleTransferConfirm').onclick=()=>{
   const s=source();if(!s)return;
-  const options={settings:q('simpleTransferSettings').checked,events:q('simpleTransferEvents').checked};
-  if(!options.settings&&!options.events)return;
-  const backup={team:state.team,salary:state.salary,uLevel:state.uLevel,uCustom:clone(state.uCustom||{}),byTeam:clone(state.byTeam||{})};
+  const options={settings:q('simpleTransferSettings').checked,events:q('simpleTransferEvents').checked,history:q('simpleTransferHistory').checked};
+  if(!options.settings&&!options.events&&!options.history)return;
+  if(options.history&&salaryHistoryRows(state).length&&!confirm('Ersätta befintlig lönehistorik i Original och Studio med uppgifterna från Enkel?'))return;
+  const backup={team:state.team,salary:state.salary,salaryHistory:clone(state.salaryHistory||[]),uLevel:state.uLevel,uCustom:clone(state.uCustom||{}),byTeam:clone(state.byTeam||{})};
   const r=mergeForecast(state,s,options);
   if(!save()){Object.assign(state,backup);q('simpleTransferError').textContent='Uppgifterna kunde inte sparas. Ingenting har kopierats.';q('simpleTransferError').hidden=false;return}
   q('team').value=state.team;q('salary').value=state.salary;q('uLevel').value=state.uLevel;holidayFormYear=null;selected=null;editing=null;syncOverride();render();
-  const messages=[];if(r.settings)messages.push('Grunduppgifter kopierade');if(options.events){messages.push(r.copied+' '+(r.copied===1?'dag kopierad':'dagar kopierade'));if(r.already)messages.push(r.already+' redan kopierade');if(r.skipped)messages.push(r.skipped+' överhoppade p.g.a. befintliga händelser eller sjukperioder')}
+  const messages=[];if(r.settings)messages.push('Grunduppgifter kopierade');if(options.history)messages.push('Lönehistorik kopierad');if(options.events){messages.push(r.copied+' '+(r.copied===1?'dag kopierad':'dagar kopierade'));if(r.already)messages.push(r.already+' redan kopierade');if(r.skipped)messages.push(r.skipped+' överhoppade p.g.a. befintliga händelser eller sjukperioder')}
   q('simpleTransferResult').textContent=messages.join(' · ')+'.';dialog.close();refresh();
  };
  new MutationObserver(()=>{q('simpleTransferResult').textContent='';refresh()}).observe(document.body,{attributes:true,attributeFilter:['data-design']});
  refresh();
+})();
+</script><script>
+(()=>{
+ const q=id=>document.getElementById(id),info=q('aboutDialog'),history=q('salaryHistoryDialog');
+ const introKey='holmen-lon-about-seen-v1';
+ function seen(){try{localStorage.setItem(introKey,'1')}catch(e){}}
+ function showAbout(initial=false){q('aboutDone').textContent=initial?'Kom igång':'Stäng';q('aboutVersion').textContent='Version '+VERSION;info.showModal();q('aboutTitle').focus({preventScroll:true});}
+ q('aboutClose').onclick=q('aboutDone').onclick=()=>info.close();
+ info.addEventListener('close',seen);
+ q('manageAbout').onclick=()=>showAbout(false);
+ try{if(!localStorage.getItem(introKey))showAbout(true)}catch(e){if(!info.open)showAbout(true)}
+ let editingFrom='';
+ const label=q('salary').parentElement;label.classList.add('salary-history-field');label.htmlFor='salary';
+ const histBtn=document.createElement('button');histBtn.type='button';histBtn.id='salaryHistoryOpen';histBtn.title='Lönehistorik';histBtn.setAttribute('aria-label','Öppna lönehistorik');histBtn.innerHTML='<span class="clock-symbol" aria-hidden="true"></span>';label.append(histBtn);
+ const nice=m=>cap(monthName(m))+' '+monthYear(m);
+ const status=s=>{q('salaryHistoryStatus').textContent=s};
+ const error=s=>{q('salaryHistoryError').textContent=s;q('salaryHistoryError').hidden=!s};
+ function resetForm(){editingFrom='';q('salaryHistoryForm').hidden=true;q('salaryHistoryAdd').hidden=false;error('')}
+ function renderHistory(){
+  const p=state.month+1,rows=salaryHistoryRows(state),fixed=salaryRate(state,p,p),work=salaryRate(state,p-1,p);
+  q('salaryHistoryContext').textContent=document.body.dataset.design==='simple'?'Enkel · egen prognos':'Original och Studio · delade uppgifter';
+  q('historyCurrentLabel').textContent='Månadslön vid utbetalning – '+nice(p);q('historyCurrentSalary').textContent=fixed?exactKr(fixed):'Ej angiven';
+  q('historyCurrentNote').textContent=work!==fixed?'Tillägg från '+nice(p-1)+' beräknas på '+exactKr(work):'Före U-avdrag';
+  q('historyBaseline').value=state.salary;
+  const list=q('salaryHistoryList');list.replaceChildren();
+  if(!rows.length){let p=document.createElement('p');p.className='muted';p.textContent='Inga löneändringar registrerade ännu.';list.append(p)}
+  for(const r of rows){
+   const el=document.createElement('div');el.className='history-row';
+   const top=document.createElement('div'),date=document.createElement('b'),amount=document.createElement('strong');date.textContent='Från '+nice(salaryMonth(r.from));amount.textContent=exactKr(r.salary);top.append(date,amount);
+   const detail=document.createElement('small');detail.textContent='Första utbetalning '+nice(salaryMonth(r.pay))+(r.pay!==r.from?(r.retro===null?' · retroaktivt uppskattat':' · retroaktivt '+exactKr(r.retro)):'');
+   const controls=document.createElement('div');controls.className='history-actions';
+   const edit=document.createElement('button');edit.type='button';edit.textContent='Ändra';edit.onclick=()=>begin(r);
+   const del=document.createElement('button');del.type='button';del.textContent='Ta bort';del.onclick=()=>{if(!confirm('Ta bort löneändringen från '+nice(salaryMonth(r.from))+'? Tidigare beräkningar kan ändras.'))return;const old=state.salaryHistory;state.salaryHistory=salaryHistoryRows(state).filter(x=>x.from!==r.from);if(!save()){state.salaryHistory=old;error('Kunde inte spara. Ingenting ändrades.');return}render();resetForm();renderHistory();status('Löneändringen borttagen.')};
+   controls.append(edit,del);el.append(top,detail,controls);list.append(el);
+  }
+ }
+ function openHistory(){resetForm();renderHistory();status('');history.showModal();q('salaryHistoryTitle').focus({preventScroll:true});}
+ histBtn.onclick=e=>{e.preventDefault();openHistory()};q('manageHistory').onclick=openHistory;
+ q('salary').addEventListener('click',()=>{if(q('salary').readOnly&&!history.open)openHistory()});
+ q('salaryHistoryClose').onclick=()=>history.close();
+ q('historySaveBase').onclick=()=>{
+  const n=q('historyBaseline').value;if(!salaryValid(n)){error('Ange en giltig grundlön.');return}
+  if(salaryHistoryRows(state).length&&Number(n)!==Number(state.salary)&&!confirm('Ändra lönen för alla månader före den första registrerade löneändringen?'))return;
+  const old=state.salary;state.salary=String(cents(Number(n)));if(!save()){state.salary=old;error('Kunde inte spara grundlönen.');return}
+  render();renderHistory();error('');status('Grundlönen sparad.');
+ };
+ function rowValues(){return {from:q('historyFrom').value,pay:q('historyPay').value,salary:q('historyNewSalary').value,retro:q('historyRetroWrap').hidden?null:q('historyRetro').value}}
+ function delay(){
+  const r=rowValues(),f=salaryMonth(r.from),p=salaryMonth(r.pay),late=Number.isFinite(f)&&Number.isFinite(p)&&p>f;
+  q('historyRetroWrap').hidden=!late;q('historyDelayText').textContent=late?'Mellanskillnaden för tidigare utbetalningar läggs till i den första nya utbetalningen. Lämna beloppet tomt för en uppskattning.':'Välj samma månad om höjningen betalas ut direkt.';
+  q('historyRetroPreview').hidden=true;
+  if(late){
+   const opts={...state,salary:q('historyBaseline').value,salaryHistory:salaryHistoryRows(state)};
+   if(!setSalaryChange(opts,rowValues(),editingFrom)){
+    const r2=salaryRetro(opts.team,p,entries(),opts.meet,opts);
+    q('historyRetroPreview').textContent=(r2.estimated?'Uppskattad':'Angiven')+' retroaktiv bruttolön: '+exactKr(r2.amount);
+    q('historyRetroPreview').hidden=false;
+   }
+  }
+ }
+ function begin(r=null){editingFrom=r?.from||'';q('historyFormTitle').textContent=r?'Ändra löneändring':'Ny löneändring';q('historyNewSalary').value=r?.salary||'';q('historyFrom').value=r?.from||'';q('historyPay').value=r?.pay||'';q('historyRetro').value=r?.retro??'';q('salaryHistoryForm').hidden=false;q('salaryHistoryAdd').hidden=true;status('');error('');delay();q('historyNewSalary').focus({preventScroll:true});}
+ q('salaryHistoryAdd').onclick=()=>begin();
+ q('historyCancel').onclick=resetForm;
+ q('historyFrom').addEventListener('change',()=>{if(!q('historyPay').value||q('historyPay').value<q('historyFrom').value)q('historyPay').value=q('historyFrom').value;delay()});
+ for(const id of ['historyPay','historyNewSalary','historyRetro'])q(id).addEventListener('change',delay);
+ q('salaryHistoryForm').addEventListener('submit',e=>{
+  e.preventDefault();const n=q('historyBaseline').value,opts={...state,salary:n,salaryHistory:salaryHistoryRows(state)},r=rowValues();
+  const problem=setSalaryChange(opts,r,editingFrom);if(problem){error(problem);return}
+  if(n!==state.salary&&salaryHistoryRows(state).length&&Number(n)!==Number(state.salary)&&!confirm('Även ändra lönen före den första löneändringen?'))return;
+  const old={salary:state.salary,salaryHistory:state.salaryHistory};state.salary=String(cents(Number(n)));state.salaryHistory=opts.salaryHistory;
+  if(!save()){Object.assign(state,old);error('Kunde inte spara. Ingenting ändrades.');return}
+  render();resetForm();renderHistory();status('Löneändringen sparad.');
+ });
 })();
 </script></body></html>
