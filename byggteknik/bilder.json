@@ -1,0 +1,169 @@
+{
+  "version": 1,
+  "hero": "asset:house",
+  "heroCaption": "Ett av våra byggprojekt",
+  "logo": null,
+  "pictures": [
+    {
+      "id": "ref-1",
+      "title": "Fasad och stora glaspartier",
+      "category": "Tak & fasad",
+      "src": "asset:facade",
+      "original": "https://www.byggteknikhudik.se/wp-content/uploads/2020/02/fasader2.jpg"
+    },
+    {
+      "id": "ref-2",
+      "title": "Tillbyggnad under arbete",
+      "category": "Hus & tillbyggnad",
+      "src": "asset:frame",
+      "original": "https://www.byggteknikhudik.se/wp-content/uploads/2020/02/utbyggnad3.jpg"
+    },
+    {
+      "id": "ref-3",
+      "title": "Nyproduktion",
+      "category": "Hus & tillbyggnad",
+      "src": "asset:house",
+      "original": "https://www.byggteknikhudik.se/wp-content/uploads/2020/02/nyproduktion8.jpg"
+    },
+    {
+      "id": "ref-4",
+      "title": "Takstolslyft",
+      "category": "Tak & fasad",
+      "src": "https://www.byggteknikhudik.se/wp-content/uploads/2025/09/Takstolslyft.jpg",
+      "original": "https://www.byggteknikhudik.se/wp-content/uploads/2025/09/Takstolslyft.jpg"
+    },
+    {
+      "id": "ref-5",
+      "title": "Referensbild",
+      "category": "Övrigt",
+      "src": "https://www.byggteknikhudik.se/wp-content/uploads/2025/09/IMG_9843.jpg",
+      "original": "https://www.byggteknikhudik.se/wp-content/uploads/2025/09/IMG_9843.jpg"
+    },
+    {
+      "id": "ref-6",
+      "title": "Referensbild",
+      "category": "Övrigt",
+      "src": "https://www.byggteknikhudik.se/wp-content/uploads/2025/09/IMG_9842.jpg",
+      "original": "https://www.byggteknikhudik.se/wp-content/uploads/2025/09/IMG_9842.jpg"
+    },
+    {
+      "id": "ref-7",
+      "title": "Fasad",
+      "category": "Tak & fasad",
+      "src": "https://www.byggteknikhudik.se/wp-content/uploads/2025/09/Fasad.jpg",
+      "original": "https://www.byggteknikhudik.se/wp-content/uploads/2025/09/Fasad.jpg"
+    },
+    {
+      "id": "ref-8",
+      "title": "Attefallshus",
+      "category": "Hus & tillbyggnad",
+      "src": "https://www.byggteknikhudik.se/wp-content/uploads/2025/09/IMG_9576.jpg",
+      "original": "https://www.byggteknikhudik.se/wp-content/uploads/2025/09/IMG_9576.jpg"
+    },
+    {
+      "id": "ref-9",
+      "title": "Referensbild",
+      "category": "Övrigt",
+      "src": "https://www.byggteknikhudik.se/wp-content/uploads/2025/09/70168918134__F7DE14AB-9D55-44E3-934E-24647DC06C94.jpg",
+      "original": "https://www.byggteknikhudik.se/wp-content/uploads/2025/09/70168918134__F7DE14AB-9D55-44E3-934E-24647DC06C94.jpg"
+    },
+    {
+      "id": "ref-10",
+      "title": "Nygjuten garageplatta",
+      "category": "Grund",
+      "src": "https://www.byggteknikhudik.se/wp-content/uploads/2025/09/Nygjuten-garageplatta.jpg",
+      "original": "https://www.byggteknikhudik.se/wp-content/uploads/2025/09/Nygjuten-garageplatta.jpg"
+    },
+    {
+      "id": "ref-11",
+      "title": "Förberedelse för golvvärme",
+      "category": "Grund",
+      "src": "https://www.byggteknikhudik.se/wp-content/uploads/2025/09/Forberedelse-for-golvvarme-husgrund.jpg",
+      "original": "https://www.byggteknikhudik.se/wp-content/uploads/2025/09/Forberedelse-for-golvvarme-husgrund.jpg"
+    },
+    {
+      "id": "ref-12",
+      "title": "Golvvärme i husgrund",
+      "category": "Grund",
+      "src": "https://www.byggteknikhudik.se/wp-content/uploads/2025/09/Golvvarme-husgrund.jpg",
+      "original": "https://www.byggteknikhudik.se/wp-content/uploads/2025/09/Golvvarme-husgrund.jpg"
+    },
+    {
+      "id": "ref-13",
+      "title": "Altan eller brygga",
+      "category": "Utemiljö",
+      "src": "https://www.byggteknikhudik.se/wp-content/uploads/2020/02/altaner_bryggor2.jpg",
+      "original": "https://www.byggteknikhudik.se/wp-content/uploads/2020/02/altaner_bryggor2.jpg"
+    },
+    {
+      "id": "ref-14",
+      "title": "Altan eller brygga",
+      "category": "Utemiljö",
+      "src": "https://www.byggteknikhudik.se/wp-content/uploads/2020/02/altaner_bryggor6.jpg",
+      "original": "https://www.byggteknikhudik.se/wp-content/uploads/2020/02/altaner_bryggor6.jpg"
+    },
+    {
+      "id": "ref-15",
+      "title": "Altan eller brygga",
+      "category": "Utemiljö",
+      "src": "https://www.byggteknikhudik.se/wp-content/uploads/2020/02/altaner_bryggor9.jpg",
+      "original": "https://www.byggteknikhudik.se/wp-content/uploads/2020/02/altaner_bryggor9.jpg"
+    },
+    {
+      "id": "ref-16",
+      "title": "Altan eller brygga",
+      "category": "Utemiljö",
+      "src": "https://www.byggteknikhudik.se/wp-content/uploads/2020/02/altaner_bryggor1.jpg",
+      "original": "https://www.byggteknikhudik.se/wp-content/uploads/2020/02/altaner_bryggor1.jpg"
+    },
+    {
+      "id": "ref-17",
+      "title": "Altan eller brygga",
+      "category": "Utemiljö",
+      "src": "https://www.byggteknikhudik.se/wp-content/uploads/2020/02/altaner_bryggor5.jpg",
+      "original": "https://www.byggteknikhudik.se/wp-content/uploads/2020/02/altaner_bryggor5.jpg"
+    },
+    {
+      "id": "ref-18",
+      "title": "Belysning",
+      "category": "Renovering",
+      "src": "https://www.byggteknikhudik.se/wp-content/uploads/2020/02/belysning3.jpg",
+      "original": "https://www.byggteknikhudik.se/wp-content/uploads/2020/02/belysning3.jpg"
+    },
+    {
+      "id": "ref-19",
+      "title": "Golv",
+      "category": "Renovering",
+      "src": "https://www.byggteknikhudik.se/wp-content/uploads/2020/02/golv3.jpg",
+      "original": "https://www.byggteknikhudik.se/wp-content/uploads/2020/02/golv3.jpg"
+    },
+    {
+      "id": "ref-20",
+      "title": "Grillplats",
+      "category": "Utemiljö",
+      "src": "https://www.byggteknikhudik.se/wp-content/uploads/2020/02/grill3.jpg",
+      "original": "https://www.byggteknikhudik.se/wp-content/uploads/2020/02/grill3.jpg"
+    },
+    {
+      "id": "ref-21",
+      "title": "Nyproduktion",
+      "category": "Hus & tillbyggnad",
+      "src": "https://www.byggteknikhudik.se/wp-content/uploads/2020/02/nyproduktion4.jpg",
+      "original": "https://www.byggteknikhudik.se/wp-content/uploads/2020/02/nyproduktion4.jpg"
+    },
+    {
+      "id": "ref-22",
+      "title": "Nyproduktion",
+      "category": "Hus & tillbyggnad",
+      "src": "https://www.byggteknikhudik.se/wp-content/uploads/2020/02/nyproduktion11.jpg",
+      "original": "https://www.byggteknikhudik.se/wp-content/uploads/2020/02/nyproduktion11.jpg"
+    },
+    {
+      "id": "ref-23",
+      "title": "Tillbyggnad",
+      "category": "Hus & tillbyggnad",
+      "src": "https://www.byggteknikhudik.se/wp-content/uploads/2020/02/utbyggnad2.jpg",
+      "original": "https://www.byggteknikhudik.se/wp-content/uploads/2020/02/utbyggnad2.jpg"
+    }
+  ]
+}

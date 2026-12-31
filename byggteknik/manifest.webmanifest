@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "Byggteknik Hudiksvall",
+  "short_name": "Byggteknik",
+  "description": "Byggteknik i Hudiksvall – tjänster, referensprojekt och kontakt.",
+  "lang": "sv",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#191a19",
+  "theme_color": "#191a19",
+  "icons": [
+    {
+      "src": "ikon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "ikon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
