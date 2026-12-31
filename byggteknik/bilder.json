@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "hero": "asset:house",
+  "hero": "asset:facade",
   "heroCaption": "Ett av våra byggprojekt",
-  "logo": null,
+  "logo": "asset:logo",
   "pictures": [
     {
       "id": "ref-1",
