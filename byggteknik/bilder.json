@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "hero": "asset:facade",
+  "hero": "https://www.byggteknikhudik.se/wp-content/uploads/2025/09/IMG_9842.jpg",
   "heroCaption": "Ett av våra byggprojekt",
   "logo": "asset:logo",
   "pictures": [
@@ -41,8 +41,8 @@
     },
     {
       "id": "ref-6",
-      "title": "Referensbild",
-      "category": "Övrigt",
+      "title": "Fasad- och takprojekt",
+      "category": "Tak & fasad",
       "src": "https://www.byggteknikhudik.se/wp-content/uploads/2025/09/IMG_9842.jpg",
       "original": "https://www.byggteknikhudik.se/wp-content/uploads/2025/09/IMG_9842.jpg"
     },
