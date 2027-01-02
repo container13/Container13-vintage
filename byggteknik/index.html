@@ -75,4 +75,4 @@ document.querySelectorAll('[data-service]').forEach(b=>b.addEventListener('click
 $('service-close').addEventListener('click',()=>serviceDialog.close());serviceDialog.addEventListener('click',e=>{if(e.target===serviceDialog)serviceDialog.close()});serviceDialog.addEventListener('close',()=>serviceFocus?.focus());$('service-dialog-quote').addEventListener('click',()=>{if(!serviceSelected)return;$('service-choice').value=serviceSelected.choice;serviceFocus=null;serviceDialog.close();$('kontakt').scrollIntoView();$('offert').querySelector('input').focus({preventScroll:true})});
 
 init().finally(()=>{$('open-admin').disabled=false;if(new URLSearchParams(location.search).get('admin')==='1'&&!admin.open){renderAdmin();admin.showModal();$('close-admin').focus()}else if(admin.open)renderAdmin()});
-</script><script src="news-store.js?v=2"></script><script src="cloud-store.js?v=3"></script><script src="public-ui.js?v=1"></script><script src="home-news.js?v=1"></script></body></html>
+</script><script src="news-store.js?v=2"></script><script src="cloud-store.js?v=3"></script><script src="public-ui.js?v=18"></script><script src="home-news.js?v=18"></script></body></html>
