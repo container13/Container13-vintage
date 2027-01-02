@@ -50,7 +50,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #009eb4;outline-
 #hour{height:18px}#minute{height:28px}#second{height:29px;width:1px;background:#b4d7da}
 .tabs{height:34px;display:flex;gap:3px;align-items:center;padding:3px 4px;background:#c9cbc7;border-bottom:1px solid #777c77}
 .tabs button{height:26px;font-weight:bold;padding:2px 5px;white-space:nowrap;font-size:10px}
-.tabs .spacer{flex:1}
+.tabs #tabs{flex:1;min-width:0;justify-content:space-between;margin-left:60px}.tabs .spacer{flex:0 0 5px}
 .tabs .tagfield{width:86px;padding:4px;border:1px solid #91958e;background:#f1f3f0;color:#52574e;font-size:11px}
 .tabs .iconbtn{width:30px;padding:0;font-size:12px}
 .tabs .fullscreen-btn{height:25px;padding:2px 5px;font-size:10px;min-width:80px}
@@ -222,7 +222,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #009eb4;outline-
 <button class="classic" id="helpFooter" title="Hjälp">ⓘ</button>
 <button class="classic" id="full" title="Helskärm" aria-pressed="false">⛶</button>
 </div>
-<div class="info"><span class="led"></span><span class="offline-status">SIM • Fristående</span><span>v0.5.0</span></div>
+<div class="info"><span class="led"></span><span class="offline-status">SIM • Fristående</span><span>v0.5.1</span></div>
 </footer>
 </main></div></div><button id="mobileFull" class="classic" title="Helskärm">⛶ Helskärm</button>
 <script>
@@ -346,8 +346,8 @@ belt(638,81,124,'cross',20);motor(746,91,'Bandtransportör 2',{speed:55,mode:'Ma
 // Schematic routing only. The training model is not connected to any industrial system.
 belt(638,128,169,'screen',22);motor(791,138,'Avskiljare A',{speed:62});meter(639,114,67,'Temperatur in',36.2,'°C',0,80);meter(639,153,67,'Temperatur ut',38.1,'°C',0,80);
 line('M716 150 V190');belt(638,190,169,'blank',21);motor(791,200,'Transportenhet 3',{speed:52});line('M805 200 H862 V221 H716 V250');valve(862,200,'Fördelningsspjäll B',{neutral:true});
-belt(638,250,169,'slope',21);motor(791,260,'Transportenhet 4',{speed:54,mode:'Manuell'});line('M805 260 H862',true);valve(862,245,'Fördelningsspjäll C',{neutral:true});line('M716 271 V310');
-belt(638,310,169,'cross',21);motor(791,320,'Bandtransportör 5',{speed:58});line('M862 255 V288 H762 V310');
+belt(638,250,169,'slope',21);motor(791,260,'Transportenhet 4',{speed:54,mode:'Manuell'});valve(862,245,'Fördelningsspjäll C',{neutral:true});line('M716 271 V310');
+belt(638,310,169,'cross',21);motor(791,320,'Bandtransportör 5',{speed:58});line('M862 221 V288 H762 V310');
 belt(638,371,169,'blank',21);motor(794,382,'Bandtransportör 6',{speed:45,showSpeed:false,showFlag:false});line('M716 331 V371');meter(675,375,65,'Motorbelastning',42.3,'% A',0,100,{decimals:2});
 belt(818,348,99,'cross',21);motor(907,359,'Sidotransport 1',{speed:48});txt(889,396,'LINJE 3',{'text-anchor':'middle','font-size':10});line('M818 359 H786 V371');
 line('M638 141 H581 V492');line('M638 262 H604 V492');
