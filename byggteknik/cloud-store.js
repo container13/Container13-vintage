@@ -1,0 +1,38 @@
+'use strict';
+const BTCloud=(()=>{
+const base='https://uhigxoptxrembqjxuuia.supabase.co',key='sb_publishable_FZpKlONid_iJ230rYdtYfw_pdvG4qdI';
+let session=null, paths=new Map();
+async function request(path,{method='GET',body,token=null,headers={}}={}){
+ const h={apikey:key,...headers};if(token)h.Authorization='Bearer '+token;
+ if(body!==undefined&&!(body instanceof Blob)){h['Content-Type']='application/json';body=JSON.stringify(body)}
+ const r=await fetch(base+path,{method,headers:h,body,cache:'no-store',referrerPolicy:'no-referrer'});
+ let data=null;try{data=await r.json()}catch{}
+ if(!r.ok)throw Error(data?.msg||data?.message||data?.error_description||('Anslutningen misslyckades ('+r.status+').'));
+ return data;
+}
+async function auth(path,body){return request('/auth/v1/'+path,{method:'POST',body})}
+async function token(){if(!session)throw Error('Logga in igen.');if(session.expires_at&&Date.now()/1000>session.expires_at-45){if(!session.refresh_token)throw Error('Inloggningen har gått ut.');session=await auth('token?grant_type=refresh_token',{refresh_token:session.refresh_token})}return session.access_token}
+async function role(){const t=await token();const rows=await request('/rest/v1/bt_members?select=role&limit=1',{token:t});if(!rows?.length)throw Error('Kontot saknar behörighet till Byggtekniks admin.');return rows[0].role}
+async function login(email,password){session=await auth('token?grant_type=password',{email,password});try{return await role()}catch(e){session=null;throw e}}
+async function setInvitation(fragment){session={access_token:fragment.get('access_token'),refresh_token:fragment.get('refresh_token'),expires_at:Math.floor(Date.now()/1000)+Number(fragment.get('expires_in')||3600)};if(!session.access_token)throw Error('Ogiltig inbjudan.');return role()}
+async function setPassword(password){await request('/auth/v1/user',{method:'PUT',token:await token(),body:{password}});return role()}
+async function logout(){const t=session?.access_token;session=null;paths.clear();if(t)try{await request('/auth/v1/logout',{method:'POST',token:t})}catch{}}
+function pathUrl(p){return p.split('/').map(encodeURIComponent).join('/')}
+async function signed(p,t){const data=await request('/storage/v1/object/sign/bt-news/'+pathUrl(p),{method:'POST',token:t,body:{expiresIn:3600}});const relative=data?.signedURL||data?.signedUrl;if(typeof relative!=='string'||!relative.startsWith('/object/sign/bt-news/'))throw Error('Ogiltig bildlänk.');const src=base+'/storage/v1'+relative;paths.set(src,p);return src}
+async function list(publicOnly=false){
+ const t=publicOnly?null:await token();let q='/rest/v1/bt_news?select=id,title,body,photo_paths,status,updated_at,published_at&status='+ (publicOnly?'eq.published':'neq.archived')+'&order='+ (publicOnly?'published_at':'updated_at')+'.desc&limit=50';
+ const rows=await request(q,{token:t});
+ return Promise.all(rows.map(async p=>({id:p.id,title:p.title,body:p.body,photos:(await Promise.all((p.photo_paths||[]).map(x=>publicOnly?signed(x,t).catch(()=>null):signed(x,t)))).filter(Boolean),status:p.status,updatedAt:p.updated_at,publishedAt:p.published_at})));
+}
+async function save(p){
+ const t=await token(),photo_paths=[];
+ for(const src of p.photos||[]){if(paths.has(src)){photo_paths.push(paths.get(src));continue}
+ if(!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(src))throw Error('Bilden har ett okänt format.');const bytes=Uint8Array.from(atob(src.split(',')[1]),c=>c.charCodeAt(0));if(bytes.length>2097152)throw Error('Bilden är för stor.');
+ const dest='news/'+p.id+'/'+crypto.randomUUID()+'.jpg';
+ await request('/storage/v1/object/bt-news/'+pathUrl(dest),{method:'POST',token:t,body:new Blob([bytes],{type:'image/jpeg'}),headers:{'Content-Type':'image/jpeg','x-upsert':'false'}});photo_paths.push(dest);paths.set(src,dest);
+ }
+ await request('/rest/v1/bt_news?on_conflict=id',{method:'POST',token:t,headers:{Prefer:'resolution=merge-duplicates,return=representation'},body:{id:p.id,title:p.title,body:p.body,photo_paths,status:p.status,updated_at:p.updatedAt,published_at:p.publishedAt}});
+}
+async function archive(id){await request('/rest/v1/bt_news?id=eq.'+encodeURIComponent(id),{method:'PATCH',token:await token(),headers:{Prefer:'return=representation'},body:{status:'archived',updated_at:new Date().toISOString()}})}
+return {login,logout,setInvitation,setPassword,list,save,archive,role};
+})();
