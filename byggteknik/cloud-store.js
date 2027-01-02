@@ -33,7 +33,7 @@ async function save(p){
  }
  await request('/rest/v1/bt_news?on_conflict=id',{method:'POST',token:t,headers:{Prefer:'resolution=merge-duplicates,return=representation'},body:{id:p.id,title:p.title,body:p.body,photo_paths,status:p.status,updated_at:p.updatedAt,published_at:p.publishedAt}});
 }
-async function archive(id){await request('/rest/v1/bt_news?id=eq.'+encodeURIComponent(id),{method:'PATCH',token:await token(),headers:{Prefer:'return=representation'},body:{status:'archived',updated_at:new Date().toISOString()}})}
+async function archive(id){const rows=await request('/rest/v1/bt_news?id=eq.'+encodeURIComponent(id),{method:'PATCH',token:await token(),headers:{Prefer:'return=representation'},body:{status:'archived',updated_at:new Date().toISOString()}});if(rows?.length!==1||rows[0].status!=='archived')throw Error('Nyheten kunde inte arkiveras.');}
 async function settings(){const rows=await request('/rest/v1/bt_settings?id=eq.1&select=news_enabled,news_floating');if(!rows?.length)throw Error('Nyhetsinställningen saknas.');return rows[0]}
 async function saveSettings(value){const rows=await request('/rest/v1/bt_settings?id=eq.1',{method:'PATCH',token:await token(),headers:{Prefer:'return=representation'},body:{news_enabled:!!value.news_enabled,news_floating:!!value.news_floating}});if(!rows?.length)throw Error('Inställningen kunde inte ändras. Kontrollera behörigheten.');return rows[0]}
 async function removeNews(id){
