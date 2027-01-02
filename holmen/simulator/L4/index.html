@@ -211,7 +211,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #009eb4;outline-
 <button class="classic" id="helpFooter" title="Hjälp">ⓘ</button>
 <button class="classic" id="full" title="Helskärm" aria-pressed="false">⛶</button>
 </div>
-<div class="info"><span class="led"></span><span class="offline-status">SIM • Fristående</span><span>v0.3.1</span></div>
+<div class="info"><span class="led"></span><span class="offline-status">SIM • Fristående</span><span>v0.3.2</span></div>
 </footer>
 </main></div></div><button id="mobileFull" class="classic" title="Helskärm">⛶ Helskärm</button>
 <script>
@@ -314,7 +314,7 @@ motor(30,26,'Inmatningsdrift A',{showSpeed:false});motor(101,52,'Såg – övre 
 meter(127,40,67,'Börvärde matning A',48.0,'%',0,100,{type:'regulator'});meter(127,65,67,'Hastighet A',28.0,'rpm',0,60);meter(127,86,67,'Belastning A',35.0,'%',0,100,{type:'regulator'});meter(222,157,69,'Belastning B',44.3,'%',0,100,{type:'regulator'});meter(360,40,68,'Flöde B',43,'%',0,100,{type:'regulator'});meter(360,66,68,'Hastighet B',24.0,'rpm',0,60);meter(222,272,74,'Utgående flöde',21,'t/h',0,65);valve(278,94,'Rund fördelningsindikering',{disc:true});
 txt(571,30,'VENTILATION',{'font-size':10});line('M555 27 H438');line('M466 155 H485 V77 H570',true);
 belt(485,77,215,'cross');motor(690,85,'Bandtransportör 1',{speed:47,mode:'Manuell'});
-belt(682,116,124,'cross');motor(795,125,'Bandtransportör 2',{speed:55,mode:'Manuell'});line('M690 95 V125 H682',true);line('M795 136 V159 H651');meter(725,98,67,'Drifttemperatur',34,'°C',0,80);
+belt(682,116,124,'cross');motor(795,125,'Bandtransportör 2',{speed:55,mode:'Manuell'});line('M690 95 V125 H682',true);line('M795 136 V151');line('M700 134 V151');meter(725,98,67,'Drifttemperatur',34,'°C',0,80);
 // Generic visual routing for the training display: larger symbols, centered arrows, distinct belt patterns.
 belt(567,151,251,'screen',22);motor(805,162,'Avskiljare A',{speed:62,large:true});meter(575,134,91,'Temperatur in',36.2,'°C',0,80);meter(575,178,91,'Temperatur ut',38.1,'°C',0,80);
 line('M685 173 V207');belt(568,207,250,'blank',22);motor(805,218,'Transportenhet 3',{speed:52,large:true});line('M820 218 H882 V246 H685 V260');valve(879,218,'Fördelningsspjäll B',{neutral:true});
@@ -322,7 +322,7 @@ belt(568,260,250,'slope',22);motor(805,271,'Transportenhet 4',{speed:54,mode:'Ma
 belt(568,313,250,'cross',22);motor(805,324,'Bandtransportör 5',{speed:58,large:true});line('M882 280 V300 H747 V313');
 belt(568,365,250,'blank',22);motor(805,376,'Bandtransportör 6',{speed:45,showSpeed:false,showFlag:false,large:true});line('M685 335 V365');meter(620,369,88,'Motorbelastning',42.3,'% A',0,100,{decimals:2});
 belt(835,344,119,'cross',22);motor(944,355,'Sidotransport 1',{speed:48});txt(944,383,'LINJE 3',{'text-anchor':'middle','font-size':10});line('M835 355 H806 V365');
-line('M567 162 H487 V492');line('M568 271 H520 V492');
+line('M567 162 H540 V492');line('M568 271 H555 V492');
 belt(953,58,114);motor(1054,67,'Fördelare A',{speed:51,direction:'right',showSpeed:false});belt(937,92,90);motor(1016,101,'Fördelare B',{speed:44});line('M1054 78 V92 H1027');line('M1067 67 H1100 V175 H818',true);meter(846,64,70,'Fördröjning',0,'s',0,30);txt(920,75,'STUPVAKT',{'font-size':10});line('M1016 112 V137');txt(1021,149,'UT',{'font-size':10});
 groupBox(7,314,397,175,'ÖVRIGA DRIFTER');const extra=['Skräptransportör kortare rem','Skräptransportör längre rem','Smörjsystem avskiljning','Magnet före avskiljning','Metalldetektor','Stenfälla'];extra.forEach((s,i)=>{txt(17,344+i*24,s.toUpperCase(),{'font-size':10});if(i<4)motor(369,338+i*24,s,{run:i===3,showSpeed:false,kind:i===1||i===2?'selector':'motor',mode:i===1||i===2?'Manuell':'Auto',local:i===0||i===3})});
 groupBox(7,496,397,100,'MÄTVÄRDEN');
