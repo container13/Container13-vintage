@@ -20,9 +20,9 @@ async function logout(){const t=session?.access_token;session=null;paths.clear()
 function pathUrl(p){return p.split('/').map(encodeURIComponent).join('/')}
 async function signed(p,t){const data=await request('/storage/v1/object/sign/bt-news/'+pathUrl(p),{method:'POST',token:t,body:{expiresIn:3600}});const relative=data?.signedURL||data?.signedUrl;if(typeof relative!=='string'||!relative.startsWith('/object/sign/bt-news/'))throw Error('Ogiltig bildlänk.');const src=base+'/storage/v1'+relative;paths.set(src,p);return src}
 async function list(publicOnly=false,limit=50){
- const t=publicOnly?null:await token();let q='/rest/v1/bt_news?select=id,title,body,photo_paths,status,updated_at,published_at&status='+ (publicOnly?'eq.published':'neq.archived')+'&order='+ (publicOnly?'published_at':'updated_at')+'.desc&limit='+Math.max(1,Math.min(50,Math.trunc(Number(limit)||50)));
+ const t=publicOnly?null:await token();let q='/rest/v1/bt_news?select=id,title,body,photo_paths,status,updated_at,published_at'+(publicOnly?'&status=eq.published':'')+'&order='+ (publicOnly?'published_at':'updated_at')+'.desc&limit='+Math.max(1,Math.min(50,Math.trunc(Number(limit)||50)));
  const rows=await request(q,{token:t});
- return Promise.all(rows.map(async p=>({id:p.id,title:p.title,body:p.body,photos:(await Promise.all((p.photo_paths||[]).map(x=>publicOnly?signed(x,t).catch(()=>null):signed(x,t)))).filter(Boolean),status:p.status,updatedAt:p.updated_at,publishedAt:p.published_at})));
+ return Promise.all(rows.map(async p=>({id:p.id,title:p.title,body:p.body,photos:(await Promise.all((p.photo_paths||[]).map(x=>signed(x,t).catch(()=>null)))).filter(Boolean),status:p.status,updatedAt:p.updated_at,publishedAt:p.published_at})));
 }
 async function save(p){
  const t=await token(),photo_paths=[];
@@ -36,5 +36,21 @@ async function save(p){
 async function archive(id){await request('/rest/v1/bt_news?id=eq.'+encodeURIComponent(id),{method:'PATCH',token:await token(),headers:{Prefer:'return=representation'},body:{status:'archived',updated_at:new Date().toISOString()}})}
 async function settings(){const rows=await request('/rest/v1/bt_settings?id=eq.1&select=news_enabled,news_floating');if(!rows?.length)throw Error('Nyhetsinställningen saknas.');return rows[0]}
 async function saveSettings(value){const rows=await request('/rest/v1/bt_settings?id=eq.1',{method:'PATCH',token:await token(),headers:{Prefer:'return=representation'},body:{news_enabled:!!value.news_enabled,news_floating:!!value.news_floating}});if(!rows?.length)throw Error('Inställningen kunde inte ändras. Kontrollera behörigheten.');return rows[0]}
-return {login,logout,setInvitation,setPassword,list,save,archive,role,settings,saveSettings};
+async function removeNews(id){
+ if(!/^[a-f0-9-]{36}$/i.test(id))throw Error('Ogiltigt ID.');
+ const t=await token(),prefix='news/'+id+'/';
+ const rows=await request('/rest/v1/bt_news?id=eq.'+id+'&select=status',{token:t});if(rows?.[0]?.status!=='archived')throw Error('Arkivera nyheten först.');
+ for(let round=0;round<100;round++){
+  const files=await request('/storage/v1/object/list/bt-news',{method:'POST',token:t,body:{prefix:prefix.slice(0,-1),limit:100,offset:0}});
+  if(!Array.isArray(files))throw Error('Kunde inte läsa bildlistan.');
+  if(!files.length){const deleted=await request('/rest/v1/bt_news?id=eq.'+id+'&status=eq.archived',{method:'DELETE',token:t,headers:{Prefer:'return=representation'}});if(deleted?.length!==1)throw Error('Nyheten kunde inte tas bort.');return;}
+  if(files.some(f=>!f.id||! /^[a-f0-9-]{36}\.jpg$/i.test(f.name)))throw Error('Oväntat filformat. Kontakta support.');
+  const removed=await request('/storage/v1/object/bt-news',{method:'DELETE',token:t,body:{prefixes:files.map(f=>prefix+f.name)}});
+  if(!Array.isArray(removed)||removed.length!==files.length)throw Error('Alla bilder kunde inte tas bort. Försök igen.');
+ }
+ throw Error('För många bilder. Försök igen.');
+}
+async function content(){return await request('/rest/v1/bt_content?select=section,fields')}
+async function saveContent(section,fields){const rows=await request('/rest/v1/bt_content?on_conflict=section',{method:'POST',token:await token(),headers:{Prefer:'resolution=merge-duplicates,return=representation'},body:{section,fields}});if(rows?.length!==1)throw Error('Innehållet kunde inte sparas.');return rows[0]}
+return {login,logout,setInvitation,setPassword,list,save,archive,role,settings,saveSettings,removeNews,content,saveContent};
 })();
