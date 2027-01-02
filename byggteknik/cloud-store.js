@@ -19,8 +19,8 @@ async function setPassword(password){await request('/auth/v1/user',{method:'PUT'
 async function logout(){const t=session?.access_token;session=null;paths.clear();if(t)try{await request('/auth/v1/logout',{method:'POST',token:t})}catch{}}
 function pathUrl(p){return p.split('/').map(encodeURIComponent).join('/')}
 async function signed(p,t){const data=await request('/storage/v1/object/sign/bt-news/'+pathUrl(p),{method:'POST',token:t,body:{expiresIn:3600}});const relative=data?.signedURL||data?.signedUrl;if(typeof relative!=='string'||!relative.startsWith('/object/sign/bt-news/'))throw Error('Ogiltig bildlänk.');const src=base+'/storage/v1'+relative;paths.set(src,p);return src}
-async function list(publicOnly=false){
- const t=publicOnly?null:await token();let q='/rest/v1/bt_news?select=id,title,body,photo_paths,status,updated_at,published_at&status='+ (publicOnly?'eq.published':'neq.archived')+'&order='+ (publicOnly?'published_at':'updated_at')+'.desc&limit=50';
+async function list(publicOnly=false,limit=50){
+ const t=publicOnly?null:await token();let q='/rest/v1/bt_news?select=id,title,body,photo_paths,status,updated_at,published_at&status='+ (publicOnly?'eq.published':'neq.archived')+'&order='+ (publicOnly?'published_at':'updated_at')+'.desc&limit='+Math.max(1,Math.min(50,Math.trunc(Number(limit)||50)));
  const rows=await request(q,{token:t});
  return Promise.all(rows.map(async p=>({id:p.id,title:p.title,body:p.body,photos:(await Promise.all((p.photo_paths||[]).map(x=>publicOnly?signed(x,t).catch(()=>null):signed(x,t)))).filter(Boolean),status:p.status,updatedAt:p.updated_at,publishedAt:p.published_at})));
 }

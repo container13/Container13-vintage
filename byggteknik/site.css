@@ -77,3 +77,21 @@ body:has(dialog[open]) .news-float{display:none!important}
 .news-site .news-demo{background:#fff0e3;padding:10px 12px;border-left:3px solid var(--orange);font-size:.83rem;margin-bottom:18px}
 @media(max-width:700px){.news-site .news-page{padding-block:27px 44px}.news-site .news-intro{margin-bottom:20px}.news-site .news-list{grid-template-columns:1fr;gap:18px}.news-site .news-intro h1{font-size:2rem}.news-site .preview-body{padding:14px 15px}.news-site .news-empty{padding:20px 0}}
 @media(prefers-reduced-motion:reduce){.news-float{transition:none}}
+
+/* Integrated news feed: shares the archive's card styling, with a tighter home grid. */
+.home-news{background:#f8f6f1;border-bottom:1px solid var(--line)}
+.home-news .heading-row{margin-bottom:26px}
+.home-news .news-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:20px}
+.home-news .news-card{min-width:0;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.home-news .news-card>img{display:block;width:100%;aspect-ratio:1.55;object-fit:cover}
+.home-news .extra-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding-top:4px}
+.home-news .extra-photos img{display:block;width:100%;aspect-ratio:1.45;object-fit:cover}
+.home-news .preview-body{padding:16px 18px;overflow-wrap:anywhere}
+.home-news .preview-body h3{margin:0 0 8px;font-size:1.15rem;font-weight:650}
+.home-news .news-caption{color:var(--ink);font-size:.96rem;line-height:1.58;white-space:pre-wrap;margin:0}
+.home-news .preview-body time{display:block;color:var(--muted);font-size:.78rem;margin-top:12px}
+.home-news-status{color:var(--muted);border-top:1px solid var(--line);padding-top:16px;margin:0}
+.home-news-actions{margin-top:24px}
+.home-news-demo{font-size:.83rem;color:var(--rust);margin-bottom:15px}
+@media(max-width:850px){.home-news .news-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.home-news .news-list{grid-template-columns:1fr;gap:14px}.home-news .heading-row{margin-bottom:18px}.home-news .preview-body{padding:14px 15px}.home-news-actions{margin-top:18px}}
