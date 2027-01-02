@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>L4 – Processimulator</title>
+<style>
+*{box-sizing:border-box}
+:root{font:12px Arial,Helvetica,sans-serif;color:#222;background:#252525;--grey:#c2c2bf;--line:#747775;--edge:#838582}
+html,body{height:100%;margin:0;overflow:hidden}
+body{user-select:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,[tabindex]:focus-visible{outline:2px solid #009eb4;outline-offset:1px}
+#viewport{position:relative;width:100vw;height:100dvh;overflow:auto;background:#a5a5a2}
+#screen{position:absolute;width:1440px;height:810px;transform-origin:top left;background:#b9bab7;border:2px solid #9a9d97;overflow:hidden;display:flex;flex-direction:column}
+.statusbar{height:24px;display:flex;align-items:stretch;gap:2px;padding:2px;border-bottom:1px solid #92948e;background:#bdbebb}
+.statusbar span{display:flex;align-items:center;padding:0 6px;font-weight:bold;background:#e6e5e2;border:1px solid #9d9f9a;white-space:nowrap}
+.statusbar .banner{background:#e2e5df;color:#33433e;flex:1}
+.statusbar .sim{background:#45633f;color:#fff;letter-spacing:.08em}
+.statusbar .alarm{background:#b91f1a;color:white}
+.statusbar .alarm.normal{background:#5a7950}
+.overview{height:99px;display:flex;gap:4px;padding:3px 4px 2px;background:#d1d1cd;border-bottom:1px solid #797b76}
+.groups{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;flex:1}
+.group{display:grid;grid-template-rows:repeat(4,1fr);gap:2px}
+.sysrow{display:flex;gap:1px}
+.sysrow .sysname{flex:1;text-align:center;min-width:0;font-size:12px;font-weight:700}
+.classic{border:1px solid #858782;border-radius:1px;background:linear-gradient(#fbfbf8,#dcded9 47%,#bbbdb8 52%,#d1d3cf);box-shadow:inset 1px 1px 0 #f7f7f5,inset -1px -1px 0 #a6a8a2;padding:3px 6px;min-width:0}
+.classic:hover{background:linear-gradient(#fff,#e1efed 47%,#b5dad8 52%,#d0e7e4)}
+.classic:active,.classic.selected{box-shadow:inset 1px 1px 3px #626760;background:linear-gradient(#bce9ea,#5ac5c7 54%,#37adba)}
+.sysrow .selected{color:#172d32}
+.lamp{width:18px;border:1px solid #aeb0ac;background:#dadbd7;text-align:center;display:grid;place-items:center;font-size:9px;font-weight:bold}
+.lamp.yellow{background:#f5dc45;color:#242324}.lamp.red{background:#c94932;color:#fff}.lamp.black{background:#626764;color:#f8ed6d}
+.sysrow .arrow{font-size:15px;width:25px;padding:0;line-height:1}
+.clockpanel{width:135px;display:flex;gap:7px;align-items:center;justify-content:center;border:1px solid #858782;background:linear-gradient(130deg,#d9dbd8,#babdb8);font-size:10px}
+.clocktitle{text-align:center;font-weight:700;font-size:12px;color:#51665a}
+.clock{width:70px;height:70px;border-radius:50%;border:2px solid #7d827e;position:relative;background:radial-gradient(circle,#d0d5d2,#a8afac);box-shadow:inset 0 0 6px #888e87}
+.clock i{position:absolute;width:2px;height:5px;background:#606963;left:32px;top:3px;transform-origin:1px 30px}
+.hand{position:absolute;left:32px;bottom:32px;transform-origin:bottom;background:#2386a1;border-radius:3px;width:3px}
+#hour{height:18px}#minute{height:28px}#second{height:29px;width:1px;background:#b4d7da}
+.tabs{height:32px;display:flex;gap:3px;align-items:center;padding:3px 4px;background:#c9cbc7;border-bottom:1px solid #777c77}
+.tabs button{height:25px;font-weight:bold;padding:2px 9px;white-space:nowrap;font-size:11px}
+.tabs .spacer{flex:1}
+.tabs .tagfield{width:90px;padding:4px;border:1px solid #91958e;background:#f1f3f0;color:#52574e;font-size:11px}
+.tabs .iconbtn{width:30px;padding:0;font-size:15px}
+#process{position:relative;flex:1;min-height:0;background:#bcbdb9;overflow:hidden}
+#diagram{display:block;width:100%;height:100%;background:#c0c1be}
+#diagram text{font-family:Arial,Helvetica,sans-serif;fill:#282b27}
+.pipe{fill:none;stroke:#626762;stroke-width:1.05;stroke-linecap:square;stroke-linejoin:miter;marker-end:url(#arrow)}
+.pipe.plain{marker-end:none}
+.equipment{fill:#c8c9c6;stroke:#747974;stroke-width:1.1}
+.equipment-metal{fill:url(#metal);stroke:#717872;stroke-width:1}
+.symbol{cursor:pointer;outline:none}
+.symbol .hit{fill:transparent;stroke:none}
+.symbol .motor-core{fill:url(#greenMotor);stroke:#787d75;stroke-width:.8}
+.symbol.off .motor-core{fill:url(#greyMotor)}
+.symbol.fault .motor-core{fill:url(#redMotor)}
+.symbol .motor-letter{fill:#fff!important;font-size:12px;font-weight:bold;text-anchor:middle;dominant-baseline:middle;pointer-events:none}
+.symbol.off .motor-letter{fill:#e2e3e1!important}
+.symbol .tag{visibility:hidden;pointer-events:none}
+.symbol:hover .tag,.symbol:focus .tag,.symbol.active .tag,#diagram.show-tags .symbol .tag{visibility:visible}
+.symbol .tag-bg{fill:#57c7d7;stroke:#538e98;stroke-width:.6}
+.symbol .tag-text{font-size:9.5px;fill:#16353a!important}
+.symbol:hover .highlight,.symbol:focus .highlight,.symbol.active .highlight{opacity:1}
+.highlight{fill:none;stroke:#1698b0;stroke-width:1.6;stroke-dasharray:3 2;opacity:0;pointer-events:none}
+.symbol .meter-bg{fill:#e5e8e3;stroke:#8b9088;stroke-width:.65}
+.symbol .meter-value{font-size:10px;font-weight:bold;fill:#54824a!important;dominant-baseline:middle;text-anchor:end}
+.symbol .meter-unit{font-size:8.5px;fill:#4b544d!important;dominant-baseline:middle}
+.symbol .statebox{fill:#507a43;stroke:#7e847c;stroke-width:.5}
+.symbol.off .statebox{fill:#8c8f89}
+.symbol.fault .statebox{fill:#c94639}
+.symbol .stateletter{font-size:7px;fill:white!important;text-anchor:middle;dominant-baseline:middle}
+.symbol .valvecore{fill:url(#greenMotor);stroke:#6f776e;stroke-width:1}
+.symbol.off .valvecore{fill:url(#greyMotor)}
+.symbol .instrument-core{fill:url(#metal);stroke:#737975;stroke-width:.75}
+.symbol .symbol-note{font-size:9px;font-weight:700;text-anchor:middle}
+.action-svg{cursor:pointer}
+.action-svg:hover .action-bg{stroke:#27a9b5;stroke-width:1.6}
+#footer{height:43px;display:flex;gap:11px;padding:3px 6px;border-top:1px solid #787b76;background:#b4b6b2;align-items:center}
+#footer .classic{height:34px;width:42px;font-size:21px;padding:0;text-shadow:0 1px white;color:#4f7950}
+#footer .wide{width:55px;font-size:11px;color:#292d28;font-weight:700}
+#footer .info{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:11px;color:#41483f}
+#footer .info>span{display:flex;align-items:center;gap:5px}
+#footer .led{width:8px;height:8px;background:#458e43;border:1px solid #306333;border-radius:50%}
+.face{position:absolute;z-index:5;min-width:0;background:#c2c8c5;border:1px solid #6c888e;box-shadow:2px 3px 7px #5559,inset 1px 1px #eff4f1;font-size:11px}
+.face:focus-within{z-index:10}
+.facehead{height:22px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(#e0e9e9,#b6cadd 60%,#b1c2cb);border-bottom:1px solid #87999c;padding:1px 3px 1px 6px;cursor:move;font-size:11px;color:#3b4e57;touch-action:none}
+.facehead .close{height:16px;width:23px;padding:0;line-height:12px}
+.face-title{padding:4px 5px 3px;font-size:11px;font-weight:bold;background:#e0e4df;border-bottom:1px solid #a5a9a4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.face.small{width:180px}
+.face.large{width:338px}
+.face.small .face-title{background:#61b9c9;color:#163e49;padding:5px;font-size:10.5px}
+.smallbody{display:flex;gap:4px;align-items:center;padding:6px;background:linear-gradient(#e5e7e2,#9cc8ce)}
+.smallbody button{width:30px;height:25px;font-weight:700;padding:0;font-size:13px}
+.smallbody button.run.active{background:linear-gradient(#7aee69,#3bad30)}
+.smallbody button.stop.active{background:linear-gradient(#ecebe9,#a1a39e)}
+.smallbody .mini-state{margin-left:auto;font-size:9px}
+.toolstrip{height:23px;padding:2px 4px;display:flex;gap:2px;border-bottom:1px solid #999e99}
+.toolstrip .classic{width:24px;height:19px;color:#415c63;font-size:12px;padding:0}
+.mainface{display:grid;grid-template-columns:111px 1fr;gap:7px;padding:9px 8px 7px}
+.bigstatus{height:47px;width:47px;border:1px solid #7a8a77;border-radius:50%;background:radial-gradient(circle at 30% 25%,#8aec74,#38ad2e 65%,#258a26);color:white;display:grid;place-items:center;font-size:23px;font-weight:bold;margin:0 auto 7px;box-shadow:inset -2px -2px 4px #155f2433}
+.bigstatus.off{background:radial-gradient(circle at 30% 25%,#ebebe9,#b4b8b2 65%,#919690)}
+.bigstatus.fault{background:radial-gradient(circle at 30% 25%,#ffb3a1,#d76048 65%,#bf4130)}
+.readout{background:#e5e7e2;border:1px solid #a2aaa0;text-align:center;padding:3px;margin:2px 0;height:18px}
+.state-stack{display:grid;gap:2px;margin-top:3px}
+.state-stack>div{height:14px;border:1px solid #a8ada5;background:#d6d9d4;text-align:center;font-size:10px}
+.state-stack>div.ok{background:#dce7d6;color:#4b7843}
+.rows{display:grid;grid-auto-rows:minmax(20px,auto);gap:3px;align-content:start}
+.frow{display:grid;grid-template-columns:1fr 103px 20px;align-items:center;gap:3px}
+.frow .classic{height:20px;padding:0 3px;text-align:center}
+.frow .classic.on{background:linear-gradient(#9be893,#4cc441);color:#144a1e;border-color:#629a57}
+.frow .classic.off{background:linear-gradient(#e8e8e4,#bbc0b9)}
+.frow .classic.red{background:linear-gradient(#ffb5a5,#d77a69)}
+.frow .value{height:19px;padding:2px 3px;line-height:14px;text-align:center;border:1px solid #a4aaa2;background:#e4e6e2;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.frow .value.full{grid-column:2/4}
+.frow input[type=number]{width:100%;min-width:0;height:20px;border:1px solid #929a90;background:#f3f4f1;text-align:center}
+.analogbody{padding:8px;display:grid;grid-template-columns:90px 1fr;gap:8px}
+.bargraph{height:120px;width:34px;margin:3px auto;border:1px solid #747d71;background:#ebece9;position:relative}
+.bargraph .fill{position:absolute;bottom:0;left:2px;right:2px;background:#57a846}
+.range{width:100%;accent-color:#589a47}
+.facebottom{display:flex;gap:4px;justify-content:space-between;padding:3px 7px;border-top:1px solid #a4aba4;font-size:10px;color:#58665c;align-items:center}
+.facebottom button{font-size:10px;padding:2px 5px}
+.overlay{position:absolute;z-index:20;background:#d1d4ce;border:1px solid #7d8780;box-shadow:3px 5px 13px #4448;left:50%;top:50%;transform:translate(-50%,-50%);width:430px}
+.overlay[hidden]{display:none}
+.overlay .content{padding:12px;line-height:1.5}
+.overlay .content p{margin:0 0 10px}
+.overlay .content button{margin:4px}
+#toast{position:absolute;bottom:52px;left:50%;transform:translateX(-50%);background:#333c34;color:white;padding:7px 12px;border:1px solid #59665a;z-index:100;opacity:0;pointer-events:none;transition:opacity .15s}
+#toast.visible{opacity:1}
+@media print{#screen{position:static;transform:none!important}body,#viewport{overflow:visible;background:white}#footer{display:none}.face{display:none}}
+</style>
+</head>
+<body>
+<div id="viewport"><main id="screen" aria-label="Fristående processimulator L4">
+<header>
+<div class="statusbar"><span class="sim">L4 • SIMULATOR</span><span id="date">—</span><span id="time">—</span><span class="banner">ÖVNINGSMILJÖ – FIKTIVA PROCESSVÄRDEN</span><span id="alarmStatus" class="alarm normal">Inga aktiva larm</span></div>
+<div class="overview"><div id="groups" class="groups"></div><div class="clockpanel"><div class="clocktitle">SIM<br><small>L4</small></div><div class="clock" aria-hidden="true"><div id="hour" class="hand"></div><div id="minute" class="hand"></div><div id="second" class="hand"></div></div></div></div>
+<nav class="tabs" aria-label="Processflikar"><div id="tabs" style="display:flex;gap:3px;align-items:center"></div><div class="spacer"></div><span>Tag:</span><input id="tagSearch" class="tagfield" placeholder="Sök krets" aria-label="Sök kretsnummer"><button id="tagToggle" class="classic iconbtn" title="Visa alla kretsnummer">TAG</button><button id="help" class="classic iconbtn" title="Hjälp">?</button></nav>
+</header>
+<section id="process" aria-label="Processbild L4">
+<svg id="diagram" viewBox="0 0 1436 608" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-label="Simulerad materialhantering">
+<defs>
+<linearGradient id="greenMotor" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8de575"/><stop offset=".35" stop-color="#4fbd39"/><stop offset="1" stop-color="#2a962b"/></linearGradient>
+<linearGradient id="greyMotor" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0f0ee"/><stop offset=".45" stop-color="#a7aaa6"/><stop offset="1" stop-color="#777b75"/></linearGradient>
+<linearGradient id="redMotor" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffc0ab"/><stop offset="1" stop-color="#db624f"/></linearGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e2e4e1"/><stop offset=".51" stop-color="#c1c4bf"/><stop offset="1" stop-color="#a8ada7"/></linearGradient>
+<marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L6,3 L0,6" fill="none" stroke="#626762" stroke-width=".8"/></marker>
+</defs>
+<g id="static"></g><g id="objects"></g>
+</svg>
+<div id="faceLayer"></div>
+<div id="modal" class="overlay" hidden><div class="facehead"><span id="modalTitle"></span><button class="classic close" id="modalClose">×</button></div><div id="modalContent" class="content"></div></div>
+<div id="toast" role="status"></div>
+</section>
+<footer id="footer">
+<button class="classic" id="play" title="Pausa eller kör simulering">▶</button>
+<button class="classic" id="reset" title="Återställ övningen">↺</button>
+<button class="classic" id="tagsFooter" title="Visa eller dölj kretsnummer">▤</button>
+<button class="classic" id="trendFooter" title="Trender">⌁</button>
+<button class="classic wide" id="alarmFooter" title="Larmlista">LARM</button>
+<button class="classic" id="closeFaces" title="Stäng alla faceplates">▣</button>
+<button class="classic" id="full" title="Helskärm">⛶</button>
+<div class="info"><span class="led"></span><span>Fristående övningsmiljö</span><span>Ingen anslutning till anläggning</span><span>v0.1.0</span></div>
+</footer>
+</main></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+const diagram=$('diagram'), stat=$('static'), objects=$('objects'), process=$('process');
+let scale=1, running=true, showTags=false, toastTimer, z=20, selected=null, faceSeq=0;
+const map=new Map(), faces=new Map(), history=[];
+const h=(s)=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function svg(tag,attrs={},parent=stat,content){let n=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(content!==undefined)n.textContent=content;parent.append(n);return n}
+function txt(x,y,s,opts={},parent=stat){return svg('text',{x,y,'font-size':11,...opts},parent,s)}
+function line(d,plain=false){return svg('path',{d,class:'pipe'+(plain?' plain':'')})}
+function rect(x,y,w,h,cls='equipment'){return svg('rect',{x,y,width:w,height:h,class:cls})}
+function belt(x,y,w,kind='belt'){
+  rect(x,y,w,18); if(kind==='cross'){for(let a=x;a<x+w-4;a+=36){const b=Math.min(a+36,x+w);line('M '+a+' '+y+' L '+b+' '+(y+18)+' M '+a+' '+(y+18)+' L '+b+' '+y,true)}}
+  else if(kind==='screen'){for(let i=4;i<17;i+=5)svg('line',{x1:x+1,y1:y+i,x2:x+w-1,y2:y+i,stroke:'#777e77','stroke-width':.8,'stroke-dasharray':'4 2'})}
+  else line('M '+(x+10)+' '+(y+9)+' H '+(x+w-7));
+}
+function action(x,y,w,label,fn,green=false){const g=svg('g',{class:'action-svg',tabindex:'0',role:'button','aria-label':label});svg('rect',{x,y,width:w,height:20,class:'action-bg',fill:green?'#57a748':'#d7dad5',stroke:'#7d837b'},g);txt(x+w/2,y+13,label,{'text-anchor':'middle','font-size':10,'font-weight':700},g);g.addEventListener('click',fn);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn()}})}
+function groupBox(x,y,w,h,title){rect(x,y,w,h,'equipment');const box=stat.lastChild;box.setAttribute('fill','none');box.setAttribute('stroke','#cfd0cb');txt(x+7,y+16,title,{'font-size':12})}
+function tagGroup(g,x,y,id,w){const t=svg('g',{class:'tag'},g);svg('rect',{x:x-w/2,y:y-12,width:w,height:14,class:'tag-bg',rx:1},t);txt(x,y-2,id,{'text-anchor':'middle',class:'tag-text'},t);return t}
+function bind(o,g){o.g=g;g.classList.add('symbol');g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',o.id+' '+o.name);g.dataset.tag=o.id;g.addEventListener('click',e=>{e.stopPropagation();openFace(o,'large',e)});g.addEventListener('contextmenu',e=>{e.preventDefault();e.stopPropagation();openFace(o,'small',e)});g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openFace(o,e.shiftKey?'small':'large')}});let longTimer=null,pressed=false;g.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){pressed=false;longTimer=setTimeout(()=>{pressed=true;openFace(o,'small',e)},550)}});g.addEventListener('pointerup',e=>{clearTimeout(longTimer);if(pressed){e.preventDefault();g.addEventListener('click',ev=>{ev.stopImmediatePropagation()},{once:true,capture:true})}});g.addEventListener('pointercancel',()=>clearTimeout(longTimer));map.set(o.id,o);updateObject(o)}
+let serial=0;
+function motor(x,y,name,opts={}){
+ const id='L4-M'+String(++serial).padStart(3,'0'),o={id,type:'motor',name,x,y,mode:opts.mode||'Auto',run:opts.run!==false,initial:opts.run!==false,fault:opts.fault||false,speed:opts.speed||50,amp:opts.amp||72,setpoint:opts.speed||50,note:opts.note||'',value:0,nominal:opts.speed||50};
+ const g=svg('g',{transform:'translate('+x+' '+y+')'},objects);svg('rect',{x:-18,y:-21,width:36,height:51,class:'hit'},g);
+ svg('circle',{r:12,class:'motor-core'},g);txt(0,.5,'M',{class:'motor-letter'},g);
+ svg('rect',{x:-19,y:-20,width:8,height:8,rx:0,class:'statebox'},g);txt(-15,-16,'A',{class:'stateletter'},g);
+ if(opts.showSpeed!==false)txt(0,20,'',{class:'symbol-note'},g);
+ svg('rect',{x:-14,y:-14,width:28,height:28,class:'highlight'},g);
+ tagGroup(g,4,-21,id,67);bind(o,g);return o
+}
+let instrumentSerial=0;
+function meter(x,y,w,name,value,unit,min,max,opts={}){
+ const type=opts.type||'meter',id='L4-'+(type==='regulator'?'C':'I')+String(++instrumentSerial).padStart(3,'0'),o={id,type,name,x,y,value,initial:value,unit,min,max,mode:opts.mode||'Auto',setpoint:opts.setpoint??value,nominal:value};
+ const g=svg('g',{transform:'translate('+x+' '+y+')'},objects);svg('rect',{x:-2,y:-10,width:w+4,height:24,class:'hit'},g);svg('rect',{x:0,y:0,width:w,height:13,class:'meter-bg'},g);
+ const unitW=unit.length*5+4;svg('rect',{x:w-unitW,y:0,width:unitW,height:13,fill:'#cfd2cd',stroke:'#9ba099','stroke-width':.5},g);txt(w-unitW-3,7,'',{class:'meter-value'},g);txt(w-unitW+2,7,unit,{class:'meter-unit'},g);
+ if(type==='regulator'){for(let j=0;j<3;j++){svg('rect',{x:w-21+j*7,y:-7,width:6,height:6,fill:j===0?'#648c55':'#d6d8d1',stroke:'#92988f','stroke-width':.4},g)}}
+ svg('rect',{x:-2,y:-2,width:w+4,height:17,class:'highlight'},g);tagGroup(g,w/2,-7,id,67);bind(o,g);return o
+}
+function valve(x,y,name){
+ const id='L4-V'+String(++instrumentSerial).padStart(3,'0');const o={id,type:'valve',name,x,y,run:true,initial:true,mode:'Auto',value:65,setpoint:65,nominal:65,unit:'%',min:0,max:100};
+ const g=svg('g',{transform:'translate('+x+' '+y+')'},objects);svg('rect',{x:-17,y:-18,width:34,height:36,class:'hit'},g);svg('path',{d:'M -10 -6 L 10 6 L 10 -6 L -10 6 Z',class:'valvecore'},g);lineValve(g);svg('rect',{x:-13,y:-15,width:26,height:28,class:'highlight'},g);tagGroup(g,0,-13,id,67);bind(o,g);return o
+}
+function lineValve(g){svg('path',{d:'M0 0 V-12 M-6 -12 Q0 -22 6 -12 Z',fill:'#b1b8b0',stroke:'#777d76','stroke-width':.7},g)}
+function updateObject(o){const g=o.g;if(!g)return;
+ if(o.type==='motor'){g.classList.toggle('off',!o.run);g.classList.toggle('fault',!!o.fault);const note=g.querySelector('.symbol-note');if(note)note.textContent=o.run?Math.round(o.speed)+' %':'0 %';g.querySelector('.stateletter').textContent=o.mode==='Auto'?'A':'M'}
+ else if(o.type==='valve'){g.classList.toggle('off',o.setpoint===0)}
+ else {g.querySelector('.meter-value').textContent=fmt(o.value,o.unit)}
+}
+function fmt(v,u){return Number(v).toFixed(u==='%'||u==='°C'?1:2)}
+// Completely fictional training diagram. No original screenshots, network addresses, plant tag IDs or operating data are included.
+txt(180,23,'MATERIALINTAG',{'font-size':15,'font-weight':700,'text-anchor':'middle'});
+groupBox(7,38,392,256,'');txt(88,40,'GRUPP A',{'font-size':10});txt(303,40,'GRUPP B',{'font-size':10});
+rect(58,54,93,26);line('M151 67 H174 V110',true);line('M42 67 H58');line('M105 80 V110');line('M105 139 V173');line('M174 139 V172');
+rect(73,110,125,29);rect(73,173,125,28);line('M198 124 H244 V184 H306');line('M198 187 H226 V213 H306');
+rect(244,52,111,25);line('M244 64 H226 V92 H312 V115');rect(267,115,87,26);line('M310 141 V172');rect(267,172,87,26);line('M354 183 H378 V230 H432');
+line('M136 201 V238 H277');line('M277 238 H383 V257 H433');
+line('M32 132 H58 V187 H73',true);line('M32 215 H58 V257 H119');
+motor(30,26,'Inmatningsdrift A',{showSpeed:false});motor(105,65,'Inmatningsmotor A',{speed:46});motor(103,125,'Matarskruv A',{speed:52});motor(103,188,'Matarskruv B',{speed:41});motor(186,110,'Transportenhet A',{speed:37});motor(186,200,'Transportenhet B',{speed:59});motor(32,132,'Hjälpdrift 1',{showSpeed:false});motor(32,215,'Hjälpdrift 2',{showSpeed:false});motor(310,63,'Trummotor',{run:false,speed:42});motor(308,129,'Matningsmotor C',{speed:60});motor(308,185,'Matningsmotor D',{speed:44});motor(380,26,'Avluftningsmotor',{showSpeed:false});motor(380,257,'Transportdrift D',{showSpeed:false});motor(119,260,'Utmatningsmotor A',{speed:35});
+meter(130,53,65,'Börvärde matning A',48.0,'%',0,100,{type:'regulator'});meter(125,93,65,'Hastighet A',28.0,'rpm',0,60);meter(126,149,65,'Belastning A',35.0,'%',0,100,{type:'regulator'});meter(213,209,64,'Belastning B',44.3,'%',0,100);meter(335,84,56,'Flöde B',43,'%',0,100,{type:'regulator'});meter(335,147,56,'Hastighet B',24.0,'rpm',0,60);meter(225,261,64,'Utgående flöde',21,'t/h',0,65);valve(244,93,'Fördelningsspjäll A');
+txt(432,42,'MATERIALTRANSPORT',{'font-size':12,'font-weight':700});line('M402 70 H485 V49 H570 V87');line('M433 184 H485 V102');
+belt(485,77,215,'cross');motor(690,85,'Bandtransportör 1',{speed:47});
+belt(682,116,124);motor(795,125,'Bandtransportör 2',{speed:55});line('M690 95 V125 H682',true);line('M795 136 V159 H651');meter(725,98,67,'Drifttemperatur',34,'°C',0,80);
+belt(567,152,251,'screen');motor(807,161,'Avskiljare A',{speed:62});meter(575,134,68,'Temperatur in',36.2,'°C',0,80);meter(575,175,68,'Temperatur ut',38.1,'°C',0,80);
+line('M807 173 V214 H568');belt(568,207,250);motor(806,216,'Transportenhet 3',{speed:52});line('M818 216 H882 V267 H570');valve(879,216,'Fördelningsspjäll B');
+belt(568,260,250);motor(806,269,'Transportenhet 4',{speed:54});line('M818 269 H881',true);valve(879,269,'Fördelningsspjäll C');line('M807 280 V320 H568');
+belt(568,313,250,'cross');motor(807,322,'Bandtransportör 5',{speed:58});
+belt(568,365,250);motor(807,374,'Bandtransportör 6',{speed:45});line('M807 334 V365');meter(620,367,73,'Motorbelastning',42.3,'%',0,100);
+belt(835,344,119,'cross');motor(944,353,'Sidotransport 1',{speed:48});txt(944,379,'SIDOLINJE',{'text-anchor':'middle','font-size':10});line('M818 322 H835 V344');
+line('M568 375 V443 H534 V493',true);line('M568 216 H536 V493',true);line('M568 269 H525 V473 H534',true);line('M568 322 H514 V493',true);
+belt(953,58,114);motor(1054,67,'Fördelare A',{speed:51});belt(937,92,90);motor(1016,101,'Fördelare B',{speed:44});line('M1054 78 V92 H1027');line('M1067 67 H1100 V175 H818',true);meter(846,64,70,'Fördröjning',0,'s',0,30);txt(920,75,'NIVÅSENSOR',{'font-size':10});line('M1016 112 V137');txt(1021,149,'UT',{'font-size':10});
+groupBox(7,308,397,181,'ÖVRIGA DRIFTER');const extra=['Returtransport 1','Returtransport 2','Serviceenhet A','Avskiljare B','Detektor A','Inspektionsenhet'];extra.forEach((s,i)=>{txt(17,342+i*24,s.toUpperCase(),{'font-size':10});if(i<4)motor(369,338+i*24,s,{run:i===3,showSpeed:false});else txt(369,342+i*24,i===4?'M':'S',{'font-size':15,'text-anchor':'middle','font-weight':700})});
+groupBox(7,496,397,100,'MÄTVÄRDEN');
+txt(17,527,'MATERIALFUKT',{'font-size':10});meter(127,516,76,'Materialfukt',32,'%',0,100);txt(17,550,'FÖRDELNING',{'font-size':10});meter(127,539,76,'Fördelning',2.2,'%',0,100);txt(17,573,'MASSFLÖDE',{'font-size':10});meter(127,562,76,'Massflöde',15.8,'t/h',0,60);txt(225,527,'UTGÅENDE FLÖDE',{'font-size':10});meter(248,539,76,'Utgående flöde',14.3,'t/h',0,60);
+belt(511,492,472);motor(640,479,'Transportsystem A',{showSpeed:false});motor(970,501,'Huvudtransport 1',{speed:67});txt(604,505,'HUVUDBAND',{'font-size':10});line('M983 501 V536 H1085');
+belt(959,535,153);motor(1100,544,'Huvudtransport 2',{speed:62});line('M1112 544 H1160 V449 H1247');
+belt(1185,440,120,'cross');motor(1294,449,'Utmatningsmotor',{speed:45});line('M1294 460 V480 H1300');txt(1247,481,'');txt(1222,486,'BUFFERT',{'font-size':11,'text-anchor':'end'});txt(1222,499,'BEHÅLLARE',{'font-size':10,'text-anchor':'end'});
+svg('path',{d:'M1237 483 L1264 459 H1330 L1357 483 V585 H1237 Z',class:'equipment-metal'});line('M1237 483 H1357',true);line('M1237 514 Q1280 518 1302 515 T1357 517',true);
+rect(1347,487,7,94);const levelBar=rect(1348,539,5,41);levelBar.setAttribute('style','fill:#59ac47;stroke:none');line('M1357 520 H1374',true);const tank=meter(1372,512,61,'Buffertnivå',55,'%',0,100);meter(1262,587,76,'Utflöde',18.4,'t/h',0,70);txt(1255,601,'UTMATNING',{'font-size':9,'text-anchor':'end'});meter(1360,418,65,'Bufferttemperatur',24.2,'°C',0,80);valve(1315,416,'Spjäll buffert');
+action(536,537,105,'Startvarning A',()=>toast('Simulerad startvarning A'));action(536,563,105,'Startvarning B',()=>toast('Simulerad startvarning B'));
+action(654,537,145,'GRUPPSTART A',()=>groupStart(1,8),true);action(654,563,145,'GRUPPSTART B',()=>groupStart(9,18),true);
+// A separate layer for faceplates ensures hovering never changes diagram geometry.
+function toast(s){$('toast').textContent=s;$('toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('visible'),2200)}
+function groupStart(a,b){let motors=[...map.values()].filter(o=>o.type==='motor');motors.slice(a-1,b).forEach(o=>{if(!o.fault){o.run=true;updateObject(o);refreshFaces(o)}});toast('Simulerad gruppstart')}
+function mode(o,m){o.mode=m;updateObject(o);refreshFaces(o)}
+function command(o,on){if(o.fault&&on){toast('Kvittera simulerat fel först');return}if(o.type==='motor'){o.run=on;if(on)o.mode='Manuell';else o.mode='Manuell'}else if(o.type==='valve'){o.setpoint=on?100:0;o.mode='Manuell'}else{o.mode=on?'Auto':'Manuell'}updateObject(o);refreshFaces(o)}
+function placeFace(el,o,event,kind){
+ const pr=process.getBoundingClientRect();const openX=event?.clientX!==undefined?(event.clientX-pr.left)/scale:o.x;const openY=event?.clientY!==undefined?(event.clientY-pr.top)/scale:o.y;
+ const width=kind==='large'?338:180,height=el.offsetHeight|| (kind==='large'?270:85);let x=kind==='small'?openX-width-17:openX+17,y=openY+15;
+ if(x<2)x=openX+17;
+ if(x+width>process.clientWidth-4)x=openX-width-17;if(y+height>process.clientHeight-5)y=openY-height-12;
+ const other=faces.get(o.id+':'+(kind==='large'?'small':'large'));
+ if(other){const a=other.el;const ax=a.offsetLeft, ay=a.offsetTop;const aw=a.offsetWidth, ah=a.offsetHeight;
+ if(x<ax+aw&&x+width>ax&&y<ay+ah&&y+height>ay){
+ if(ax+aw+7+width<=process.clientWidth)x=ax+aw+7;else if(ax-width-7>=0)x=ax-width-7;else if(ay+ah+7+height<=process.clientHeight)y=ay+ah+7;else y=Math.max(2,ay-height-7);
+ }}
+ el.style.left=Math.max(2,Math.min(process.clientWidth-width-2,x))+'px';el.style.top=Math.max(2,Math.min(process.clientHeight-height-2,y))+'px';
+}
+function select(o){if(selected)selected.g.classList.remove('active');selected=o;o.g.classList.add('active');$('tagSearch').value=o.id}
+function openFace(o,kind,event){
+ select(o); const key=o.id+':'+kind;
+ if(faces.has(key)){const f=faces.get(key);f.el.style.zIndex=++z;return}
+ const el=document.createElement('section');el.className='face '+kind;el.dataset.kind=kind;el.dataset.tag=o.id;el.id='face-'+(++faceSeq);el.setAttribute('role','dialog');el.setAttribute('aria-label',(kind==='large'?'Stor':'Liten')+' faceplate '+o.id);
+ el.style.zIndex=++z;el.innerHTML='<div class="facehead"><span>◇ '+h(o.id)+'</span><button class="classic close" title="Stäng faceplate" aria-label="Stäng faceplate">×</button></div><div class="face-title">'+h(o.name.toUpperCase())+'</div><div class="facebody"></div>';
+ $('faceLayer').append(el);const f={el,o,kind,key};faces.set(key,f);renderFace(f);placeFace(el,o,event,kind);
+ el.querySelector('.close').onclick=()=>closeFace(key);el.addEventListener('pointerdown',()=>{el.style.zIndex=++z});
+ const head=el.querySelector('.facehead');let drag=null;
+ head.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag={x:e.clientX,y:e.clientY,left:el.offsetLeft,top:el.offsetTop};head.setPointerCapture(e.pointerId)});
+ head.addEventListener('pointermove',e=>{if(!drag)return;const x=drag.left+(e.clientX-drag.x)/scale,y=drag.top+(e.clientY-drag.y)/scale;el.style.left=Math.max(0,Math.min(process.clientWidth-el.offsetWidth,x))+'px';el.style.top=Math.max(0,Math.min(process.clientHeight-el.offsetHeight,y))+'px'});
+ head.addEventListener('pointerup',()=>drag=null);head.addEventListener('pointercancel',()=>drag=null)
+}
+function closeFace(key){const f=faces.get(key);if(!f)return;f.el.remove();faces.delete(key);if(selected===f.o&&![...faces.values()].some(p=>p.o===f.o)){f.o.g.classList.remove('active');selected=null}}
+function classic(text,action,extra=''){return '<button class="classic '+extra+'" data-action="'+action+'">'+text+'</button>'}
+function renderFace(f){const o=f.o,b=f.el.querySelector('.facebody');
+ if(f.kind==='small'){
+ b.innerHTML='<div class="smallbody">'+classic('A','auto',o.mode==='Auto'?'selected':'')+classic('M','manual',o.mode==='Manuell'?'selected':'')+classic('■','stop','stop '+(o.run===false?'active':''))+classic('▶','start','run '+(o.run!==false?'active':''))+'<span class="mini-state">'+(o.fault?'FEL':o.type==='motor'?(o.run?'TILL':'FRÅN'):o.type==='valve'?Math.round(o.setpoint)+'%':fmt(o.value,o.unit))+'</span></div>';
+ }else{
+ const tools='<div class="toolstrip">'+classic('⌂','overview')+classic('▤','mini')+classic('⌁','trend')+classic('!','fault')+classic('✓','ack')+'</div>';
+ if(o.type==='motor'){
+ b.innerHTML=tools+'<div class="mainface"><div><div class="bigstatus '+(o.fault?'fault':o.run?'':'off')+'">M</div><div class="readout"><span data-live="amps"></span></div><div class="state-stack"><div class="'+(o.run?'ok':'')+'">'+(o.run?'Till':'Från')+'</div><div>'+(o.fault?'Simulerat fel':'')+'</div><div></div><div></div></div></div><div class="rows"><div class="frow"><span>Arbetssätt</span>'+classic(o.mode,'toggleMode')+classic('…','toggleMode')+'</div><div class="frow"><span>Kommando</span>'+classic(o.run?'Start':'Stopp','toggleRun',o.run?'on':'off')+classic('…','toggleRun')+'</div><div class="frow"><span>Återkoppling</span><div class="value full">'+(o.run?'Drift':'Stoppad')+'</div></div><div class="frow"><span>Varvtal %</span><input data-setpoint type="number" min="0" max="100" step="1" value="'+o.setpoint+'">'+classic('✓','apply')+'</div><div class="frow"><span>Ström</span><div class="value full" data-live="amp"></div></div><div class="frow"><span>Driftstatus</span><div class="value full">'+(o.fault?'Simulerat fel':'Tillgänglig')+'</div></div><div class="frow"><span>Övningsfel</span>'+classic(o.fault?'Kvittera':'Simulera',o.fault?'ack':'fault',o.fault?'red':'')+classic('!','fault')+'</div></div></div>';
+ }else{
+ b.innerHTML=tools+'<div class="analogbody"><div><div class="bargraph"><div class="fill" data-live="bar"></div></div><div class="readout" data-live="value"></div></div><div class="rows"><div class="frow"><span>Arbetssätt</span>'+classic(o.mode,'toggleMode')+classic('…','toggleMode')+'</div><div class="frow"><span>Ärvärde</span><div class="value full" data-live="value"></div></div><div class="frow"><span>Börvärde</span><input data-setpoint type="number" min="'+o.min+'" max="'+o.max+'" step="0.1" value="'+o.setpoint+'">'+classic('✓','apply')+'</div><input class="range" data-slider type="range" min="'+o.min+'" max="'+o.max+'" step="0.1" value="'+o.setpoint+'" aria-label="Börvärde"><div class="frow"><span>Utgång</span><div class="value full" data-live="value"></div></div><div class="frow"><span>Status</span><div class="value full">Simulerad signal</div></div></div></div>';
+ }
+ b.innerHTML+='<div class="facebottom"><button class="classic" data-action="mini">Liten faceplate</button><span>SIM • '+h(o.id)+'</span></div>';
+ }
+ b.querySelectorAll('[data-action]').forEach(btn=>{btn.addEventListener('click',()=>act(f,btn.dataset.action))});const slider=b.querySelector('[data-slider]');if(slider)slider.addEventListener('input',()=>{o.mode='Manuell';o.setpoint=Number(slider.value);const input=b.querySelector('[data-setpoint]');if(input)input.value=slider.value;if(o.type==='meter')o.value=o.setpoint;updateObject(o);updateLive(f);const mb=b.querySelector('[data-action=toggleMode]');if(mb)mb.textContent=o.mode});const input=b.querySelector('[data-setpoint]');if(input)input.addEventListener('keydown',e=>{if(e.key==='Enter')act(f,'apply')});updateLive(f)
+}
+function updateLive(f){const o=f.o;f.el.querySelectorAll('[data-live]').forEach(el=>{switch(el.dataset.live){case'amp':el.textContent=(o.run?o.amp:0).toFixed(1)+' A';break;case'amps':el.textContent=(o.run?o.amp:0).toFixed(1)+' A / '+Math.round(o.run?o.speed:0)+' %';break;case'value':el.textContent=fmt(o.value,o.unit)+' '+o.unit;break;case'bar':el.style.height=Math.max(0,Math.min(100,(o.value-o.min)/(o.max-o.min)*100))+'%';break}})}
+function refreshFaces(o){for(const f of faces.values())if(f.o===o)renderFace(f)}
+function act(f,key){const o=f.o;switch(key){case'auto':mode(o,'Auto');break;case'manual':mode(o,'Manuell');break;case'toggleMode':mode(o,o.mode==='Auto'?'Manuell':'Auto');break;case'start':command(o,true);break;case'stop':command(o,false);break;case'toggleRun':command(o,!o.run);break;case'mini':openFace(o,f.kind==='small'?'large':'small');break;case'overview':select(o);break;case'trend':showTrend(o);break;case'fault':if(o.type!=='motor'){toast('Motorfel är endast tillgängligt för motorer');return}o.fault=true;o.run=false;updateObject(o);refreshFaces(o);updateAlarm();break;case'ack':o.fault=false;updateObject(o);refreshFaces(o);updateAlarm();break;case'apply':{const input=f.el.querySelector('[data-setpoint]');if(!input||input.value.trim()===''||!Number.isFinite(Number(input.value))){toast('Ange ett giltigt värde');return}const v=Math.min(Number(input.max),Math.max(Number(input.min),Number(input.value)));o.setpoint=v;o.mode='Manuell';if(o.type==='meter')o.value=v;updateObject(o);refreshFaces(o);break}}}
+function updateAlarm(){const faults=[...map.values()].filter(o=>o.fault);$('alarmStatus').textContent=faults.length?faults.length+' simulerade larm':'Inga aktiva larm';$('alarmStatus').classList.toggle('normal',faults.length===0)}
+function modal(title,html){$('modalTitle').textContent=title;$('modalContent').innerHTML=html;$('modal').hidden=false}
+$('modalClose').onclick=()=>$('modal').hidden=true;
+function showAlarm(){const faults=[...map.values()].filter(o=>o.fault);modal('Larmlista • simulering',faults.length?faults.map(o=>'<p><b>'+h(o.id)+'</b> '+h(o.name)+' — Simulerat motorfel</p>').join(''):'<p>Inga aktiva larm.</p>')}
+function showTrend(o){const values=history.map(t=>t[o.id]).filter(v=>v!==undefined);const points=values.length?values:[o.type==='motor'?o.speed:o.value];const min=o.min??0,max=o.max??100;const path=points.map((v,i)=>(i?'L':'M')+' '+(10+i*360/Math.max(1,points.length-1))+' '+(130-(Math.max(min,Math.min(max,v))-min)/(max-min)*110)).join(' ');modal('Trend • '+o.id,'<p>'+h(o.name)+' – simulerad historik</p><svg viewBox="0 0 390 150" style="width:100%;background:#f1f2ed;border:1px solid #92978d;"><path d="M10 20 V130 H375 M10 75 H375" stroke="#aaa" fill="none"/><path d="'+path+'" stroke="#469749" stroke-width="2" fill="none"/><text x="12" y="13" font-size="10">'+max+'</text><text x="12" y="143" font-size="10">'+min+'</text></svg><p style="font-size:11px">Visar senaste 60 mätpunkterna vid öppning.</p>')}
+function toggleTags(){showTags=!showTags;diagram.classList.toggle('show-tags',showTags);$('tagToggle').classList.toggle('selected',showTags);$('tagsFooter').classList.toggle('selected',showTags)}
+$('tagToggle').onclick=toggleTags;$('tagsFooter').onclick=toggleTags;
+$('tagSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){const tag=$('tagSearch').value.trim().toUpperCase();const found=map.get(tag)||[...map.values()].find(o=>o.id.includes(tag)&&tag);if(found)openFace(found,'large');else toast('Kretsnumret finns inte i simuleringen')}});
+$('help').onclick=()=>modal('Så använder du simulatorn','<p><b>Hovra:</b> objektet markeras och kretsnumret visas.</p><p><b>Vänsterklick:</b> stor faceplate. <b>Högerklick:</b> liten faceplate.</p><p>På pekskärm: tryck eller håll inne. Dra i fönstrets titelrad för att flytta det. TAG visar alla kretsnummer.</p><p>Alla värden och kretsar är fiktiva. Ändringar påverkar endast denna övningssida.</p>');
+$('play').onclick=()=>{running=!running;$('play').textContent=running?'▶':'Ⅱ';toast(running?'Simulering startad':'Simulering pausad')};
+$('alarmFooter').onclick=showAlarm;$('trendFooter').onclick=()=>selected?showTrend(selected):toast('Välj först ett objekt i processbilden');$('closeFaces').onclick=()=>[...faces.keys()].forEach(closeFace);
+$('reset').onclick=()=>{for(const o of map.values()){o.mode='Auto';o.fault=false;if(o.type==='motor'){o.run=o.initial;o.speed=o.nominal;o.setpoint=o.nominal}else if(o.type==='valve'){o.setpoint=o.nominal;o.value=o.nominal}else{o.value=o.initial;o.setpoint=o.initial}updateObject(o);refreshFaces(o)}history.length=0;updateAlarm();toast('Övningen återställd')};
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{toast('Helskärmsläge är inte tillgängligt')}};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('modal').hidden)$('modal').hidden=true;else{const top=[...faces.values()].sort((a,b)=>parseInt(b.el.style.zIndex)-parseInt(a.el.style.zIndex))[0];if(top)closeFace(top.key)}}});
+const groupNames=[['Process 1','Process 2','L4',''],['Material','Delområde A','Delområde B',''],['Ventilation','Vatten','Energi',''],['Transport','Service','Buffert',''],['System','Övning','','']];
+groupNames.forEach((names,i)=>{const group=document.createElement('div');group.className='group';names.forEach((name,j)=>{const row=document.createElement('div');row.className='sysrow';const isL4=name==='L4';row.innerHTML='<button class="classic sysname '+(isL4?'selected':'')+'">'+h(name)+'</button><span class="lamp">A</span><span class="lamp '+(isL4?'yellow':'')+'">V</span><span class="lamp '+(isL4?'black':'')+'">S</span><span class="lamp"></span><button class="classic arrow" aria-label="Välj område">⇩</button>';row.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(name==='L4')toast('L4 – Materialhantering');else if(name)toast('Endast L4 finns i denna version')});group.append(row)});$('groups').append(group)});
+['Översikt','Material','Inmatning','Transport','Avskiljning','Buffert','Ventilation','Processöversikt','Övriga drifter','Motorlistor'].forEach((name,i)=>{const b=document.createElement('button');b.className='classic'+(name==='Material'?' selected':'');b.textContent=name;b.onclick=()=>name==='Material'||name==='Översikt'?toast('L4 – Materialhantering'):name==='Motorlistor'?modal('Motorlista','<div style="max-height:300px;overflow:auto">'+[...map.values()].filter(o=>o.type==='motor').map(o=>'<p style="margin:3px 0"><b>'+h(o.id)+'</b> '+h(o.name)+' · '+(o.run?'Till':'Från')+'</p>').join('')+'</div>'):toast('Fliken är inte byggd ännu');$('tabs').append(b)});
+for(let i=0;i<12;i++){const t=document.createElement('i');t.style.transform='rotate('+i*30+'deg)';document.querySelector('.clock').append(t)}
+function clock(){let d=new Date();$('date').textContent=d.toLocaleDateString('sv-SE');$('time').textContent=d.toLocaleTimeString('sv-SE');$('hour').style.transform='rotate('+((d.getHours()%12)*30+d.getMinutes()/2)+'deg)';$('minute').style.transform='rotate('+(d.getMinutes()*6+d.getSeconds()/10)+'deg)';$('second').style.transform='rotate('+(d.getSeconds()*6)+'deg)'}
+function size(){let w=$('viewport').clientWidth,h=$('viewport').clientHeight;scale=Math.min(w/1440,h/810);if(w<760)scale=Math.max(scale,.62);$('screen').style.transform='scale('+scale+')';$('screen').style.left=Math.max(0,(w-1440*scale)/2)+'px';$('screen').style.top=Math.max(0,(h-810*scale)/2)+'px';$('viewport').style.overflow=w<760?'auto':'hidden'}
+window.addEventListener('resize',size);size();clock();updateAlarm();
+let n=0;setInterval(()=>{clock();if(!running)return;n++;for(const o of map.values()){if(o.type==='motor'){o.speed+=(o.run?o.setpoint-o.speed:-o.speed)*.18;o.amp=o.run?Math.max(0,15+o.speed*.95+Math.sin(n*.27+o.x)*2.1):0}else if(o.type==='valve'){o.value+=(o.setpoint-o.value)*.22}else if(o===tank){let incoming=[...map.values()].filter(m=>m.type==='motor'&&m.run).length;let target=40+incoming*.55;o.value+=((o.mode==='Manuell'?o.setpoint:target)-o.value)*.025}else if(o.mode==='Auto'){o.value=o.nominal+Math.sin(n*.13+o.x)*Math.max(.03,(o.max-o.min)*.008)}else{o.value+=(o.setpoint-o.value)*.12}updateObject(o)}
+levelBar.setAttribute('height',Math.max(0,94*tank.value/100));levelBar.setAttribute('y',581-Math.max(0,94*tank.value/100));let sample={};for(const o of map.values())sample[o.id]=o.type==='motor'?(o.run?o.speed:0):o.value;history.push(sample);if(history.length>60)history.shift();for(const f of faces.values())updateLive(f);},500);
+</script>
+</body>
+</html>
