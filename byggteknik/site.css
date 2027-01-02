@@ -95,3 +95,17 @@ body:has(dialog[open]) .news-float{display:none!important}
 .home-news-demo{font-size:.83rem;color:var(--rust);margin-bottom:15px}
 @media(max-width:850px){.home-news .news-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.home-news .news-list{grid-template-columns:1fr;gap:14px}.home-news .heading-row{margin-bottom:18px}.home-news .preview-body{padding:14px 15px}.home-news-actions{margin-top:18px}}
+
+/* Desktop introduction: keep mobile reading order intact. */
+@media (min-width: 1000px){
+.introduction{padding-block:52px 56px}
+.intro-grid{grid-template-columns:1fr 1fr;column-gap:clamp(30px,4vw,60px);row-gap:24px;align-items:start}
+.intro-copy{display:contents}
+.intro-text{grid-column:1;grid-row:1}
+.intro-text h2{font-size:clamp(2rem,2.7vw,2.65rem);max-width:24ch;margin-bottom:16px}
+.intro-figure{grid-column:2;grid-row:1;align-self:start}
+.intro-figure img{aspect-ratio:1.65}
+.intro-grid .owner-quote{grid-column:1/-1;grid-row:2;margin:0!important;padding:20px 26px!important}
+.intro-grid .owner-quote p{max-width:none;margin:0 0 10px}
+.service-section{padding-top:56px}
+}
