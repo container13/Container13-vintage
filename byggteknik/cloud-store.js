@@ -52,5 +52,13 @@ async function removeNews(id){
 }
 async function content(){return await request('/rest/v1/bt_content?select=section,fields')}
 async function saveContent(section,fields){const rows=await request('/rest/v1/bt_content?on_conflict=section',{method:'POST',token:await token(),headers:{Prefer:'resolution=merge-duplicates,return=representation'},body:{section,fields}});if(rows?.length!==1)throw Error('Innehållet kunde inte sparas.');return rows[0]}
-return {login,logout,setInvitation,setPassword,list,save,archive,role,settings,saveSettings,removeNews,content,saveContent};
+async function uploadMedia(src){
+ if(!/^data:image\/(jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(src))throw Error('Ogiltigt bildformat.');
+ const type=src.startsWith('data:image/png')?'image/png':'image/jpeg',bytes=Uint8Array.from(atob(src.split(',')[1]),c=>c.charCodeAt(0));
+ if(bytes.length>4*1024*1024)throw Error('Bilden är större än 4 MB.');
+ const dest='site/'+crypto.randomUUID()+(type==='image/png'?'.png':'.jpg');
+ await request('/storage/v1/object/bt-media/'+pathUrl(dest),{method:'POST',token:await token(),body:new Blob([bytes],{type}),headers:{'Content-Type':type,'x-upsert':'false'}});
+ return base+'/storage/v1/object/public/bt-media/'+dest;
+}
+return {login,logout,setInvitation,setPassword,list,save,archive,role,settings,saveSettings,removeNews,content,saveContent,uploadMedia};
 })();

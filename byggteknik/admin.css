@@ -216,3 +216,38 @@
 .admin-page #cms-panel .actions{position:sticky;bottom:0;padding:10px 0;background:#fff;border-top:1px solid var(--line);z-index:2}
 @media(min-width:851px){.admin-page .menu-sheet{width:370px}.admin-page .menu-sheet nav{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-page .menu-sheet nav .menu-separator{grid-column:1/-1}.admin-page .menu-sheet nav>*{font-size:.84rem}}
 @media(max-width:850px){.admin-page .menu-sheet{width:min(330px,calc(100vw - 24px))}.admin-page .cms-visible{padding:9px 10px}.admin-page #cms-panel .actions{padding-bottom:max(10px,env(safe-area-inset-bottom))}}
+
+/* v28 unified section screens */
+.admin-page .cms-module{max-width:780px;margin:0 auto}
+.admin-page .cms-module .page-head{margin:0 0 10px}
+.admin-page .cms-module .page-head h1{font-size:clamp(1.4rem,2vw,1.9rem)}
+.admin-page #cms-panel .cms-inner{padding:18px}
+.admin-page .news-settings.panel{padding:12px 18px;max-width:none}
+.admin-page .news-settings .settings-content{padding:0;border:0}
+.admin-page .news-settings .cms-visible{margin:0 0 8px}
+.admin-page .cms-visible input,.admin-page .setting-row input#news-enabled,.admin-page .setting-row input#news-floating{appearance:auto;accent-color:#e96e08;width:22px;height:22px;flex:none;margin:0 2px 0 auto;background:none!important;border:0;border-radius:4px}
+.admin-page .setting-row input#news-floating::after,.admin-page .setting-row input#news-enabled::after,.admin-page .cms-visible input::after{display:none}
+.admin-page .settings-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 0}
+.admin-page .settings-buttons button{width:100%;margin:0;min-height:44px}
+.admin-page .order-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:7px 0;min-height:53px}
+.admin-page .order-row strong{font-size:.92rem}.admin-page .order-hidden{display:inline-block;margin-left:7px;font-size:.73rem;color:var(--muted);font-weight:500}
+.admin-page .order-controls{display:flex;gap:6px;flex:none}.admin-page .order-controls button{min-width:44px;min-height:44px;padding:6px 10px}
+.admin-page #order-panel .actions{margin-top:12px}
+@media(max-width:850px){.admin-page #cms-panel .cms-inner,.admin-page .news-settings.panel{padding:12px}.admin-page .settings-buttons button{font-size:.79rem}}
+
+.admin-page .media-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.admin-page .media-tile{min-width:0;border:1px solid var(--line);border-radius:8px;padding:8px;display:grid;gap:7px}
+.admin-page .media-preview{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:5px;background:#eee}
+.admin-page .media-tile:nth-child(2) .media-preview{object-fit:contain;background:#27282d}
+.admin-page .media-tile-actions,.admin-page .media-gallery-actions{display:flex;flex-wrap:wrap;gap:5px}
+.admin-page .media-tile-actions .secondary,.admin-page .media-gallery-actions .secondary{min-height:44px;padding:6px 9px;font-size:.78rem}
+.admin-page .media-upload{position:relative;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;min-height:44px;overflow:hidden}
+.admin-page .media-upload input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.admin-page .media-gallery-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:15px 0 8px}
+.admin-page .media-gallery-head h2{font-size:1.1rem}
+.admin-page .media-gallery-row{display:grid;grid-template-columns:100px minmax(0,1fr);gap:10px;border-top:1px solid var(--line);padding:10px 0}
+.admin-page .media-gallery-row .media-preview{aspect-ratio:1;align-self:start}
+.admin-page .media-gallery-fields{display:grid;gap:6px;min-width:0}
+.admin-page .media-gallery-fields input,.admin-page .media-gallery-fields select{width:100%;min-width:0;font:inherit;font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:6px;padding:8px;background:#fff;color:var(--ink)}
+.admin-page .media-save-actions{position:sticky;bottom:0;background:#fff;padding:10px 0;z-index:2;border-top:1px solid var(--line)}
+@media(max-width:850px){.admin-page .media-gallery-row{grid-template-columns:76px minmax(0,1fr)}.admin-page .media-tile-actions .secondary{font-size:.72rem;padding:5px 7px}}
