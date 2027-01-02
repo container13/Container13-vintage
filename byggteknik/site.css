@@ -116,3 +116,6 @@ html{overscroll-behavior:none;overflow-x:clip;background:#27282d;touch-action:pa
 body{overscroll-behavior:none;overflow-x:clip;max-width:100%;touch-action:pan-y}
 .topbar{position:sticky;top:0;overscroll-behavior:none;touch-action:pan-y}
 }
+
+/* Visibility by website editor */
+[data-bt-section-hidden]{display:none!important}

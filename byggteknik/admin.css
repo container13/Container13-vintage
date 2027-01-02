@@ -194,3 +194,25 @@
 .admin-page .setting-row input:disabled{opacity:.55;cursor:default}
 .admin-page .settings-content .btn{min-height:40px;margin-top:10px;font-size:.82rem}
 @media(max-width:850px){.admin-page .news-settings{margin-bottom:8px}.admin-page .news-settings summary{min-height:40px;padding:7px 10px}.admin-page .settings-content{padding:0 10px 10px}}
+
+/* v27: section navigation and visibility */
+.admin-page .menu-sheet{width:min(330px,calc(100vw - 24px));overscroll-behavior:contain}
+.admin-page .menu-sheet nav>*{min-height:44px;padding:8px 11px;font-size:.88rem}
+.admin-page .menu-sheet nav .menu-separator{height:1px;min-height:1px;background:var(--line);padding:0;margin:3px 0}
+.admin-page .menu-sheet nav .menu-state{color:#777;font-size:.7rem;font-weight:650}
+.admin-page #cms-panel{max-width:780px;margin:0 auto}
+.admin-page .cms-title-row{display:flex;align-items:center;justify-content:space-between}
+.admin-page .cms-title-row h2{font-size:clamp(1.25rem,2vw,1.65rem)}
+.admin-page .cms-visible{border:1px solid var(--line);border-radius:8px;padding:11px 12px;margin:0 0 16px;background:#faf9f7}
+.admin-page .cms-visible input{appearance:auto;accent-color:#e96e08;width:22px;height:22px;margin:0 2px 0 auto;background:none;border:0;border-radius:4px}
+.admin-page .cms-visible input::after{display:none}
+.admin-page .settings-buttons{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.admin-page .settings-buttons .btn,.admin-page .settings-buttons .secondary{margin:0;min-height:44px;font-size:.82rem}
+.admin-page #news-enabled{appearance:auto;accent-color:#e96e08;background:none!important;border:0;width:22px;height:22px;border-radius:4px}
+.admin-page #news-enabled::after{display:none}
+.admin-page #cms-fields .field{margin-bottom:13px}
+.admin-page #cms-fields input,.admin-page #cms-fields textarea{font-size:16px}
+.admin-page #cms-fields textarea{min-height:78px}
+.admin-page #cms-panel .actions{position:sticky;bottom:0;padding:10px 0;background:#fff;border-top:1px solid var(--line);z-index:2}
+@media(min-width:851px){.admin-page .menu-sheet{width:370px}.admin-page .menu-sheet nav{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-page .menu-sheet nav .menu-separator{grid-column:1/-1}.admin-page .menu-sheet nav>*{font-size:.84rem}}
+@media(max-width:850px){.admin-page .menu-sheet{width:min(330px,calc(100vw - 24px))}.admin-page .cms-visible{padding:9px 10px}.admin-page #cms-panel .actions{padding-bottom:max(10px,env(safe-area-inset-bottom))}}
