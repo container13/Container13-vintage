@@ -73,12 +73,12 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #009eb4;outline-
 .symbol.off .motor-letter{fill:#e2e3e1!important}
 .symbol .tag{visibility:hidden;pointer-events:none}
 .symbol:hover .tag,.symbol:focus .tag,.symbol.active .tag,#diagram.show-tags .symbol .tag{visibility:visible}
-.symbol .tag-bg{fill:#27b4d7;stroke:#4e97ae;stroke-width:.6}
+.symbol .tag-bg{fill:#10d6d5;stroke:#36aaa9;stroke-width:.6}
 .symbol .tag-text{font-weight:bold}
 .symbol.unverified .tag-bg{fill:#cfd8da;stroke:#88979b}
 .symbol .tag-text{font-size:9.5px;fill:#16353a!important}
 .symbol:hover .highlight,.symbol:focus .highlight,.symbol.active .highlight{opacity:1}
-.highlight{fill:none;stroke:#1698b0;stroke-width:1.6;stroke-dasharray:3 2;opacity:0;pointer-events:none}
+.highlight{fill:none;stroke:#25d4d7;stroke-width:1.3;opacity:0;pointer-events:none}
 .symbol .meter-bg{fill:url(#readoutGradient);stroke:#858780;stroke-width:.7}
 .symbol .meter-value{font-size:11.5px;font-weight:bold;fill:#2c9b2d!important;dominant-baseline:middle;text-anchor:end}
 .symbol .meter-unit{font-size:8.6px;fill:#4b4d48!important;dominant-baseline:middle}
@@ -124,38 +124,83 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #009eb4;outline-
 #footer .info .offline-status{font-weight:bold}
 #footer .info>span{display:flex;align-items:center;gap:5px}
 #footer .led{width:8px;height:8px;background:#458e43;border:1px solid #306333;border-radius:50%}
-.face{position:absolute;z-index:5;min-width:0;background:#c2c8c5;border:1px solid #6c888e;box-shadow:2px 3px 7px #5559,inset 1px 1px #eff4f1;font-size:11px}
+.face{position:absolute;z-index:5;min-width:0;background:linear-gradient(120deg,#ddeaf0,#9ec6e1 60%,#c9ebf3);border:1px solid #68879a;border-radius:4px 4px 1px 1px;box-shadow:2px 3px 6px #4448,inset 0 0 0 1px #edf5f8;padding:4px;font-size:10.5px;color:#232523}
 .face:focus-within{z-index:10}
-.facehead{height:22px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(#e0e9e9,#b6cadd 60%,#b1c2cb);border-bottom:1px solid #87999c;padding:1px 3px 1px 6px;cursor:move;font-size:11px;color:#3b4e57;touch-action:none}
-.facehead .close{height:16px;width:23px;padding:0;line-height:12px}
-.face-title{padding:4px 5px 3px;font-size:11px;font-weight:bold;background:#e0e4df;border-bottom:1px solid #a5a9a4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.face.small{width:180px}
-.face.large{width:338px}
-.face.small .face-title{background:#61b9c9;color:#163e49;padding:5px;font-size:10.5px}
-.smallbody{display:flex;gap:4px;align-items:center;padding:6px;background:linear-gradient(#e5e7e2,#9cc8ce)}
-.smallbody button{width:30px;height:25px;font-weight:700;padding:0;font-size:13px}
-.smallbody button.run.active{background:linear-gradient(#7aee69,#3bad30)}
-.smallbody button.stop.active{background:linear-gradient(#ecebe9,#a1a39e)}
-.smallbody .mini-state{margin-left:auto;font-size:9px}
-.toolstrip{height:23px;padding:2px 4px;display:flex;gap:2px;border-bottom:1px solid #999e99}
-.toolstrip .classic{width:24px;height:19px;color:#415c63;font-size:12px;padding:0}
-.mainface{display:grid;grid-template-columns:111px 1fr;gap:7px;padding:9px 8px 7px}
-.bigstatus{height:47px;width:47px;border:1px solid #7a8a77;border-radius:50%;background:radial-gradient(circle at 30% 25%,#8aec74,#38ad2e 65%,#258a26);color:white;display:grid;place-items:center;font-size:23px;font-weight:bold;margin:0 auto 7px;box-shadow:inset -2px -2px 4px #155f2433}
+.facehead{height:20px;display:flex;align-items:center;justify-content:space-between;background:transparent;padding:0 1px 1px 2px;cursor:move;font-size:10.5px;color:#172d39;touch-action:none;gap:7px;white-space:nowrap}
+.facehead span{overflow:hidden;text-overflow:ellipsis}
+.facehead .close{flex:0 0 24px;height:15px;width:24px;padding:0;line-height:12px;background:linear-gradient(#efb39e,#ca6250 50%,#b83b27 51%,#e18369);border:1px solid #924738;color:white;font-size:15px;font-weight:bold;box-shadow:inset 1px 1px 0 #f6c6b8;text-shadow:0 1px #8e382c}
+.facebody{border:1px solid #83908d;background:linear-gradient(#b3b6b3,#d5d6d3 48%,#b6b8b5);min-width:0}
+.face.large{width:343px}
+.face.small{width:210px}
+.face-title{padding:2px 4px;font-size:10px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.face-ribbon{height:34px;display:grid;grid-template-columns:minmax(0,1fr) auto;border-bottom:1px solid #aaa;gap:1px;background:linear-gradient(#d7d9d6,#b6b9b5)}
+.face-ribbon .face-title{height:15px;border-bottom:1px solid #b8bcb7;line-height:11px}
+.face-indicators{height:16px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1px}
+.face-indicators span{height:16px;background:linear-gradient(#f3f5ef,#bfc2bd);border:1px solid #aeb1aa;display:grid;place-items:center;font-size:8px;color:#555}
+.face-indicators span.lit{background:linear-gradient(#ffe49f,#e39d47);color:#542d15}
+.face-tools{display:flex;align-items:stretch;gap:1px;padding:1px 1px 1px 0}
+.face-tools .classic{width:18px;height:30px;padding:0;font-size:14px;line-height:14px;color:#455d66;display:grid;place-items:center}
+.face-tools .classic.current{background:linear-gradient(#b9e8e4,#74c9ca);border-color:#5a9c9b}
+.face-tools .classic.home{color:#b77c19}
+.face-tools .classic.trend{color:#bb472c}
+.face-tools .classic.diag{color:#237273}
+.face-tools .classic.settings{color:#286bba}
+.face-tools .classic.events{color:#8a7032}
+.face-tools .tool-stack{display:grid;grid-template-rows:1fr 1fr;gap:1px}
+.face-tools .tool-stack .classic{width:17px;height:14px;font-size:11px}
+.face.small .facebody{background:linear-gradient(135deg,#abd6cc,#71b9b5 58%,#4fa5a6)}
+.small-header{display:flex;align-items:center;justify-content:space-between;gap:2px;height:18px;color:#114c65}
+.small-header .face-title{font-size:11px;font-weight:600}
+.small-header .classic{width:18px;height:18px;padding:0;font-weight:bold;font-size:11px}
+.smallbody{display:flex;gap:5px;align-items:center;padding:7px 10px 9px}
+.smallbody button{width:26px;height:25px;font-weight:700;padding:0;font-size:15px}
+.smallbody button.stop{margin-left:5px}
+.smallbody button[disabled]{color:#a7a9a5;opacity:.67;cursor:default}
+.smallbody .mini-state{margin-left:auto;font-size:9px;color:#163d42}
+.smallbody .mini-state.fault{color:#a5281d;font-weight:700}
+.mainface{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:9px 10px 9px}
+.bigstatus{height:48px;width:48px;border:1px solid #6b826b;border-radius:50%;background:radial-gradient(circle at 30% 25%,#80ed5c,#38bb2c 65%,#269c23);color:white;display:grid;place-items:center;font-size:23px;font-weight:bold;margin:0 auto 9px;box-shadow:inset -2px -2px 4px #155f2433}
 .bigstatus.off{background:radial-gradient(circle at 30% 25%,#ebebe9,#b4b8b2 65%,#919690)}
 .bigstatus.fault{background:radial-gradient(circle at 30% 25%,#ffb3a1,#d76048 65%,#bf4130)}
-.readout{background:#e5e7e2;border:1px solid #a2aaa0;text-align:center;padding:3px;margin:2px 0;height:18px}
-.state-stack{display:grid;gap:2px;margin-top:3px}
-.state-stack>div{height:14px;border:1px solid #a8ada5;background:#d6d9d4;text-align:center;font-size:10px}
-.state-stack>div.ok{background:#dce7d6;color:#4b7843}
+.readout{background:linear-gradient(#f0f1ee,#cfd1ce);border:1px solid #969a94;text-align:center;padding:2px;margin:2px 0;min-height:17px;font-size:10px}
+.state-stack{display:grid;gap:3px;margin-top:3px}
+.state-stack>div{height:17px;border:1px solid #999d97;background:linear-gradient(#dedfdb,#c5c7c3);text-align:center;font-size:10px;display:grid;place-items:center}
+.state-stack>div.ok{background:linear-gradient(#dfe0dd,#aeb3ae);color:#202420}
+.state-stack>div.faulttext{color:#a72b23}
 .rows{display:grid;grid-auto-rows:minmax(20px,auto);gap:3px;align-content:start}
-.frow{display:grid;grid-template-columns:1fr 103px 20px;align-items:center;gap:3px}
-.frow .classic{height:20px;padding:0 3px;text-align:center}
-.frow .classic.on{background:linear-gradient(#9be893,#4cc441);color:#144a1e;border-color:#629a57}
+.frow{display:grid;grid-template-columns:1fr 83px 20px;align-items:center;gap:3px;min-width:0}
+.frow .classic{height:17px;padding:0 3px;text-align:center;line-height:14px}
+.frow .classic.on{background:linear-gradient(#61e42d,#22ce0e);color:white;border-color:#70a95f}
 .frow .classic.off{background:linear-gradient(#e8e8e4,#bbc0b9)}
 .frow .classic.red{background:linear-gradient(#ffb5a5,#d77a69)}
-.frow .value{height:19px;padding:2px 3px;line-height:14px;text-align:center;border:1px solid #a4aaa2;background:#e4e6e2;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.frow .value{height:17px;padding:1px 3px;line-height:14px;text-align:center;border:1px solid #959c95;background:linear-gradient(#dedfdd,#c4c7c2);font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .frow .value.full{grid-column:2/4}
 .frow input[type=number]{width:100%;min-width:0;height:20px;border:1px solid #929a90;background:#f3f4f1;text-align:center}
+.motor-summary{padding:0 0 6px;border-bottom:1px solid #a4a8a2}
+.interlock-row{display:flex;justify-content:flex-end;align-items:center;gap:5px;min-height:55px;padding:8px 0;border-bottom:1px solid #a4a8a2}
+.interlock-lock{width:13px;height:10px;border:1.5px solid #525754;position:relative;margin-right:2px}.interlock-lock:before{content:'';position:absolute;left:2px;top:-7px;width:8px;height:6px;border:1.5px solid #525754;border-bottom:0;border-radius:6px 6px 0 0}.interlock-row .classic{width:109px;height:17px;padding:0;font-size:10px}
+.motor-telemetry{display:grid;gap:2px;padding-top:5px}
+.motor-telemetry .frow{grid-template-columns:1fr 109px}
+.motor-telemetry .amp-val{display:flex;align-items:center;gap:2px}
+.motor-telemetry .amp-val .value{width:54px;text-align:right}
+.face-footer{height:15px;padding:0 8px 3px;display:flex;align-items:center;justify-content:space-between;color:#546a68;font-size:9px}
+.face-footer .classic{padding:1px 5px;height:15px;font-size:9px}
+.inline-commands{display:flex;justify-content:flex-end;gap:3px;grid-column:1/-1}
+.inline-commands .classic{min-width:42px}
+.diagnostics-panel{padding:10px 9px 14px;min-height:210px}
+.diag-section{border-bottom:1px solid #959d96;padding-bottom:7px;margin-bottom:5px}
+.diag-section:last-child{border-bottom:0}
+.diag-title{font-weight:bold;font-size:10.5px;margin-bottom:3px}
+.diag-signals{display:grid;grid-template-columns:1fr 1fr;gap:5px 25px;padding:0 16px}
+.diag-signal{border:1px solid #969d95;background:linear-gradient(#e0e1de,#b9bdb8);height:17px;color:#747d74;padding:1px 2px;font-size:10px}
+.diag-sum{display:grid;grid-template-columns:1fr 1fr;gap:6px 25px;padding:0 19px;font-size:10px;color:#68746a}
+.diag-sum span{border-bottom:1px solid #a4aaa2;padding-bottom:2px}
+.diag-analog{display:flex;justify-content:flex-end;align-items:center;gap:3px;padding:0 30px}
+.diag-analog .value{width:54px;border:1px solid #959c95;background:linear-gradient(#efefed,#c5c9c4);padding:2px;text-align:right;font-size:10px}
+.diag-analog .caption{margin-right:66px}
+.diag-exercise{display:flex;gap:4px;justify-content:flex-end;margin-top:12px;font-size:9px}
+.diag-exercise .classic{padding:2px 5px}
+.diag-fault{color:#a62920;font-weight:600;margin-right:auto}
 .analogbody{padding:8px;display:grid;grid-template-columns:90px 1fr;gap:8px}
 .bargraph{height:120px;width:34px;margin:3px auto;border:1px solid #747d71;background:#ebece9;position:relative}
 .bargraph .fill{position:absolute;bottom:0;left:2px;right:2px;background:#57a846}
@@ -222,7 +267,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #009eb4;outline-
 <button class="classic" id="helpFooter" title="Hjälp">ⓘ</button>
 <button class="classic" id="full" title="Helskärm" aria-pressed="false">⛶</button>
 </div>
-<div class="info"><span class="led"></span><span class="offline-status">SIM • Fristående</span><span>v0.5.1</span></div>
+<div class="info"><span class="led"></span><span class="offline-status">SIM • Fristående</span><span>v0.6.0</span></div>
 </footer>
 </main></div></div><button id="mobileFull" class="classic" title="Helskärm">⛶ Helskärm</button>
 <script>
@@ -254,7 +299,7 @@ const originalTags={
  'L4-M016':'3058_2469/M','L4-M017':'3058_2470_1/M','L4-M018':'3058_2472/M','L4-M019':'3058_2473/M','L4-M020':'3058_2474/M',
  'L4-M022':'3058_2602/M','L4-M023':'3058_2478/M','L4-M024':'3058_2471/M',
  'L4-M027':'3058_2470_2/M','L4-M028':'3051_2107_4/M',
- 'L4-M029':'3058_5051/M','L4-M030':'3058_2481/M','L4-M031':'3058_2483/M','L4-M032':'3058_2485/M',
+ 'L4-M029':'3058_5051/M','L4-M030':'3056_2481/M','L4-M031':'3058_2483/M','L4-M032':'3058_2485/M',
  'L4-M033':'3051_2102_4/M','L4-M034':'3051_2104_2/M','L4-M035':'3051_2107_1/M','L4-M036':'3051_2107_3/M',
  'L4-M037':'3051_2101_3/M','L4-M038':'3051_2102_3/M','L4-M039':'3051_2104_3/M','L4-M040':'3051_5001/M',
  'L4-C001':'3051_7041/FF','L4-C005':'3051_7038/FF','L4-I010':'3058_7053/TI','L4-I011':'3058_7058/TI',
@@ -283,7 +328,7 @@ function motor(x,y,name,opts={}){
  }
  if(o.kind!=='indicator'&&opts.showFlag!==false)statusFlag(g,r,opts.large);
  if(opts.showSpeed!==false&&o.kind==='motor'){svg('rect',{x:-r+1,y:r+4,width:2*r-2,height:13,class:'motor-readout'},g);txt(0,r+10,'',{class:'symbol-note',style:opts.large?'font-size:13px':''},g);txt(r+3,r+10,'%',{class:'motor-percent'},g)}
- svg('rect',{x:-r-2,y:-r-2,width:2*r+4,height:2*r+4,class:'highlight'},g);
+ const hasReadout=opts.showSpeed!==false&&o.kind==='motor';svg('rect',{x:-r-10,y:-r-10,width:2*r+24,height:2*r+(hasReadout?28:15),class:'highlight'},g);
  tagGroup(g,4,-r-11,id,67);bind(o,g);return o
 }
 let instrumentSerial=0;
@@ -366,7 +411,7 @@ txt(29,542,'FLISFUKT',{'font-size':9,'font-weight':700});meter(108,532,67,'Mater
 txt(29,565,'FÖRORENINGAR',{'font-size':9,'font-weight':700});meter(108,555,67,'Fördelning',2.2,'%',0,100,{decimals:2});
 txt(29,587,'MASSFLÖDE',{'font-size':9,'font-weight':700});meter(108,577,67,'Massflöde',15.8,'t/h',0,60);
 txt(282,548,'PROD ENL. MANTEX',{'font-size':9,'font-weight':700});meter(286,555,65,'Utgående flöde',14.3,'t/h',0,60);
-belt(559,492,462,'blank',21);line('M772 501 H943');motor(685,478,'Transportsystem A',{showSpeed:false});motor(1007,502,'Långa remmen',{speed:67,mode:'Manuell'});txt(625,505,'LÅNGA REMMEN',{'font-size':10});line('M1007 515 V538');
+belt(559,492,462,'blank',21);line('M772 501 H943');motor(685,478,'Transportsystem A',{showSpeed:false});motor(1007,502,'Långaflisremmen',{speed:67,mode:'Manuell'});txt(625,505,'LÅNGA REMMEN',{'font-size':10});line('M1007 515 V538');
 belt(986,538,155,'blank',21);txt(1036,551,'KORTA REMMEN',{'font-size':9,'text-anchor':'middle'});txt(934,525,'STUPVAKT',{'font-size':9});motor(1126,548,'Korta remmen',{speed:62});line('M1141 545 H1154 V386 H1178 V401');
 belt(1165,401,146,'cross',21);motor(1296,411,'Utmatningsmotor',{speed:45});line('M1296 424 V446');
 txt(1255,479,'BASNINGS',{'font-size':10,'text-anchor':'end'});txt(1255,490,'FICKA',{'font-size':10,'text-anchor':'end'});
@@ -405,13 +450,13 @@ meter(368,101,55,'Trum – fördelning',37.2,'%',0,100,{type:'regulator'});
 function toast(s){$('toast').textContent=s;$('toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('visible'),2200)}
 function groupStart(a,b){let motors=[...map.values()].filter(o=>o.type==='motor');motors.slice(a-1,b).forEach(o=>{if(!o.fault){o.run=true;updateObject(o);refreshFaces(o)}});toast('Simulerad gruppstart')}
 function mode(o,m){o.mode=m;updateObject(o);refreshFaces(o)}
-function command(o,on){if(o.fault&&on){toast('Kvittera simulerat fel först');return}if(o.type==='motor'){o.run=on;if(on)o.mode='Manuell';else o.mode='Manuell'}else if(o.type==='valve'){o.setpoint=on?100:0;o.mode='Manuell'}else{o.mode=on?'Auto':'Manuell'}updateObject(o);refreshFaces(o)}
+function command(o,on){if(o.fault&&on){toast('Kvittera simulerat fel först');return}if(o.type==='motor'){if(o.run&&!on){o.stopCause='Manuellt stopp (SIM)';o.stopTime=new Date()}o.run=on;o.mode='Manuell'}else if(o.type==='valve'){o.setpoint=on?100:0;o.mode='Manuell'}else{o.mode=on?'Auto':'Manuell'}updateObject(o);refreshFaces(o)}
 function placeFace(el,o,event,kind){
  const pr=process.getBoundingClientRect();
  const validPointer=event&&Number.isFinite(event.clientX)&&Number.isFinite(event.clientY)&&event.clientX>=pr.left&&event.clientY>=pr.top;
  const openX=validPointer?(event.clientX-pr.left)/scale:o.x*process.clientWidth/1436;
  const openY=validPointer?(event.clientY-pr.top)/scale:o.y*process.clientHeight/608;
- const width=kind==='large'?338:180,height=el.offsetHeight|| (kind==='large'?270:85);let x=kind==='small'?openX-width-17:openX+17,y=openY+15;
+ const width=el.offsetWidth|| (kind==='large'?343:210),height=el.offsetHeight|| (kind==='large'?270:85);let x=kind==='small'?openX-width-17:openX+17,y=openY+15;
  if(x<2)x=openX+17;
  if(x+width>process.clientWidth-4)x=openX-width-17;if(y+height>process.clientHeight-5)y=openY-height-12;
  const other=faces.get(o.id+':'+(kind==='large'?'small':'large'));
@@ -426,8 +471,8 @@ function openFace(o,kind,event){
  select(o); const key=o.id+':'+kind;
  if(faces.has(key)){const f=faces.get(key);f.el.style.zIndex=++z;return}
  const el=document.createElement('section');el.className='face '+kind;el.dataset.kind=kind;el.dataset.tag=o.id;el.id='face-'+(++faceSeq);el.setAttribute('role','dialog');el.setAttribute('aria-label',(kind==='large'?'Stor':'Liten')+' faceplate '+tagOf(o));
- el.style.zIndex=++z;el.innerHTML='<div class="facehead"><span>◇ '+h(tagOf(o))+'</span><button class="classic close" title="Stäng faceplate" aria-label="Stäng faceplate">×</button></div><div class="face-title">'+h(o.name.toUpperCase())+'</div><div class="facebody"></div>';
- $('faceLayer').append(el);const f={el,o,kind,key};faces.set(key,f);renderFace(f);placeFace(el,o,event,kind);
+ el.style.zIndex=++z;el.innerHTML='<div class="facehead"><span>◈ '+h(tagOf(o))+(o.id==='L4-M030'?' (PS47)':'')+'</span><button class="classic close" title="Stäng faceplate" aria-label="Stäng faceplate">×</button></div><div class="facebody"></div>';
+ $('faceLayer').append(el);const f={el,o,kind,key,view:'overview',menu:null};faces.set(key,f);renderFace(f);placeFace(el,o,event,kind);
  el.querySelector('.close').onclick=()=>closeFace(key);el.addEventListener('pointerdown',()=>{el.style.zIndex=++z});
  const head=el.querySelector('.facehead');let drag=null;
  head.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag={x:e.clientX,y:e.clientY,left:el.offsetLeft,top:el.offsetTop};head.setPointerCapture(e.pointerId)});
@@ -435,24 +480,65 @@ function openFace(o,kind,event){
  head.addEventListener('pointerup',()=>drag=null);head.addEventListener('pointercancel',()=>drag=null)
 }
 function closeFace(key){const f=faces.get(key);if(!f)return;f.el.remove();faces.delete(key);if(selected===f.o&&![...faces.values()].some(p=>p.o===f.o)){f.o.g.classList.remove('active');selected=null}}
-function classic(text,action,extra=''){return '<button class="classic '+extra+'" data-action="'+action+'">'+text+'</button>'}
+function classic(text,action,extra='',label=''){return '<button class="classic '+extra+'" data-action="'+action+'"'+(label?' title="'+h(label)+'" aria-label="'+h(label)+'"':'')+'>'+text+'</button>'}
+function faceRibbon(f){
+ const o=f.o,name=h(o.name.toUpperCase());
+ const tools=[['⌂','view-overview','home','Huvudvy'],['▤','view-events','events','Händelser'],['▥','view-settings','settings','Övningsinställningar'],['⌁','view-trend','trend','Trend'],['⌕','view-diagnostics','diag','Signaler och diagnostik']];
+ let icons=tools.map(([glyph,key,cls,label])=>classic(glyph,key,cls+(key==='view-'+f.view?' current':''),label)).join('');
+ let indicators=Array.from({length:12},(_,i)=>'<span'+(o.fault&&i===0?' class="lit"':'')+'>'+(o.fault&&i===0?'!':i===5?'▧':i===7?'✓':'')+'</span>').join('');
+ return '<div class="face-ribbon"><div><div class="face-title">'+name+'</div><div class="face-indicators">'+indicators+'</div></div><div class="face-tools">'+icons+'<div class="tool-stack">'+classic('?','view-help','','Hjälp')+classic('…','view-settings','','Inställningar')+'</div><div class="tool-stack">'+classic('▣','mini','','Öppna liten faceplate')+classic('↶','view-overview','','Tillbaka till huvudvy')+'</div></div></div>';
+}
+function stopTimeLabel(o){return o.stopTime?o.stopTime.toLocaleString('sv-SE',{year:'2-digit',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}):'—'}
+function motorOverview(f){
+ const o=f.o;
+ const modeMenu=f.menu==='mode'?'<div class="inline-commands">'+classic('Auto','auto')+classic('Manuell','manual')+'</div>':'';
+ const commandMenu=f.menu==='command'?'<div class="inline-commands">'+classic('Stopp','stop')+classic('Start','start')+'</div>':'';
+ return '<div class="mainface"><div><div class="bigstatus '+(o.fault?'fault':o.run?'':'off')+'">M</div><div class="readout"><span data-live="amps"></span></div><div class="state-stack"><div class="'+(o.run?'ok':'')+'">'+(o.run?'Till':'Från')+'</div><div class="'+(o.fault?'faulttext':'')+'">'+(o.fault?'Simulerat fel':'')+'</div><div></div><div></div></div></div><div><div class="rows motor-summary"><div class="frow"><span>Arbetssätt</span>'+classic(o.mode,'toggleMode')+classic('…','menu-mode','','Välj arbetssätt')+'</div>'+modeMenu+'<div class="frow"><span>Kommando</span>'+classic(o.run?'Start':'Stopp','toggleRun',o.run?'on':'off')+classic('…','menu-command','','Välj kommando')+'</div>'+commandMenu+'</div><div class="interlock-row"><span class="interlock-lock" aria-hidden="true"></span>'+classic('Förregling','view-diagnostics','','Visa simulerad förregling och diagnostik')+'</div><div class="motor-telemetry"><div class="frow"><span>Ström</span><div class="amp-val"><span class="value" data-live="ampdetail"></span> AMP</div></div><div class="frow"><span>Stopporsak</span><div class="value">'+h(o.fault?'Simulerat fel':o.stopCause||'—')+'</div></div><div class="frow"><span>Stopptidpunkt</span><div class="value">'+h(stopTimeLabel(o))+'</div></div></div></div></div>';
+}
+function diagnosticPanel(o){
+ return '<div class="diagnostics-panel"><div class="diag-section"><div class="diag-title">Ställverkssignaler</div><div class="diag-signals">'+['ÖVERLAST','MCC 4','NÖDSTOPP','MCC 5','HAST.VAKT'].map(t=>'<div class="diag-signal">'+t+'</div>').join('')+'</div></div><div class="diag-section"><div class="diag-title">Summafel</div><div class="diag-sum"><span>Kontaktorsvar</span><span>Motorströmsvarning</span><span>Kontaktorfel</span></div></div><div class="diag-section"><div class="diag-title">Analoga värden</div><div class="diag-analog"><span class="caption">Ström</span><span class="value" data-live="ampdetail"></span> AMP</div></div><div class="diag-exercise"><span class="diag-fault">'+(o.fault?'Simulerat motorfel':'Övningssignaler')+'</span>'+classic(o.fault?'Kvittera':'Simulera fel',o.fault?'ack':'fault')+'</div></div>';
+}
+function settingsPanel(o){return '<div class="diagnostics-panel"><div class="diag-title">Övningsinställningar</div><div class="rows"><div class="frow"><span>Simulerat varvtal %</span><input data-setpoint type="number" min="0" max="100" step="1" value="'+h(o.setpoint)+'">'+classic('✓','apply','','Använd övningsvärde')+'</div><div class="frow"><span>Simulerat motorfel</span>'+classic(o.fault?'Kvittera':'Simulera',o.fault?'ack':'fault')+'</div></div></div>'}
+function trendPanel(o){
+ const values=history.map(t=>t[o.id]).filter(v=>v!==undefined);const points=values.length?values:[o.speed];
+ const d=points.map((v,i)=>(i?'L':'M')+' '+(8+i*284/Math.max(1,points.length-1))+' '+(119-Math.max(0,Math.min(100,v))*1.05)).join(' ');
+ return '<div class="diagnostics-panel"><div class="diag-title">Trend • simulerat varvtal</div><svg viewBox="0 0 300 130" style="width:100%;background:#eef1eb;border:1px solid #969d94"><path d="M8 14 V119 H292 M8 67 H292" fill="none" stroke="#aaa"/><path d="'+d+'" fill="none" stroke="#2b9c3d" stroke-width="2"/></svg><div style="font-size:9px;margin-top:8px">Senaste 60 övningsmätpunkterna vid flikbyte.</div></div>';
+}
 function renderFace(f){const o=f.o,b=f.el.querySelector('.facebody');
  if(f.kind==='small'){
- b.innerHTML='<div class="smallbody">'+classic('A','auto',o.mode==='Auto'?'selected':'')+classic('M','manual',o.mode==='Manuell'?'selected':'')+classic('■','stop','stop '+(o.run===false?'active':''))+classic('▶','start','run '+(o.run!==false?'active':''))+'<span class="mini-state">'+(o.fault?'FEL':o.type==='motor'?(o.run?'TILL':'FRÅN'):o.type==='valve'?Math.round(o.setpoint)+'%':fmt(o.value,o.unit))+'</span></div>';
+  const disabled=(active)=>active?' disabled aria-disabled="true"':'';
+  const btn=(glyph,key,label,active,cls='')=>'<button class="classic '+cls+'" data-action="'+key+'" title="'+h(label)+'" aria-label="'+h(label)+'"'+disabled(active)+'>'+glyph+'</button>';
+  b.innerHTML='<div class="small-header"><div class="face-title">'+h(o.name.toUpperCase())+'</div><button class="classic" data-action="small-help" title="Hjälp" aria-label="Hjälp">?</button><button class="classic" data-action="mini" title="Öppna stor faceplate" aria-label="Öppna stor faceplate">▣</button></div><div class="smallbody">'+btn('A','auto','Auto',o.mode==='Auto')+btn('M','manual','Manuell',o.mode==='Manuell')+btn('■','stop','Stopp',o.type==='motor'&&!o.run,'stop')+btn('▶','start','Start',o.type==='motor'&&(o.run||o.fault),'run')+(o.fault?'<span class="mini-state fault">FEL</span>':'')+'</div>';
+ }else if(o.type==='motor'){
+  let panel='';
+  switch(f.view){
+   case'diagnostics':panel=diagnosticPanel(o);break;
+   case'settings':panel=settingsPanel(o);break;
+   case'trend':panel=trendPanel(o);break;
+   case'events':panel='<div class="diagnostics-panel"><div class="diag-title">Händelser i övningen</div><p>'+(o.stopTime?h(stopTimeLabel(o)+' • '+(o.stopCause||'Simulerat stopp')):'Inga registrerade stopp i övningen.')+'</p><p>'+h(o.fault?'Aktivt simulerat motorfel':o.run?'Motor i simulerad drift':'Motor stoppad')+'</p></div>';break;
+   case'help':panel='<div class="diagnostics-panel"><div class="diag-title">Faceplate • övningsläge</div><p>Hus: huvudvy. Förstoringsglas: signaler och diagnostik. A/M väljer arbetssätt.</p><p>Alla värden och kommandon gäller endast simulatorn. Förreglingsvyn visar övningssignaler och kan inte påverka en verklig anläggning.</p></div>';break;
+   default:panel=motorOverview(f);
+  }
+  b.innerHTML=faceRibbon(f)+panel+'<div class="face-footer"><span>SIM • ÖVNINGSLÄGE</span><span>'+h(tagOf(o))+'</span></div>';
  }else{
- const tools='<div class="toolstrip">'+classic('⌂','overview')+classic('▤','mini')+classic('⌁','trend')+classic('!','fault')+classic('✓','ack')+'</div>';
- if(o.type==='motor'){
- b.innerHTML=tools+'<div class="mainface"><div><div class="bigstatus '+(o.fault?'fault':o.run?'':'off')+'">M</div><div class="readout"><span data-live="amps"></span></div><div class="state-stack"><div class="'+(o.run?'ok':'')+'">'+(o.run?'Till':'Från')+'</div><div>'+(o.fault?'Simulerat fel':'')+'</div><div></div><div></div></div></div><div class="rows"><div class="frow"><span>Arbetssätt</span>'+classic(o.mode,'toggleMode')+classic('…','toggleMode')+'</div><div class="frow"><span>Kommando</span>'+classic(o.run?'Start':'Stopp','toggleRun',o.run?'on':'off')+classic('…','toggleRun')+'</div><div class="frow"><span>Återkoppling</span><div class="value full">'+(o.run?'Drift':'Stoppad')+'</div></div><div class="frow"><span>Varvtal %</span><input data-setpoint type="number" min="0" max="100" step="1" value="'+o.setpoint+'">'+classic('✓','apply')+'</div><div class="frow"><span>Ström</span><div class="value full" data-live="amp"></div></div><div class="frow"><span>Driftstatus</span><div class="value full">'+(o.fault?'Simulerat fel':'Tillgänglig')+'</div></div><div class="frow"><span>Övningsfel</span>'+classic(o.fault?'Kvittera':'Simulera',o.fault?'ack':'fault',o.fault?'red':'')+classic('!','fault')+'</div></div></div>';
- }else{
- b.innerHTML=tools+'<div class="analogbody"><div><div class="bargraph"><div class="fill" data-live="bar"></div></div><div class="readout" data-live="value"></div></div><div class="rows"><div class="frow"><span>Arbetssätt</span>'+classic(o.mode,'toggleMode')+classic('…','toggleMode')+'</div><div class="frow"><span>Ärvärde</span><div class="value full" data-live="value"></div></div><div class="frow"><span>Börvärde</span><input data-setpoint type="number" min="'+o.min+'" max="'+o.max+'" step="0.1" value="'+o.setpoint+'">'+classic('✓','apply')+'</div><input class="range" data-slider type="range" min="'+o.min+'" max="'+o.max+'" step="0.1" value="'+o.setpoint+'" aria-label="Börvärde"><div class="frow"><span>Utgång</span><div class="value full" data-live="value"></div></div><div class="frow"><span>Status</span><div class="value full">Simulerad signal</div></div></div></div>';
- }
- b.innerHTML+='<div class="facebottom"><button class="classic" data-action="mini">Liten faceplate</button><span>SIM • '+h(tagOf(o))+'</span></div>';
+  b.innerHTML=faceRibbon(f)+'<div class="analogbody"><div><div class="bargraph"><div class="fill" data-live="bar"></div></div><div class="readout" data-live="value"></div></div><div class="rows"><div class="frow"><span>Arbetssätt</span>'+classic(o.mode,'toggleMode')+classic('…','toggleMode')+'</div><div class="frow"><span>Ärvärde</span><div class="value full" data-live="value"></div></div><div class="frow"><span>Börvärde</span><input data-setpoint type="number" min="'+o.min+'" max="'+o.max+'" step="0.1" value="'+o.setpoint+'">'+classic('✓','apply')+'</div><input class="range" data-slider type="range" min="'+o.min+'" max="'+o.max+'" step="0.1" value="'+o.setpoint+'" aria-label="Börvärde"><div class="frow"><span>Utgång</span><div class="value full" data-live="value"></div></div><div class="frow"><span>Status</span><div class="value full">Simulerad signal</div></div></div></div><div class="facebottom"><button class="classic" data-action="mini">Liten faceplate</button><span>SIM • '+h(tagOf(o))+'</span></div>';
  }
  b.querySelectorAll('[data-action]').forEach(btn=>{btn.addEventListener('click',()=>act(f,btn.dataset.action))});const slider=b.querySelector('[data-slider]');if(slider)slider.addEventListener('input',()=>{o.mode='Manuell';o.setpoint=Number(slider.value);const input=b.querySelector('[data-setpoint]');if(input)input.value=slider.value;if(o.type==='meter')o.value=o.setpoint;updateObject(o);updateLive(f);const mb=b.querySelector('[data-action=toggleMode]');if(mb)mb.textContent=o.mode});const input=b.querySelector('[data-setpoint]');if(input)input.addEventListener('keydown',e=>{if(e.key==='Enter')act(f,'apply')});updateLive(f)
 }
-function updateLive(f){const o=f.o;f.el.querySelectorAll('[data-live]').forEach(el=>{switch(el.dataset.live){case'amp':el.textContent=(o.run?o.amp:0).toFixed(1)+' A';break;case'amps':el.textContent=(o.run?o.amp:0).toFixed(1)+' A / '+Math.round(o.run?o.speed:0)+' %';break;case'value':el.textContent=fmt(o.value,o.unit)+' '+o.unit;break;case'bar':el.style.height=Math.max(0,Math.min(100,(o.value-o.min)/(o.max-o.min)*100))+'%';break}})}
+function updateLive(f){const o=f.o;f.el.querySelectorAll('[data-live]').forEach(el=>{switch(el.dataset.live){case'amp':el.textContent=(o.run?o.amp:0).toFixed(1)+' A';break;case'ampdetail':el.textContent=(o.run?o.amp:0).toFixed(2).replace('.',',');break;case'amps':el.textContent=(o.run?o.amp:0).toFixed(1)+' A / '+(o.run?o.speed:0).toFixed(1)+' %';break;case'value':el.textContent=fmt(o.value,o.unit)+' '+o.unit;break;case'bar':el.style.height=Math.max(0,Math.min(100,(o.value-o.min)/(o.max-o.min)*100))+'%';break}})}
 function refreshFaces(o){for(const f of faces.values())if(f.o===o)renderFace(f)}
-function act(f,key){const o=f.o;switch(key){case'auto':mode(o,'Auto');break;case'manual':mode(o,'Manuell');break;case'toggleMode':mode(o,o.mode==='Auto'?'Manuell':'Auto');break;case'start':command(o,true);break;case'stop':command(o,false);break;case'toggleRun':command(o,!o.run);break;case'mini':openFace(o,f.kind==='small'?'large':'small');break;case'overview':select(o);break;case'trend':showTrend(o);break;case'fault':if(o.type!=='motor'){toast('Motorfel är endast tillgängligt för motorer');return}o.fault=true;o.run=false;updateObject(o);refreshFaces(o);updateAlarm();break;case'ack':o.fault=false;updateObject(o);refreshFaces(o);updateAlarm();break;case'apply':{const input=f.el.querySelector('[data-setpoint]');if(!input||input.value.trim()===''||!Number.isFinite(Number(input.value))){toast('Ange ett giltigt värde');return}const v=Math.min(Number(input.max),Math.max(Number(input.min),Number(input.value)));o.setpoint=v;o.mode='Manuell';if(o.type==='meter')o.value=v;updateObject(o);refreshFaces(o);break}}}
+function act(f,key){const o=f.o;
+ if(key.startsWith('view-')){
+  if(o.type==='motor'){f.view=key.slice(5);f.menu=null;renderFace(f);f.el.style.top=Math.max(0,Math.min(f.el.offsetTop,process.clientHeight-f.el.offsetHeight))+'px';return}
+  if(key==='view-trend'){showTrend(o);return}
+  if(key==='view-help'){toast('Simulerad signal – ändra övningsvärdet i faceplaten');return}
+  if(key!=='view-overview'){toast('Denna flik finns ännu endast för motorfaceplates');return}
+  return
+ }
+ if(key==='menu-mode'||key==='menu-command'){const menu=key.slice(5);f.menu=f.menu===menu?null:menu;renderFace(f);return}
+ if(key==='small-help'){toast('A = Auto, M = Manuell. Fyrkant = stopp, triangel = start. Endast simulering.');return}
+ f.menu=null;
+ switch(key){case'auto':mode(o,'Auto');break;case'manual':mode(o,'Manuell');break;case'toggleMode':mode(o,o.mode==='Auto'?'Manuell':'Auto');break;case'start':command(o,true);break;case'stop':command(o,false);break;case'toggleRun':command(o,!o.run);break;case'mini':openFace(o,f.kind==='small'?'large':'small');break;case'overview':select(o);break;case'trend':showTrend(o);break;case'fault':if(o.type!=='motor'){toast('Motorfel är endast tillgängligt för motorer');return}o.fault=true;o.run=false;o.stopCause='Simulerat motorfel';o.stopTime=new Date();updateObject(o);refreshFaces(o);updateAlarm();break;case'ack':o.fault=false;updateObject(o);refreshFaces(o);updateAlarm();break;case'apply':{const input=f.el.querySelector('[data-setpoint]');if(!input||input.value.trim()===''||!Number.isFinite(Number(input.value))){toast('Ange ett giltigt värde');return}const v=Math.min(Number(input.max),Math.max(Number(input.min),Number(input.value)));o.setpoint=v;o.mode='Manuell';if(o.type==='meter')o.value=v;updateObject(o);refreshFaces(o);break}}}
 function updateAlarm(){const faults=[...map.values()].filter(o=>o.fault);$('alarmStatus').textContent=faults.length?faults.length+(faults.length===1?' simulerat larm':' simulerade larm'):'Inga aktiva larm';$('alarmStatus').classList.toggle('normal',faults.length===0);document.querySelector('.statusbar').classList.toggle('alert',faults.length>0)}
 function modal(title,html){$('modalTitle').textContent=title;$('modalContent').innerHTML=html;$('modal').hidden=false}
 $('modalClose').onclick=()=>$('modal').hidden=true;
@@ -464,7 +550,7 @@ $('tagSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){const tag=$('t
 $('help').onclick=()=>modal('Så använder du simulatorn','<p><b>Hovra:</b> objektet markeras och kretsnumret visas.</p><p><b>Vänsterklick:</b> stor faceplate. <b>Högerklick:</b> liten faceplate.</p><p>På pekskärm: tryck eller håll inne. Dra i fönstrets titelrad för att flytta det. TAG visar alla kretsnummer. Använd knappen Helskärm uppe till höger; på mobil fungerar liggande läge bäst.</p><p>Originaltaggar från användarens referens visas där avläsningen är säker. SIM-märkta taggar är ej verifierade. Alla processvärden och styrfunktioner är fiktiva; ändringar påverkar bara övningssidan.</p>');
 $('play').onclick=()=>{running=!running;$('play').innerHTML=running?'<svg viewBox="0 0 26 26" aria-hidden="true">'+iconPaths.play+'</svg>':'Ⅱ';toast(running?'Simulering startad':'Simulering pausad')};
 $('alarmFooter').onclick=showAlarm;$('trendFooter').onclick=()=>selected?showTrend(selected):toast('Välj först ett objekt i processbilden');$('closeFaces').onclick=()=>[...faces.keys()].forEach(closeFace);
-$('reset').onclick=()=>{for(const o of map.values()){o.mode=o.initialMode||'Auto';o.fault=false;if(o.type==='motor'){o.run=o.initial;o.speed=o.nominal;o.setpoint=o.nominal}else if(o.type==='valve'){o.setpoint=o.nominal;o.value=o.nominal}else{o.value=o.initial;o.setpoint=o.initial}updateObject(o);refreshFaces(o)}history.length=0;updateAlarm();toast('Övningen återställd')};
+$('reset').onclick=()=>{for(const o of map.values()){o.mode=o.initialMode||'Auto';o.fault=false;if(o.type==='motor'){o.stopCause=null;o.stopTime=null;o.run=o.initial;o.speed=o.nominal;o.setpoint=o.nominal}else if(o.type==='valve'){o.setpoint=o.nominal;o.value=o.nominal}else{o.value=o.initial;o.setpoint=o.initial}updateObject(o);refreshFaces(o)}history.length=0;updateAlarm();toast('Övningen återställd')};
 function fullscreenActive(){return !!(document.fullscreenElement||document.webkitFullscreenElement||window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone)}
 function syncFullscreen(){const active=fullscreenActive();$('fullTop').textContent=active?'⛶ Avsluta helskärm':'⛶ Helskärm';$('fullTop').classList.toggle('selected',active);$('fullTop').setAttribute('aria-pressed',String(active));$('full').setAttribute('aria-pressed',String(active));$('full').classList.toggle('selected',active);$('mobileFull').textContent=active?'Avsluta helskärm':'⛶ Helskärm';requestAnimationFrame(size)}
 async function toggleFullscreen(){
