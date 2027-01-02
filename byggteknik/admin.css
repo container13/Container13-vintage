@@ -175,3 +175,22 @@
 @media(max-width:340px){.admin-page .wrap{padding-inline:9px}.admin-page .panel{padding:10px}.admin-page .logo{width:135px}.admin-page .upload strong{font-size:.77rem}.admin-page .view-link{font-size:.71rem}}
 
 .admin-page #editor-panel{scroll-margin-top:calc(68px + env(safe-area-inset-top))}
+
+.admin-page .news-settings{border:1px solid var(--line);border-radius:8px;background:#fff;margin-bottom:12px}
+.admin-page .news-settings summary{display:flex;align-items:center;gap:8px;list-style:none;padding:8px 12px;min-height:44px;font-size:.85rem;font-weight:650;cursor:pointer}
+.admin-page .news-settings summary::-webkit-details-marker{display:none}
+.admin-page .news-settings summary::after{content:"";width:8px;height:8px;border-right:2px solid #656660;border-bottom:2px solid #656660;transform:rotate(45deg);margin:0 3px 4px 2px}
+.admin-page .news-settings[open] summary::after{transform:rotate(225deg);margin-top:5px}
+.admin-page .visibility-state{margin-left:auto;background:#efede9;color:#62635e;border-radius:20px;padding:3px 10px;font-size:.76rem}
+.admin-page .visibility-state[data-enabled=true]{background:#e2f1e7;color:#235f37}
+.admin-page .settings-content{padding:0 12px 12px;border-top:1px solid var(--line)}
+.admin-page .setting-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer;min-height:55px}
+.admin-page .setting-row strong{display:block;font-size:.86rem}
+.admin-page .setting-row small{display:block;font-size:.74rem;color:var(--muted);font-weight:400}
+.admin-page .setting-row input{appearance:none;flex:none;width:44px;height:26px;margin:0 0 0 auto;background:#c5c6c1;border:1px solid #b5b6b0;border-radius:20px;position:relative;cursor:pointer}
+.admin-page .setting-row input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003}
+.admin-page .setting-row input:checked{background:#f77a11;border-color:#e66c00}
+.admin-page .setting-row input:checked::after{left:21px}
+.admin-page .setting-row input:disabled{opacity:.55;cursor:default}
+.admin-page .settings-content .btn{min-height:40px;margin-top:10px;font-size:.82rem}
+@media(max-width:850px){.admin-page .news-settings{margin-bottom:8px}.admin-page .news-settings summary{min-height:40px;padding:7px 10px}.admin-page .settings-content{padding:0 10px 10px}}
