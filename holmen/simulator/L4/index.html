@@ -29,14 +29,14 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #009eb4;outline-
 .statusbar .alarm.normal{background:#5a7950}
 .statusbar.alert span:not(.sim){background:linear-gradient(#f04436,#b71a10);border-color:#a92b23;color:white}
 .statusbar.alert .banner{font-weight:bold}
-.overview{height:99px;display:flex;gap:4px;padding:3px 4px 2px;background:#d1d1cd;border-bottom:1px solid #797b76}
+.overview{height:107px;display:flex;gap:4px;padding:3px 4px 2px;background:#d1d1cd;border-bottom:1px solid #797b76}
 .groups{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;flex:1}
 .group{display:grid;grid-template-rows:repeat(4,1fr);gap:2px}
 .sysrow{display:flex;gap:1px}
 .sysrow .sysname{flex:1;text-align:center;min-width:0;font-size:12px;font-weight:700}
 .classic{border:1px solid #858782;border-radius:1px;background:linear-gradient(#fbfbf8,#dcded9 47%,#bbbdb8 52%,#d1d3cf);box-shadow:inset 1px 1px 0 #f7f7f5,inset -1px -1px 0 #a6a8a2;padding:3px 6px;min-width:0}
 .classic:hover{background:linear-gradient(#fff,#e1efed 47%,#b5dad8 52%,#d0e7e4)}
-.classic:active,.classic.selected{box-shadow:inset 1px 1px 3px #42667d;background:linear-gradient(#c0e8fb,#59c8ed 45%,#1593d4 52%,#1687be)}
+.classic:active,.classic.selected{box-shadow:inset 1px 1px 3px #42667d;background:linear-gradient(#c2f7f9,#60e2ec 45%,#24c7d8 52%,#25a9b9)}
 .tabs .classic.selected{color:white;text-shadow:0 1px #44768c}
 .sysrow .selected{color:#172d32}
 .lamp{width:18px;border:1px solid #aeb0ac;background:#dadbd7;text-align:center;display:grid;place-items:center;font-size:9px;font-weight:bold}
@@ -48,19 +48,19 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #009eb4;outline-
 .clock i{position:absolute;width:2px;height:5px;background:#606963;left:32px;top:3px;transform-origin:1px 30px}
 .hand{position:absolute;left:32px;bottom:32px;transform-origin:bottom;background:#2386a1;border-radius:3px;width:3px}
 #hour{height:18px}#minute{height:28px}#second{height:29px;width:1px;background:#b4d7da}
-.tabs{height:32px;display:flex;gap:3px;align-items:center;padding:3px 4px;background:#c9cbc7;border-bottom:1px solid #777c77}
-.tabs button{height:25px;font-weight:bold;padding:2px 9px;white-space:nowrap;font-size:11px}
+.tabs{height:34px;display:flex;gap:3px;align-items:center;padding:3px 4px;background:#c9cbc7;border-bottom:1px solid #777c77}
+.tabs button{height:26px;font-weight:bold;padding:2px 5px;white-space:nowrap;font-size:10px}
 .tabs .spacer{flex:1}
-.tabs .tagfield{width:124px;padding:4px;border:1px solid #91958e;background:#f1f3f0;color:#52574e;font-size:11px}
+.tabs .tagfield{width:86px;padding:4px;border:1px solid #91958e;background:#f1f3f0;color:#52574e;font-size:11px}
 .tabs .iconbtn{width:30px;padding:0;font-size:12px}
-.tabs .fullscreen-btn{height:25px;padding:2px 7px;font-size:11px;min-width:100px}
+.tabs .fullscreen-btn{height:25px;padding:2px 5px;font-size:10px;min-width:80px}
 .tabs .fullscreen-btn.selected{color:#143d42}
 #process{position:relative;flex:1;min-height:0;background:#bcbdb9;overflow:hidden}
-#diagram{display:block;width:100%;height:100%;background:#c0c1be}
+#diagram{display:block;width:100%;height:100%;background:#bcbdb9}
 #diagram text{font-family:Arial,Helvetica,sans-serif;fill:#282b27}
 .pipe{fill:none;stroke:#626762;stroke-width:1.05;stroke-linecap:square;stroke-linejoin:miter;marker-end:url(#arrow)}
 .pipe.plain{marker-end:none}
-.equipment{fill:#c8c9c6;stroke:#747974;stroke-width:1.1}
+.equipment{fill:#c0c1bd;stroke:#747974;stroke-width:1.1}
 .equipment-metal{fill:url(#metal);stroke:#717872;stroke-width:1}
 .groupoutline{fill:none;stroke:#d9dad5;stroke-width:1}
 #diagram .static-label{pointer-events:none}
@@ -104,7 +104,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #009eb4;outline-
 .symbol .alarmflag rect{fill:url(#alarmFlag);stroke:#a44730;stroke-width:.6}
 .symbol .alarmflag text{fill:#fff!important;font-size:8px;font-weight:bold;text-anchor:middle;dominant-baseline:middle}
 .symbol .valvecore{fill:url(#greenMotor);stroke:#6f776e;stroke-width:1}
-.symbol.off .valvecore{fill:url(#greyMotor)}
+.symbol.off .valvecore,.symbol.neutral-disc .valvecore{fill:url(#greyMotor)}
 .symbol .instrument-core{fill:url(#metal);stroke:#737975;stroke-width:.75}
 .symbol .symbol-note{font-size:11px;font-weight:700;text-anchor:middle;dominant-baseline:middle}
 .action-svg{cursor:pointer}
@@ -222,7 +222,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #009eb4;outline-
 <button class="classic" id="helpFooter" title="Hjälp">ⓘ</button>
 <button class="classic" id="full" title="Helskärm" aria-pressed="false">⛶</button>
 </div>
-<div class="info"><span class="led"></span><span class="offline-status">SIM • Fristående</span><span>v0.4.0</span></div>
+<div class="info"><span class="led"></span><span class="offline-status">SIM • Fristående</span><span>v0.5.0</span></div>
 </footer>
 </main></div></div><button id="mobileFull" class="classic" title="Helskärm">⛶ Helskärm</button>
 <script>
@@ -290,6 +290,7 @@ let instrumentSerial=0;
 function meter(x,y,w,name,value,unit,min,max,opts={}){
  const type=opts.type||'meter',id='L4-'+(type==='regulator'?'C':'I')+String(++instrumentSerial).padStart(3,'0'),o={id,type,name,x,y,value,initial:value,unit,min,max,mode:opts.mode||'Auto',initialMode:opts.mode||'Auto',setpoint:opts.setpoint??value,nominal:value,decimals:opts.decimals,valueStyle:opts.valueStyle};
  const g=svg('g',{transform:'translate('+x+' '+y+')'},objects);
+ if(opts.referenceHidden)g.style.display='none';
  const showFlags=opts.showFlags!==false&&(type==='regulator'||opts.flags);
  const top=showFlags?-10:0;
  svg('rect',{x:-2,y:top-2,width:w+4,height:15-top,class:'hit'},g);
@@ -311,88 +312,95 @@ function meter(x,y,w,name,value,unit,min,max,opts={}){
  tagGroup(g,w/2,top-2,id,67);bind(o,g);return o
 }
 function valve(x,y,name,opts={}){
- const id='L4-V'+String(++instrumentSerial).padStart(3,'0');const o={id,type:'valve',name,x,y,run:true,initial:true,mode:'Auto',value:65,setpoint:65,nominal:65,unit:'%',min:0,max:100,initialMode:'Auto',neutral:!!opts.neutral};
- const g=svg('g',{transform:'translate('+x+' '+y+')'},objects);svg('rect',{x:-17,y:-18,width:34,height:36,class:'hit'},g);if(opts.disc){svg('circle',{r:12,class:'valvecore'},g);svg('path',{d:opts.vertical?'M-4 -11 L-1 11 M4 -11 L1 11':'M-11 -3 L11 -1 M-11 3 L11 5',class:'disc-line',fill:'none'},g);if(opts.flag)statusFlag(g,12,false,false)}else{svg('path',{d:'M -10 -6 L 0 0 L -10 6 Z M 10 -6 L 0 0 L 10 6 Z',class:'valvecore',style:opts.neutral?'fill:url(#valveMetal)':''},g);if(!opts.neutral)lineValve(g)}svg('rect',{x:-13,y:-15,width:26,height:28,class:'highlight'},g);tagGroup(g,0,-13,id,67);bind(o,g);return o
+ const id='L4-V'+String(++instrumentSerial).padStart(3,'0');const o={id,type:'valve',name,x,y,run:true,initial:true,mode:'Auto',value:65,setpoint:65,nominal:65,unit:'%',min:0,max:100,initialMode:'Auto',neutral:!!opts.neutral,local:!!opts.local};
+ const g=svg('g',{transform:'translate('+x+' '+y+')'},objects);svg('rect',{x:-17,y:-18,width:34,height:36,class:'hit'},g);if(opts.disc&&opts.neutral)g.classList.add('neutral-disc');if(opts.disc){svg('circle',{r:12,class:'valvecore'},g);svg('path',{d:opts.vertical?'M-4 -11 L-1 11 M4 -11 L1 11':'M-11 -3 L11 -1 M-11 3 L11 5',class:'disc-line',fill:'none'},g);if(opts.flag)statusFlag(g,12,false,false)}else{svg('path',{d:'M -10 -6 L 0 0 L -10 6 Z M 10 -6 L 0 0 L 10 6 Z',class:'valvecore',style:opts.neutral?'fill:url(#valveMetal)':''},g);if(!opts.neutral)lineValve(g)}svg('rect',{x:-13,y:-15,width:26,height:28,class:'highlight'},g);tagGroup(g,0,-13,id,67);bind(o,g);return o
 }
 function lineValve(g){svg('path',{d:'M0 0 V-12 M-6 -12 Q0 -22 6 -12 Z',fill:'#b1b8b0',stroke:'#777d76','stroke-width':.7},g)}
 function updateObject(o){const g=o.g;if(!g)return;
  if(o.type==='motor'){g.classList.toggle('off',!o.run);g.classList.toggle('fault',!!o.fault);const note=g.querySelector('.symbol-note');if(note)note.textContent=o.run?Math.round(o.speed):'0';const letter=g.querySelector('.stateletter'),flag=g.querySelector('.statebox');if(letter)letter.textContent=o.local?'L':o.mode==='Auto'?'A':'M';if(flag){flag.classList.toggle('manualflag',!o.local&&o.mode!=='Auto');flag.classList.toggle('localflag',o.local)}}
- else if(o.type==='valve'){g.classList.toggle('off',o.setpoint===0);const flag=g.querySelector('.statebox'),letter=g.querySelector('.stateletter');if(flag)flag.classList.toggle('manualflag',o.mode!=='Auto');if(letter)letter.textContent=o.mode==='Auto'?'A':'M'}
+ else if(o.type==='valve'){g.classList.toggle('off',o.setpoint===0);const flag=g.querySelector('.statebox'),letter=g.querySelector('.stateletter');if(flag){flag.classList.toggle('manualflag',!o.local&&o.mode!=='Auto');flag.classList.toggle('localflag',o.local)}if(letter)letter.textContent=o.local?'L':o.mode==='Auto'?'A':'M'}
  else {const v=g.querySelector('.meter-value');v.textContent=Number(o.value).toFixed(o.decimals??(o.unit==='%'||o.unit==='°C'?1:2));const style=o.valueStyle||(o.type==='regulator'?(o.mode==='Auto'?'blue':'orange'):'green');v.classList.toggle('regvalue',style==='blue');v.classList.toggle('manualvalue',style==='orange');v.classList.toggle('tealvalue',style==='teal');const flag=g.querySelector('.reg-mode'),label=g.querySelector('.reg-mode-letter');if(flag)flag.setAttribute('fill',o.mode==='Auto'?'url(#autoFlag)':'url(#manualFlag)');if(label)label.textContent=o.mode==='Auto'?'A':'M'}
 }
 function fmt(v,u){return Number(v).toFixed(u==='%'||u==='°C'?1:2)}
 // Standalone training diagram. Approved tag labels transcribed from the supplied image; no real control logic, network addresses, screenshots or operating data are included.
-txt(207,18,'HOMO BOTTEN',{'font-size':16,'font-weight':600,'text-anchor':'middle'});
-groupBox(7,7,445,302,'');
-txt(102,34,'SÅG',{'font-size':9,'text-anchor':'middle'});txt(340,34,'TRUM',{'font-size':9,'text-anchor':'middle'});
-rect(86,39,28,76);rect(325,39,28,76);rect(86,205,28,70);rect(325,205,28,70);
-for(const [x,y] of [[86,39],[325,39],[86,205],[325,205]])line('M '+x+' '+(y+28)+' L '+(x+28)+' '+(y+8)+' M '+x+' '+(y+42)+' L '+(x+28)+' '+(y+64),true);
-belt(43,124,367,'blank',22);belt(43,181,367,'blank',22);
-txt(252,138,'NORRA FLISREMMEN',{'font-size':10,'text-anchor':'middle'});txt(252,195,'SÖDRA FLISREMMEN',{'font-size':10,'text-anchor':'middle'});line('M320 135 H378');line('M320 192 H378');
-line('M100 115 V124');line('M338 115 V124');line('M100 203 V205');line('M338 203 V205');
-line('M410 135 H438 V155 H465');line('M410 192 H438 V155',true);
-line('M114 57 H147 V124',true);line('M353 57 H387 V124',true);
-line('M114 234 H146 V203',true);line('M353 234 H382 V203',true);
-line('M40 95 H65 V135');line('M40 245 H65 V192');
-txt(224,155,'ANDEL SÅGFLIS',{'font-size':10,'text-anchor':'middle','font-weight':700});txt(329,157,'STUPVAKT',{'font-size':9});txt(329,175,'STUPVAKT',{'font-size':9});
-action(196,26,90,'Kurva 567',()=>showTrend(map.get('L4-C001')));
-for(const [x,y] of [[63,48],[295,48],[63,211],[295,211]])svg('rect',{x,y,width:9,height:11,fill:'#e5e6e1',stroke:'#9c9d97','stroke-width':.8});
-svg('path',{d:'M75 199 v-3 a4 4 0 0 1 8 0 v3 M73 199 h12 v8 h-12 z',fill:'none',stroke:'#444a43','stroke-width':1.2});txt(100,284,'SÅG',{'font-size':10,'text-anchor':'middle'});txt(339,284,'TRUM',{'font-size':10,'text-anchor':'middle'});svg('path',{d:'M 69 57 H 84 M69 57 l7 -4 v8 z M 355 260 H 372 M372 260 l-7 -4 v8 z',stroke:'#f9faf7',fill:'#f9faf7','stroke-width':1.2});
+txt(231,18,'HOMO BOTTEN',{'font-size':16,'font-weight':600,'text-anchor':'middle'});
+groupBox(9,2,449,309,'');
+txt(103,25,'SÅG',{'font-size':9,'text-anchor':'middle'});txt(343,25,'TRUM',{'font-size':9,'text-anchor':'middle'});
+rect(87,29,28,86);rect(329,29,28,86);rect(87,197,28,83);rect(329,197,28,83);
+for(const [x,y] of [[87,29],[329,29],[87,197],[329,197]])line('M '+x+' '+(y+28)+' L '+(x+28)+' '+(y+8)+' M '+x+' '+(y+42)+' L '+(x+28)+' '+(y+64),true);
+belt(41,115,374,'blank',22);belt(41,174,374,'blank',22);
+txt(225,129,'NORRA FLISREMMEN',{'font-size':10,'text-anchor':'middle'});txt(225,188,'SÖDRA FLISREMMEN',{'font-size':10,'text-anchor':'middle'});line('M314 126 H359');line('M314 185 H359');
+line('M103 196 V197');line('M343 196 V197');
+line('M413 126 H426 V155 H440');line('M413 185 H426 V155',true);
 
-motor(30,26,'Inmatningsdrift A',{showSpeed:false});motor(101,52,'Såg – övre drivning',{speed:46,direction:'left',showSpeed:false});motor(101,89,'Såg – matarskruv',{speed:52,mode:'Manuell'});motor(101,218,'Såg – nedre matarskruv',{speed:41,mode:'Manuell'});motor(397,135,'Norra flisremmen',{speed:37,mode:'Manuell',showSpeed:false});motor(397,192,'Södra flisremmen',{speed:59,mode:'Manuell',showSpeed:false});motor(48,135,'Hjälpdrift 1',{run:false,showSpeed:false});motor(48,192,'Hjälpdrift 2',{run:false,showSpeed:false});motor(339,52,'Trummotor',{run:false,speed:42,local:true});motor(339,89,'Trum – övre matarskruv',{speed:60,mode:'Manuell'});motor(339,218,'Trum – nedre matarskruv',{speed:44,mode:'Manuell'});motor(438,28,'Avluftningsmotor',{showSpeed:false});motor(438,286,'Transportdrift D',{showSpeed:false});motor(101,259,'Såg – utmatningsmotor',{speed:35,direction:'left',showSpeed:false});
-meter(127,45,77,'Börvärde matning A',48.0,'%',0,100,{type:'regulator'});meter(127,70,91,'Hastighet A',28.0,'rpm',0,60);meter(127,97,91,'Belastning A',35.0,'%',0,100,{type:'regulator',external:true,valueStyle:'orange'});meter(225,166,69,'Belastning B',44.3,'%',0,100,{type:'regulator',valueStyle:'teal'});meter(360,45,77,'Flöde B',43,'%',0,100,{type:'regulator'});meter(360,70,77,'Hastighet B',24.0,'rpm',0,60);meter(222,272,74,'Utgående flöde',21,'t/h',0,65);valve(278,108,'Rund fördelningsindikering',{disc:true,flag:true});
-txt(571,30,'VENTILATION',{'font-size':10});line('M555 27 H438');line('M466 155 H485 V77 H570',true);
-belt(485,77,215,'cross');motor(690,85,'Bandtransportör 1',{speed:47,mode:'Manuell'});
-belt(682,116,124,'cross');motor(795,125,'Bandtransportör 2',{speed:55,mode:'Manuell'});line('M690 95 V125 H682',true);line('M795 136 V151');line('M700 134 V151');meter(725,98,67,'Drifttemperatur',34,'°C',0,80);
-// Generic visual routing for the training display: larger symbols, centered arrows, distinct belt patterns.
-belt(567,151,251,'screen',22);motor(805,162,'Avskiljare A',{speed:62,large:true});meter(575,134,91,'Temperatur in',36.2,'°C',0,80);meter(575,178,91,'Temperatur ut',38.1,'°C',0,80);
-line('M685 173 V207');belt(568,207,250,'blank',22);motor(805,218,'Transportenhet 3',{speed:52,large:true});line('M820 218 H882 V246 H685 V260');valve(879,218,'Fördelningsspjäll B',{neutral:true});
-belt(568,260,250,'slope',22);motor(805,271,'Transportenhet 4',{speed:54,mode:'Manuell',large:true});line('M820 271 H881',true);valve(879,271,'Fördelningsspjäll C',{neutral:true});line('M685 282 V313');
-belt(568,313,250,'cross',22);motor(805,324,'Bandtransportör 5',{speed:58,large:true});line('M882 280 V300 H747 V313');
-belt(568,365,250,'blank',22);motor(805,376,'Bandtransportör 6',{speed:45,showSpeed:false,showFlag:false,large:true});line('M685 335 V365');meter(620,369,88,'Motorbelastning',42.3,'% A',0,100,{decimals:2});
-belt(835,344,119,'cross',22);motor(944,355,'Sidotransport 1',{speed:48});txt(944,383,'LINJE 3',{'text-anchor':'middle','font-size':10});line('M835 355 H806 V365');
-line('M567 162 H540 V492');line('M568 271 H555 V492');
-belt(964,58,130,'blank',23);line('M1009 69 H977');line('M1051 69 H1082');
-svg('path',{d:'M1005 69 H990 M990 69 l7 -3.8 v7.6 Z',fill:'#f8faf2',stroke:'#f8faf2','stroke-width':1.2});
-motor(1029,69,'Fördelare A',{speed:51,direction:'right',showSpeed:false,large:true});belt(938,94,83,'blank',22);
-motor(979,105,'Fördelare B',{speed:44,large:true});line('M978 81 V94');
-line('M818 162 H1109 V36 H1029 V54');line('M1057 81 V99');
-svg('path',{d:'M1045 101 L1057 108 L1069 101 M1057 108 V118',fill:'none',stroke:'#747974','stroke-width':1});
-txt(1035,116,'UT',{'font-size':10});meter(824,64,70,'Fördröjning',0,'s',0,30);txt(898,74,'STUPVAKT',{'font-size':10});
-groupBox(7,314,397,175,'ÖVRIGA DRIFTER');const extra=['Skräptransportör kortaremmen','Skräptransportör långaremmen','Smörjsystem avskiljning','Magnet före avskiljning','Metalldetektor','Stenfälla'];extra.forEach((s,i)=>{txt(17,344+i*24,s.toUpperCase(),{'font-size':10});if(i<4)motor(369,338+i*24,s,{run:i===3,fault:i===1,showSpeed:false,kind:i===1||i===2?'selector':'motor',mode:i===1||i===2?'Manuell':'Auto',local:i===0||i===3})});
-groupBox(7,496,397,100,'MÄTVÄRDEN');
-txt(17,527,'FLISFUKT',{'font-size':10});meter(127,516,76,'Materialfukt',32,'%',0,100);txt(17,550,'FÖRORENINGAR',{'font-size':10});meter(127,539,76,'Fördelning',2.2,'%',0,100);txt(17,573,'MASSFLÖDE',{'font-size':10});meter(127,562,76,'Massflöde',15.8,'t/h',0,60);txt(225,527,'UTGÅENDE FLÖDE',{'font-size':10});meter(248,539,76,'Utgående flöde',14.3,'t/h',0,60);
-belt(511,492,472,'blank',22);line('M740 503 H947');motor(640,474,'Transportsystem A',{showSpeed:false,large:true});motor(970,501,'Långa remmen',{speed:67,mode:'Manuell'});txt(604,506,'LÅNGA REMMEN',{'font-size':11});line('M983 501 V536 H1085');
-belt(959,535,153,'blank');txt(1013,548,'KORTA REMMEN',{'font-size':9,'text-anchor':'middle'});txt(929,523,'STUPVAKT',{'font-size':9});motor(1100,544,'Korta remmen',{speed:62});line('M1112 544 H1160 V449 H1247');
-belt(1185,440,120,'cross');motor(1294,449,'Utmatningsmotor',{speed:45});line('M1294 460 V480 H1300');txt(1247,481,'');txt(1222,486,'BASNINGS',{'font-size':11,'text-anchor':'end'});txt(1222,499,'FICKA',{'font-size':10,'text-anchor':'end'});
-svg('path',{d:'M1237 483 L1264 459 H1330 L1357 483 V585 H1237 Z',class:'equipment-metal'});line('M1237 483 H1357',true);const levelLine=line('M1237 514 Q1280 518 1302 515 T1357 517',true);levelLine.style.stroke='#333';
-rect(1347,487,9,94);svg('line',{x1:1347,y1:498,x2:1347,y2:511,stroke:'#b54f2d','stroke-width':1.3});svg('line',{x1:1347,y1:530,x2:1347,y2:542,stroke:'#d6c03a','stroke-width':1.1});const levelBar=rect(1348,539,7,41);levelBar.setAttribute('style','fill:#59ac47;stroke:none');line('M1357 520 H1374',true);const tank=meter(1365,512,69,'Buffertnivå',55,'%',0,100,{flags:true});meter(1262,587,76,'Produktion',18.4,'t/h',0,70,{flags:true,decimals:1});txt(1255,601,'PRODUKTION',{'font-size':9,'text-anchor':'end'});meter(1360,418,65,'Bufferttemperatur',24.2,'°C',0,80);valve(1315,416,'Spjäll buffert',{disc:true,vertical:true});line('M1315 428 V459',true);txt(1428,455,'SIDOFLÖDE',{'font-size':8,'text-anchor':'end'});line('M1422 459 H1335',true)
-action(536,537,105,'Startvarning|Homostack',()=>toast('Simulerad startvarning A'));action(536,570,105,'Startvarning|Sållhus',()=>toast('Simulerad startvarning B'));
-action(654,537,145,'GS HOMO TILL SÅLL',()=>groupStart(1,8),true);action(654,570,145,'GS SÅLL TILL KOK4',()=>groupStart(9,18),true);
-meter(77,133,98,'Transport A - flöde',17.2,'t/h',0,60,{flags:true,external:true,decimals:1});
-meter(77,190,98,'Transport B - flöde',18.7,'t/h',0,60,{flags:true,external:true,decimals:1});
-meter(129,209,90,'Matning A - belastning',24.3,'%',0,100,{type:'regulator',showFlags:false,valueStyle:'green',decimals:2});
-meter(129,222,90,'Matning A - hastighet',23.2,'rpm',0,60,{decimals:2});
-meter(360,209,77,'Matning B - belastning',52.1,'%',0,100,{type:'regulator',showFlags:false,valueStyle:'green',decimals:2});
-meter(360,222,77,'Matning B - hastighet',31.6,'rpm',0,60,{decimals:2});
-meter(150,166,68,'Transport A - fördelning',34.7,'%',0,100,{type:'regulator'});
-meter(360,244,77,'Inmatning B - flöde',18.4,'t/h',0,70);
-motor(28,289,'Såg – hjälpmotor',{showSpeed:false});
-motor(339,259,'Trum – utmatningsmotor',{direction:'right',showSpeed:false});
-belt(430,151,104,'blank');motor(520,161,'Samlingsrem',{mode:'Manuell',showSpeed:false});
-motor(520,198,'Trumflis – hjälpmotor',{run:false,showSpeed:false});
-motor(36,89,'Såg – rund indikering A',{kind:'disc',showSpeed:false});
-motor(210,252,'Såg – rund indikering B',{kind:'disc',showSpeed:false});
-motor(278,250,'Trum – rund indikering B',{kind:'disc',showSpeed:false});
-motor(555,27,'Ventilation – rund indikering',{kind:'disc',showSpeed:false,run:false});
-motor(369,434,'Metalldetektor',{kind:'indicator',glyph:'M',showSpeed:false});
-motor(369,458,'Stenfälla',{kind:'indicator',glyph:'S',showSpeed:false});
-txt(501,221,'TRUMFLIS',{'font-size':10,'text-anchor':'middle','font-weight':700});txt(501,233,'BERÄKNAD',{'font-size':10,'text-anchor':'middle','font-weight':700});
-meter(432,153,70,'Samlingsrem – flöde',29.5,'t/h',0,100,{flags:true,external:true});
-meter(469,239,67,'Beräknat flöde',31.1,'t/h',0,100);
-txt(574,405,'UT',{'font-size':9});line('M585 387 V395');svg('path',{d:'M579 398 L585 402 L591 398 M585 402 V410',fill:'none',stroke:'#757a73','stroke-width':.8});
-meter(235,75,77,'Fördelning – börvärde',48,'%',0,100,{type:'regulator',external:true,valueStyle:'orange',decimals:0});
-meter(360,97,77,'Trum – fördelning',37.2,'%',0,100,{type:'regulator'});
+txt(225,145,'ANDEL SÅGFLIS',{'font-size':10,'text-anchor':'middle','font-weight':700});txt(303,145,'STUPVAKT',{'font-size':9});txt(303,168,'STUPVAKT',{'font-size':9});
+action(196,26,90,'Kurva 567',()=>showTrend(map.get('L4-C001')));
+for(const [x,y] of [[50,39],[290,27],[52,207],[290,207]])svg('rect',{x,y,width:9,height:11,fill:'#e5e6e1',stroke:'#9c9d97','stroke-width':.8});
+svg('path',{d:'M70 196 v-3 a3 3 0 0 1 6 0 v3 M68 196 h10 v7 h-10 z',fill:'none',stroke:'#444a43','stroke-width':1.2});txt(103,293,'SÅG',{'font-size':10,'text-anchor':'middle'});txt(343,293,'TRUM',{'font-size':10,'text-anchor':'middle'});svg('path',{d:'M 69 43 H 86 M69 43 l7 -4 v8 z M69 267 H86 M69 267 l7 -4 v8 z M357 267 H374 M374 267 l-7 -4 v8 z',stroke:'#f9faf7',fill:'#f9faf7','stroke-width':1.2});
+
+motor(36,20,'Inmatningsdrift A',{showSpeed:false});motor(103,43,'Såg – övre drivning',{speed:46,direction:'left',showSpeed:false});motor(103,81,'Såg – matarskruv',{speed:52,mode:'Manuell'});motor(103,222,'Såg – nedre matarskruv',{speed:41,mode:'Manuell'});motor(402,126,'Norra flisremmen',{speed:37,mode:'Manuell',showSpeed:false});motor(402,185,'Södra flisremmen',{speed:59,mode:'Manuell',showSpeed:false});motor(54,126,'Hjälpdrift 1',{run:false,showSpeed:false});motor(54,185,'Hjälpdrift 2',{run:false,showSpeed:false});motor(343,43,'Trummotor',{run:false,speed:42,local:true});motor(343,88,'Trum – övre matarskruv',{speed:60,mode:'Manuell'});motor(343,223,'Trum – nedre matarskruv',{speed:44,mode:'Manuell'});motor(438,20,'Avluftningsmotor',{showSpeed:false});motor(438,298,'Transportdrift D',{showSpeed:false});motor(103,267,'Såg – utmatningsmotor',{speed:35,direction:'left',showSpeed:false});
+meter(128,57,55,'Börvärde matning A',48.0,'%',0,100,{type:'regulator'});meter(128,78,67,'Hastighet A',28.0,'rpm',0,60);meter(128,102,76,'Belastning A',35.0,'%',0,100,{type:'regulator',external:true,valueStyle:'orange'});meter(239,162,55,'Belastning B',44.3,'%',0,100,{type:'regulator',valueStyle:'teal'});meter(368,57,55,'Flöde B',43,'%',0,100,{type:'regulator'});meter(368,78,65,'Hastighet B',24.0,'rpm',0,60);meter(222,272,74,'Utgående flöde',21,'t/h',0,65,{referenceHidden:true});valve(283,97,'Rund fördelningsindikering',{disc:true,flag:true});
+txt(547,24,'VENTILATION HOMO',{'font-size':10});line('M523 19 H458');line('M521 143 H515 V46 H538 V62');
+belt(525,61,153,'cross',20);motor(662,71,'Bandtransportör 1',{speed:47,mode:'Manuell'});
+belt(638,81,124,'cross',20);motor(746,91,'Bandtransportör 2',{speed:55,mode:'Manuell'});line('M761 101 V128');line('M713 101 V128');meter(725,98,67,'Drifttemperatur',34,'°C',0,80,{referenceHidden:true});
+// Schematic routing only. The training model is not connected to any industrial system.
+belt(638,128,169,'screen',22);motor(791,138,'Avskiljare A',{speed:62});meter(639,114,67,'Temperatur in',36.2,'°C',0,80);meter(639,153,67,'Temperatur ut',38.1,'°C',0,80);
+line('M716 150 V190');belt(638,190,169,'blank',21);motor(791,200,'Transportenhet 3',{speed:52});line('M805 200 H862 V221 H716 V250');valve(862,200,'Fördelningsspjäll B',{neutral:true});
+belt(638,250,169,'slope',21);motor(791,260,'Transportenhet 4',{speed:54,mode:'Manuell'});line('M805 260 H862',true);valve(862,245,'Fördelningsspjäll C',{neutral:true});line('M716 271 V310');
+belt(638,310,169,'cross',21);motor(791,320,'Bandtransportör 5',{speed:58});line('M862 255 V288 H762 V310');
+belt(638,371,169,'blank',21);motor(794,382,'Bandtransportör 6',{speed:45,showSpeed:false,showFlag:false});line('M716 331 V371');meter(675,375,65,'Motorbelastning',42.3,'% A',0,100,{decimals:2});
+belt(818,348,99,'cross',21);motor(907,359,'Sidotransport 1',{speed:48});txt(889,396,'LINJE 3',{'text-anchor':'middle','font-size':10});line('M818 359 H786 V371');
+line('M638 141 H581 V492');line('M638 262 H604 V492');
+belt(874,46,113,'blank',21);line('M916 56 H885');line('M946 56 H975');
+svg('path',{d:'M912 56 H900 M900 56 l7 -3.8 v7.6 Z',fill:'#f8faf2',stroke:'#f8faf2','stroke-width':1.2});
+motor(930,55,'Fördelare A',{speed:51,direction:'right',showSpeed:false});belt(851,76,69,'blank',21);
+motor(886,86,'Fördelare B',{speed:44});line('M887 67 V76');
+line('M805 137 H1009 V24 H930 V43');line('M975 67 V79');
+svg('path',{d:'M964 80 L975 86 L986 80 M975 86 V96',fill:'none',stroke:'#747974','stroke-width':1});
+txt(952,96,'UT',{'font-size':10});meter(731,50,65,'Fördröjning',0,'s',0,30,{decimals:2});txt(802,60,'STUPVAKT',{'font-size':10});
+groupBox(18,315,349,202,'');txt(42,333,'ÖVRIGA DRIFTER',{'font-size':13,'font-weight':500});
+const extra=['Skräptransportör kortaremmen','Skräptransportör långaremmen','Smörjsystem flissåll','Magnet före såll','Metalldetektor långrem','Stenfälla stickhugg'];const ey=[346,384,421,459,488,508];
+extra.forEach((s,i)=>{txt(42,ey[i]+3,s.toUpperCase(),{'font-size':9.2});if(i<4)motor(337,ey[i],s,{run:i===3,fault:i===1,showSpeed:false,kind:i===1||i===2?'selector':'motor',mode:i===1||i===2?'Manuell':'Auto',local:i===0||i===3})});
+groupBox(18,519,402,79,'');
+txt(29,542,'FLISFUKT',{'font-size':9,'font-weight':700});meter(108,532,67,'Materialfukt',32,'%',0,100);
+txt(29,565,'FÖRORENINGAR',{'font-size':9,'font-weight':700});meter(108,555,67,'Fördelning',2.2,'%',0,100,{decimals:2});
+txt(29,587,'MASSFLÖDE',{'font-size':9,'font-weight':700});meter(108,577,67,'Massflöde',15.8,'t/h',0,60);
+txt(282,548,'PROD ENL. MANTEX',{'font-size':9,'font-weight':700});meter(286,555,65,'Utgående flöde',14.3,'t/h',0,60);
+belt(559,492,462,'blank',21);line('M772 501 H943');motor(685,478,'Transportsystem A',{showSpeed:false});motor(1007,502,'Långa remmen',{speed:67,mode:'Manuell'});txt(625,505,'LÅNGA REMMEN',{'font-size':10});line('M1007 515 V538');
+belt(986,538,155,'blank',21);txt(1036,551,'KORTA REMMEN',{'font-size':9,'text-anchor':'middle'});txt(934,525,'STUPVAKT',{'font-size':9});motor(1126,548,'Korta remmen',{speed:62});line('M1141 545 H1154 V386 H1178 V401');
+belt(1165,401,146,'cross',21);motor(1296,411,'Utmatningsmotor',{speed:45});line('M1296 424 V446');
+txt(1255,479,'BASNINGS',{'font-size':10,'text-anchor':'end'});txt(1255,490,'FICKA',{'font-size':10,'text-anchor':'end'});
+svg('path',{d:'M1258 469 L1282 446 H1337 L1360 469 V578 H1258 Z',class:'equipment'});line('M1258 469 H1360',true);
+const levelLine=line('M1258 514 Q1285 518 1310 515 T1360 517',true);levelLine.style.stroke='#565952';
+rect(1352,479,7,98);svg('line',{x1:1352,y1:482,x2:1352,y2:492,stroke:'#b54f2d','stroke-width':1.3});svg('line',{x1:1352,y1:508,x2:1352,y2:519,stroke:'#d6c03a','stroke-width':1.1});const levelBar=rect(1353,534,6,43);levelBar.setAttribute('style','fill:#59ac47;stroke:none');
+line('M1360 519 H1374',true);const tank=meter(1364,512,70,'Buffertnivå',55,'%',0,100,{flags:true});meter(1271,590,65,'Produktion',18.4,'t/h',0,70,{flags:true,decimals:1});txt(1235,602,'PRODUKTION',{'font-size':9,'text-anchor':'end'});
+meter(1344,370,66,'Bufferttemperatur',24.2,'°C',0,80);valve(1322,353,'Spjäll buffert',{disc:true,vertical:true,flag:true,neutral:true,local:true});line('M1322 365 V446',true);txt(1411,413,'KVIST',{'font-size':8,'text-anchor':'end'});line('M1377 410 H1333 V446');
+action(577,534,78,'Startvarning|Homostack',()=>toast('Simulerad startvarning A'));action(577,572,78,'Startvarning|Sållhus',()=>toast('Simulerad startvarning B'));
+action(705,534,120,'GS HOMO TILL SÅLL',()=>groupStart(1,8),true);action(705,572,120,'GS SÅLL TILL KOK4',()=>groupStart(9,18),true);
+meter(85,125,75,'Transport A - flöde',17.2,'t/h',0,60,{flags:true,external:true,decimals:1});
+meter(85,184,75,'Transport B - flöde',18.7,'t/h',0,60,{flags:true,external:true,decimals:1});
+meter(128,204,66,'Matning A - belastning',24.3,'%',0,100,{type:'regulator',showFlags:false,valueStyle:'green',decimals:2});
+meter(128,217,66,'Matning A - hastighet',23.2,'rpm',0,60,{decimals:2});
+meter(368,204,66,'Matning B - belastning',52.1,'%',0,100,{type:'regulator',showFlags:false,valueStyle:'green',decimals:2});
+meter(368,217,66,'Matning B - hastighet',31.6,'rpm',0,60,{decimals:2});
+meter(166,162,55,'Transport A - fördelning',34.7,'%',0,100,{type:'regulator'});
+meter(360,244,77,'Inmatning B - flöde',18.4,'t/h',0,70,{referenceHidden:true});
+motor(36,298,'Såg – hjälpmotor',{showSpeed:false});
+motor(343,267,'Trum – utmatningsmotor',{direction:'right',showSpeed:false});
+belt(415,145,123,'blank',21);motor(521,155,'Samlingsrem',{mode:'Manuell',showSpeed:false});
+motor(521,192,'Trumflis – hjälpmotor',{run:false,showSpeed:false});
+motor(41,79,'Såg – rund indikering A',{kind:'disc',showSpeed:false});
+motor(170,249,'Såg – rund indikering B',{kind:'disc',showSpeed:false});
+motor(282,249,'Trum – rund indikering B',{kind:'disc',showSpeed:false});
+motor(535,19,'Ventilation – rund indikering',{kind:'disc',showSpeed:false,run:false});
+motor(333,488,'Metalldetektor långrem',{kind:'indicator',glyph:'M',showSpeed:false});
+motor(333,508,'Stenfälla stickhugg',{kind:'indicator',glyph:'S',showSpeed:false});
+txt(521,219,'TRUMFLIS',{'font-size':10,'text-anchor':'middle','font-weight':700});txt(521,230,'BERÄKNAD',{'font-size':10,'text-anchor':'middle','font-weight':700});
+meter(419,151,76,'Samlingsrem – flöde',29.5,'t/h',0,100,{flags:true,external:true});
+meter(491,234,64,'Beräknat flöde',31.1,'t/h',0,100);
+txt(628,416,'UT',{'font-size':9});line('M650 392 V400');svg('path',{d:'M644 402 L650 406 L656 402 M650 406 V418',fill:'none',stroke:'#757a73','stroke-width':.8});
+meter(238,69,76,'Fördelning – börvärde',48,'%',0,100,{type:'regulator',external:true,valueStyle:'orange',decimals:0});
+meter(368,101,55,'Trum – fördelning',37.2,'%',0,100,{type:'regulator'});
 // A separate layer for faceplates ensures hovering never changes diagram geometry.
 function toast(s){$('toast').textContent=s;$('toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('visible'),2200)}
 function groupStart(a,b){let motors=[...map.values()].filter(o=>o.type==='motor');motors.slice(a-1,b).forEach(o=>{if(!o.fault){o.run=true;updateObject(o);refreshFaces(o)}});toast('Simulerad gruppstart')}
@@ -445,7 +453,7 @@ function renderFace(f){const o=f.o,b=f.el.querySelector('.facebody');
 function updateLive(f){const o=f.o;f.el.querySelectorAll('[data-live]').forEach(el=>{switch(el.dataset.live){case'amp':el.textContent=(o.run?o.amp:0).toFixed(1)+' A';break;case'amps':el.textContent=(o.run?o.amp:0).toFixed(1)+' A / '+Math.round(o.run?o.speed:0)+' %';break;case'value':el.textContent=fmt(o.value,o.unit)+' '+o.unit;break;case'bar':el.style.height=Math.max(0,Math.min(100,(o.value-o.min)/(o.max-o.min)*100))+'%';break}})}
 function refreshFaces(o){for(const f of faces.values())if(f.o===o)renderFace(f)}
 function act(f,key){const o=f.o;switch(key){case'auto':mode(o,'Auto');break;case'manual':mode(o,'Manuell');break;case'toggleMode':mode(o,o.mode==='Auto'?'Manuell':'Auto');break;case'start':command(o,true);break;case'stop':command(o,false);break;case'toggleRun':command(o,!o.run);break;case'mini':openFace(o,f.kind==='small'?'large':'small');break;case'overview':select(o);break;case'trend':showTrend(o);break;case'fault':if(o.type!=='motor'){toast('Motorfel är endast tillgängligt för motorer');return}o.fault=true;o.run=false;updateObject(o);refreshFaces(o);updateAlarm();break;case'ack':o.fault=false;updateObject(o);refreshFaces(o);updateAlarm();break;case'apply':{const input=f.el.querySelector('[data-setpoint]');if(!input||input.value.trim()===''||!Number.isFinite(Number(input.value))){toast('Ange ett giltigt värde');return}const v=Math.min(Number(input.max),Math.max(Number(input.min),Number(input.value)));o.setpoint=v;o.mode='Manuell';if(o.type==='meter')o.value=v;updateObject(o);refreshFaces(o);break}}}
-function updateAlarm(){const faults=[...map.values()].filter(o=>o.fault);$('alarmStatus').textContent=faults.length?faults.length+' simulerade larm':'Inga aktiva larm';$('alarmStatus').classList.toggle('normal',faults.length===0);document.querySelector('.statusbar').classList.toggle('alert',faults.length>0)}
+function updateAlarm(){const faults=[...map.values()].filter(o=>o.fault);$('alarmStatus').textContent=faults.length?faults.length+(faults.length===1?' simulerat larm':' simulerade larm'):'Inga aktiva larm';$('alarmStatus').classList.toggle('normal',faults.length===0);document.querySelector('.statusbar').classList.toggle('alert',faults.length>0)}
 function modal(title,html){$('modalTitle').textContent=title;$('modalContent').innerHTML=html;$('modal').hidden=false}
 $('modalClose').onclick=()=>$('modal').hidden=true;
 function showAlarm(){const faults=[...map.values()].filter(o=>o.fault);modal('Larmlista • simulering',faults.length?faults.map(o=>'<p><b>'+h(tagOf(o))+'</b> '+h(o.name)+' — Simulerat motorfel</p>').join(''):'<p>Inga aktiva larm.</p>')}
@@ -492,9 +500,9 @@ function jumpObject(step){const a=[...map.values()];let i=selected?a.indexOf(sel
 $('prevObject').onclick=()=>jumpObject(-1);$('nextObject').onclick=()=>jumpObject(1);$('firstObject').onclick=()=>jumpObject('first');$('lastObject').onclick=()=>jumpObject('last');
 $('showLarge').onclick=()=>selected?openFace(selected,'large'):toast('Välj först ett objekt');$('showSmall').onclick=()=>selected?openFace(selected,'small'):toast('Välj först ett objekt');
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('modal').hidden)$('modal').hidden=true;else{const top=[...faces.values()].sort((a,b)=>parseInt(b.el.style.zIndex)-parseInt(a.el.style.zIndex))[0];if(top)closeFace(top.key)}}});
-const groupNames=[['Process 1','Process 2','L4',''],['Material','Delområde A','Delområde B',''],['Ventilation','Vatten','Energi',''],['Transport','Service','Buffert',''],['System','Övning','','']];
-groupNames.forEach((names,i)=>{const group=document.createElement('div');group.className='group';names.forEach((name,j)=>{const row=document.createElement('div');row.className='sysrow';const isL4=name==='L4';row.innerHTML='<button class="classic sysname '+(isL4?'selected':'')+'">'+h(name)+'</button><span class="lamp">A</span><span class="lamp '+(isL4?'yellow':'')+'">V</span><span class="lamp '+(isL4?'black':'')+'">S</span><span class="lamp"></span><button class="classic arrow" aria-label="Välj område">⇩</button>';row.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(name==='L4')toast('L4 – Materialhantering');else if(name)toast('Endast L4 finns i denna version')});group.append(row)});$('groups').append(group)});
-['Översikt','Material','Inmatning','Transport','Avskiljning','Buffert','Ventilation','Processöversikt','Övriga drifter','Motorlistor'].forEach((name,i)=>{const b=document.createElement('button');b.className='classic'+(name==='Material'?' selected':'');b.textContent=name;b.onclick=()=>name==='Material'||name==='Översikt'?toast('L4 – Materialhantering'):name==='Motorlistor'?modal('Motorlista','<div style="max-height:300px;overflow:auto">'+[...map.values()].filter(o=>o.type==='motor').map(o=>'<p style="margin:3px 0"><b>'+h(tagOf(o))+'</b> '+h(o.name)+' · '+(o.run?'Till':'Från')+'</p>').join('')+'</div>'):toast('Fliken är inte byggd ännu');$('tabs').append(b)});
+const groupNames=[['Kem','Kokeri 3','Kokeri 4',''],['Externrening','Sileri 3','Sileri 4',''],['Ventilation','Blekeri 3','O2',''],['TM4','Fjärrvärme','Blekeri 4',''],['System','Ved','','']];
+groupNames.forEach((names,i)=>{const group=document.createElement('div');group.className='group';names.forEach((name,j)=>{const row=document.createElement('div');row.className='sysrow';const isL4=name==='Kokeri 4';row.innerHTML='<button class="classic sysname '+(isL4?'selected':'')+'">'+h(name)+'</button><span class="lamp">A</span><span class="lamp '+(isL4?'yellow':'')+'">V</span><span class="lamp '+(isL4?'black':'')+'">S</span><span class="lamp"></span><button class="classic arrow" aria-label="Välj område">⇩</button>';row.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(name==='Kokeri 4')toast('L4 – Vedgård');else if(name)toast('Endast L4 finns i denna version')});group.append(row)});$('groups').append(group)});
+['Vedgård','Inmatning','Överföring','Blåsning','Tvätt','Terpentin','Ångomformare','Svaggassystem','Processöversikt','Övrigt kokeri','H2S','Överordnad','Omst.','Nödduschar','Motorlistor'].forEach((name,i)=>{const b=document.createElement('button');b.className='classic'+(name==='Vedgård'?' selected':'');b.textContent=name;b.onclick=()=>name==='Vedgård'?toast('L4 – Vedgård'):name==='Motorlistor'?modal('Motorlista','<div style="max-height:300px;overflow:auto">'+[...map.values()].filter(o=>o.type==='motor').map(o=>'<p style="margin:3px 0"><b>'+h(tagOf(o))+'</b> '+h(o.name)+' · '+(o.run?'Till':'Från')+'</p>').join('')+'</div>'):toast('Fliken är inte byggd ännu');$('tabs').append(b)});
 for(let i=0;i<12;i++){const t=document.createElement('i');t.style.transform='rotate('+i*30+'deg)';document.querySelector('.clock').append(t)}
 function clock(){let d=new Date();$('date').textContent=d.toLocaleDateString('sv-SE');$('time').textContent=d.toLocaleTimeString('sv-SE');$('hour').style.transform='rotate('+((d.getHours()%12)*30+d.getMinutes()/2)+'deg)';$('minute').style.transform='rotate('+(d.getMinutes()*6+d.getSeconds()/10)+'deg)';$('second').style.transform='rotate('+(d.getSeconds()*6)+'deg)'}
 function size(){
@@ -520,7 +528,7 @@ function size(){
 }
 window.addEventListener('resize',size);window.visualViewport?.addEventListener('resize',size);size();syncFullscreen();clock();updateAlarm();
 let n=0;setInterval(()=>{clock();if(!running)return;n++;for(const o of map.values()){if(o.type==='motor'){o.speed+=(o.run?o.setpoint-o.speed:-o.speed)*.18;o.amp=o.run?Math.max(0,15+o.speed*.95+Math.sin(n*.27+o.x)*2.1):0}else if(o.type==='valve'){o.value+=(o.setpoint-o.value)*.22}else if(o===tank){let incoming=[...map.values()].filter(m=>m.type==='motor'&&m.run).length;let target=40+incoming*.55;o.value+=((o.mode==='Manuell'?o.setpoint:target)-o.value)*.025}else if(o.mode==='Auto'){o.value=Math.max(o.min,Math.min(o.max,o.nominal+Math.sin(n*.13+o.x)*Math.max(.03,(o.max-o.min)*.008)))}else{o.value+=(o.setpoint-o.value)*.12}updateObject(o)}
-levelBar.setAttribute('height',Math.max(0,94*tank.value/100));const levelY=581-Math.max(0,94*tank.value/100);levelBar.setAttribute('y',levelY);levelLine.setAttribute('d','M1237 '+levelY+' Q1260 '+(levelY-2)+' 1280 '+levelY+' T1325 '+levelY+' T1347 '+levelY);let sample={};for(const o of map.values())sample[o.id]=o.type==='motor'?(o.run?o.speed:0):o.value;history.push(sample);if(history.length>60)history.shift();for(const f of faces.values())updateLive(f);},500);
+levelBar.setAttribute('height',Math.max(0,94*tank.value/100));const levelY=577-Math.max(0,94*tank.value/100);levelBar.setAttribute('y',levelY);levelLine.setAttribute('d','M1258 '+levelY+' Q1280 '+(levelY-2)+' 1303 '+levelY+' T1330 '+levelY+' T1352 '+levelY);let sample={};for(const o of map.values())sample[o.id]=o.type==='motor'?(o.run?o.speed:0):o.value;history.push(sample);if(history.length>60)history.shift();for(const f of faces.values())updateLive(f);},500);
 </script>
 </body>
 </html>
