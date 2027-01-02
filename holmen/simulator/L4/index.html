@@ -161,7 +161,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #009eb4;outline-
 <button class="classic wide" id="alarmFooter" title="Larmlista">LARM</button>
 <button class="classic" id="closeFaces" title="Stäng alla faceplates">▣</button>
 <button class="classic" id="full" title="Helskärm">⛶</button>
-<div class="info"><span class="led"></span><span>Fristående övningsmiljö</span><span>Ingen anslutning till anläggning</span><span>v0.1.0</span></div>
+<div class="info"><span class="led"></span><span>Fristående övningsmiljö</span><span>Ingen anslutning till anläggning</span><span>v0.1.1</span></div>
 </footer>
 </main></div>
 <script>
@@ -315,7 +315,7 @@ for(let i=0;i<12;i++){const t=document.createElement('i');t.style.transform='rot
 function clock(){let d=new Date();$('date').textContent=d.toLocaleDateString('sv-SE');$('time').textContent=d.toLocaleTimeString('sv-SE');$('hour').style.transform='rotate('+((d.getHours()%12)*30+d.getMinutes()/2)+'deg)';$('minute').style.transform='rotate('+(d.getMinutes()*6+d.getSeconds()/10)+'deg)';$('second').style.transform='rotate('+(d.getSeconds()*6)+'deg)'}
 function size(){let w=$('viewport').clientWidth,h=$('viewport').clientHeight;scale=Math.min(w/1440,h/810);if(w<760)scale=Math.max(scale,.62);$('screen').style.transform='scale('+scale+')';$('screen').style.left=Math.max(0,(w-1440*scale)/2)+'px';$('screen').style.top=Math.max(0,(h-810*scale)/2)+'px';$('viewport').style.overflow=w<760?'auto':'hidden'}
 window.addEventListener('resize',size);size();clock();updateAlarm();
-let n=0;setInterval(()=>{clock();if(!running)return;n++;for(const o of map.values()){if(o.type==='motor'){o.speed+=(o.run?o.setpoint-o.speed:-o.speed)*.18;o.amp=o.run?Math.max(0,15+o.speed*.95+Math.sin(n*.27+o.x)*2.1):0}else if(o.type==='valve'){o.value+=(o.setpoint-o.value)*.22}else if(o===tank){let incoming=[...map.values()].filter(m=>m.type==='motor'&&m.run).length;let target=40+incoming*.55;o.value+=((o.mode==='Manuell'?o.setpoint:target)-o.value)*.025}else if(o.mode==='Auto'){o.value=o.nominal+Math.sin(n*.13+o.x)*Math.max(.03,(o.max-o.min)*.008)}else{o.value+=(o.setpoint-o.value)*.12}updateObject(o)}
+let n=0;setInterval(()=>{clock();if(!running)return;n++;for(const o of map.values()){if(o.type==='motor'){o.speed+=(o.run?o.setpoint-o.speed:-o.speed)*.18;o.amp=o.run?Math.max(0,15+o.speed*.95+Math.sin(n*.27+o.x)*2.1):0}else if(o.type==='valve'){o.value+=(o.setpoint-o.value)*.22}else if(o===tank){let incoming=[...map.values()].filter(m=>m.type==='motor'&&m.run).length;let target=40+incoming*.55;o.value+=((o.mode==='Manuell'?o.setpoint:target)-o.value)*.025}else if(o.mode==='Auto'){o.value=Math.max(o.min,Math.min(o.max,o.nominal+Math.sin(n*.13+o.x)*Math.max(.03,(o.max-o.min)*.008)))}else{o.value+=(o.setpoint-o.value)*.12}updateObject(o)}
 levelBar.setAttribute('height',Math.max(0,94*tank.value/100));levelBar.setAttribute('y',581-Math.max(0,94*tank.value/100));let sample={};for(const o of map.values())sample[o.id]=o.type==='motor'?(o.run?o.speed:0):o.value;history.push(sample);if(history.length>60)history.shift();for(const f of faces.values())updateLive(f);},500);
 </script>
 </body>
