@@ -79,26 +79,30 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #009eb4;outline-
 .symbol .tag-text{font-size:9.5px;fill:#16353a!important}
 .symbol:hover .highlight,.symbol:focus .highlight,.symbol.active .highlight{opacity:1}
 .highlight{fill:none;stroke:#1698b0;stroke-width:1.6;stroke-dasharray:3 2;opacity:0;pointer-events:none}
-.symbol .meter-bg{fill:#e5e8e3;stroke:#8b9088;stroke-width:.65}
-.symbol .meter-value{font-size:10px;font-weight:bold;fill:#54824a!important;dominant-baseline:middle;text-anchor:end}
-.symbol .meter-unit{font-size:8.5px;fill:#4b544d!important;dominant-baseline:middle}
-.symbol .statebox{fill:#318b29;stroke:#6f7d67;stroke-width:.5}
-.symbol .manualflag{fill:#303330!important}
-.symbol .localflag{fill:#3699cb!important}
-.symbol .regvalue{fill:#184e96!important}
-.symbol .manualvalue{fill:#d85e10!important}
-.symbol .selector-core{fill:url(#greenMotor);stroke:#747874;stroke-width:.8}
-.symbol.off .selector-core{fill:url(#orangeSelector)}
-.symbol.fault .selector-core{fill:url(#redMotor)}
-.symbol .motor-readout{fill:#f4f4ef;stroke:#aaa9a1;stroke-width:.35}
+.symbol .meter-bg{fill:url(#readoutGradient);stroke:#858780;stroke-width:.7}
+.symbol .meter-value{font-size:11.5px;font-weight:bold;fill:#2c9b2d!important;dominant-baseline:middle;text-anchor:end}
+.symbol .meter-unit{font-size:8.6px;fill:#4b4d48!important;dominant-baseline:middle}
+.symbol .meter-unit-bg{fill:url(#unitGradient);stroke:#a5a7a0;stroke-width:.4}
+.symbol .statebox{fill:url(#autoFlag);stroke:#587b51;stroke-width:.65}
+.symbol .manualflag{fill:url(#manualFlag)!important;stroke:#777b77}
+.symbol .localflag{fill:url(#localFlag)!important;stroke:#1d848e}
+.symbol .stateletter{font-size:8px;fill:#102713!important;text-anchor:middle;dominant-baseline:middle;font-weight:bold}
+.symbol .reg-mode-letter{font-size:8px;fill:#102713!important}
+.symbol .regvalue{fill:#2348c3!important}
+.symbol .manualvalue{fill:#e07824!important}
+.symbol .tealvalue{fill:#218d94!important}
+.symbol .selector-core{fill:url(#greenMotor);stroke:#747874;stroke-width:.85}
+.symbol.off .selector-core,.symbol.fault .selector-core{fill:url(#orangeSelector)}
+.symbol .motor-readout{fill:#f4f4ef;stroke:none}
 .symbol .motor-percent{font-size:9px;fill:#3d3f38!important;dominant-baseline:middle}
-.symbol .disc-line{stroke:#3d6541;stroke-width:1;pointer-events:none}
+.symbol .disc-line{stroke:#34683a;stroke-width:1;pointer-events:none}
 .symbol.off .disc-line{stroke:#666b65}
-.symbol .indicator-letter{fill:#23842c!important;font-size:16px;font-weight:bold;text-anchor:middle;dominant-baseline:middle}
+.symbol .indicator-letter{fill:#278324!important;font-size:16px;font-weight:bold;text-anchor:middle;dominant-baseline:middle}
 .symbol.off .indicator-letter{fill:#777b75!important}
-.symbol.off .statebox{fill:#8c8f89}
-.symbol.fault .statebox{fill:#c94639}
-.symbol .stateletter{font-size:7px;fill:white!important;text-anchor:middle;dominant-baseline:middle}
+.symbol .alarmflag{display:none;pointer-events:none}
+.symbol.fault .alarmflag{display:block}
+.symbol .alarmflag rect{fill:url(#alarmFlag);stroke:#a44730;stroke-width:.6}
+.symbol .alarmflag text{fill:#fff!important;font-size:8px;font-weight:bold;text-anchor:middle;dominant-baseline:middle}
 .symbol .valvecore{fill:url(#greenMotor);stroke:#6f776e;stroke-width:1}
 .symbol.off .valvecore{fill:url(#greyMotor)}
 .symbol .instrument-core{fill:url(#metal);stroke:#737975;stroke-width:.75}
@@ -178,13 +182,20 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #009eb4;outline-
 <section id="process" aria-label="Processbild L4">
 <svg id="diagram" viewBox="0 0 1436 608" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-label="Simulerad materialhantering">
 <defs>
-<linearGradient id="greenMotor" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#80dd43"/><stop offset=".43" stop-color="#43bc2a"/><stop offset="1" stop-color="#279b25"/></linearGradient>
+<linearGradient id="greenMotor" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#70df30"/><stop offset=".43" stop-color="#47cd24"/><stop offset="1" stop-color="#36b81e"/></linearGradient>
 <linearGradient id="orangeSelector" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffc38d"/><stop offset=".45" stop-color="#ed804b"/><stop offset="1" stop-color="#e7481f"/></linearGradient>
 <linearGradient id="startButton" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e3f3d9"/><stop offset=".28" stop-color="#69be46"/><stop offset=".7" stop-color="#39a02d"/><stop offset="1" stop-color="#258c23"/></linearGradient>
 <linearGradient id="neutralButton" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fafbf8"/><stop offset="1" stop-color="#bfc3bb"/></linearGradient>
 <linearGradient id="greyMotor" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0f0ee"/><stop offset=".45" stop-color="#a7aaa6"/><stop offset="1" stop-color="#777b75"/></linearGradient>
 <linearGradient id="redMotor" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffc0ab"/><stop offset="1" stop-color="#db624f"/></linearGradient>
 <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e2e4e1"/><stop offset=".51" stop-color="#c1c4bf"/><stop offset="1" stop-color="#a8ada7"/></linearGradient>
+<linearGradient id="readoutGradient" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#eff1eb"/></linearGradient>
+<linearGradient id="unitGradient" x2="0" y2="1"><stop stop-color="#eaece6"/><stop offset="1" stop-color="#cfd2cd"/></linearGradient>
+<linearGradient id="autoFlag" x2="1" y2="1"><stop stop-color="#b3ef63"/><stop offset=".5" stop-color="#61d940"/><stop offset="1" stop-color="#339d24"/></linearGradient>
+<linearGradient id="manualFlag" x2="1" y2="1"><stop stop-color="#e0e1dc"/><stop offset="1" stop-color="#8f9690"/></linearGradient>
+<linearGradient id="localFlag" x2="1" y2="1"><stop stop-color="#b3f5f0"/><stop offset=".55" stop-color="#3ed2d8"/><stop offset="1" stop-color="#2aa9b6"/></linearGradient>
+<linearGradient id="alarmFlag" x2="0" y2="1"><stop stop-color="#ffac84"/><stop offset=".48" stop-color="#ec6940"/><stop offset="1" stop-color="#d53520"/></linearGradient>
+<linearGradient id="valveMetal" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#717771"/><stop offset=".5" stop-color="#e1e3df"/><stop offset="1" stop-color="#8c928b"/></linearGradient>
 <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L6,3 L0,6 Z" fill="#777b75" stroke="none"/></marker>
 </defs>
 <g id="static"></g><g id="objects"></g>
@@ -211,7 +222,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #009eb4;outline-
 <button class="classic" id="helpFooter" title="Hjälp">ⓘ</button>
 <button class="classic" id="full" title="Helskärm" aria-pressed="false">⛶</button>
 </div>
-<div class="info"><span class="led"></span><span class="offline-status">SIM • Fristående</span><span>v0.3.2</span></div>
+<div class="info"><span class="led"></span><span class="offline-status">SIM • Fristående</span><span>v0.4.0</span></div>
 </footer>
 </main></div></div><button id="mobileFull" class="classic" title="Helskärm">⛶ Helskärm</button>
 <script>
@@ -253,65 +264,83 @@ const originalTags={
 function tagOf(o){return originalTags[o.id]||'SIM '+o.id}
 function tagGroup(g,x,y,id,w){const tag=originalTags[id]||'SIM '+id;w=Math.max(w,tag.length*5.7+9);const origin=(g.getAttribute('transform')||'').match(/translate\(([-.0-9]+) ([-.0-9]+)\)/);if(origin){const bx=Number(origin[1]),by=Number(origin[2]);x=Math.max(w/2+2-bx,Math.min(1436-w/2-2-bx,x));y=Math.max(15-by,y)}const t=svg('g',{class:'tag'},g);svg('rect',{x:x-w/2,y:y-12,width:w,height:14,class:'tag-bg',rx:.5},t);txt(x,y-2,tag,{'text-anchor':'middle',class:'tag-text'},t);return t}
 function bind(o,g){o.g=g;g.classList.add('symbol');g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',tagOf(o)+' '+o.name);g.dataset.tag=o.id;g.dataset.displayTag=tagOf(o);g.classList.toggle('unverified',!originalTags[o.id]);g.addEventListener('click',e=>{e.stopPropagation();openFace(o,'large',e)});g.addEventListener('contextmenu',e=>{e.preventDefault();e.stopPropagation();openFace(o,'small',e)});g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openFace(o,e.shiftKey?'small':'large')}});let longTimer=null,pressed=false;g.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){pressed=false;longTimer=setTimeout(()=>{pressed=true;openFace(o,'small',e)},550)}});g.addEventListener('pointerup',e=>{clearTimeout(longTimer);if(pressed){e.preventDefault();g.addEventListener('click',ev=>{ev.stopImmediatePropagation()},{once:true,capture:true})}});g.addEventListener('pointercancel',()=>clearTimeout(longTimer));map.set(o.id,o);updateObject(o)}
+function statusFlag(g,r,large=false,alarm=true){
+ const f=large?10:9,x=-r-7,y=-r-9;
+ svg('rect',{x,y,width:f,height:f,class:'statebox'},g);
+ txt(x+f/2,y+f/2+.1,'A',{class:'stateletter',style:large?'font-size:9px':''},g);
+ if(alarm){const al=svg('g',{class:'alarmflag'},g);svg('rect',{x:x-f-1,y,width:f+1,height:f},al);txt(x-f/2-.5,y+f/2+.1,'A',{},al)}
+}
 let serial=0;
 function motor(x,y,name,opts={}){
  const id='L4-M'+String(++serial).padStart(3,'0'),o={id,type:'motor',name,x,y,mode:opts.mode||'Auto',initialMode:opts.mode||'Auto',local:!!opts.local,kind:opts.kind||'motor',run:opts.run!==false,initial:opts.run!==false,fault:opts.fault||false,speed:opts.speed||50,amp:opts.amp||72,setpoint:opts.speed||50,note:opts.note||'',value:0,nominal:opts.speed||50};
- const g=svg('g',{transform:'translate('+x+' '+y+')'},objects);const r=opts.large?15:12;svg('rect',{x:-r-6,y:-r-9,width:2*r+12,height:2*r+27,class:'hit'},g);
+ const g=svg('g',{transform:'translate('+x+' '+y+')'},objects);const r=opts.large?15:opts.radius||12;svg('rect',{x:-r-6,y:-r-9,width:2*r+12,height:2*r+27,class:'hit'},g);
  if(o.kind==='indicator'){txt(0,0,opts.glyph||'M',{class:'indicator-letter'},g)}
  else{
   svg('circle',{r,class:o.kind==='selector'?'selector-core':'motor-core'},g);
   if(o.kind==='disc'){svg('path',{d:opts.vertical?'M-4 -11 L-1 11 M4 -11 L1 11':'M-11 -3 L11 -1 M-11 3 L11 5',class:'disc-line',fill:'none'},g)}
-  else if(o.kind==='selector'){svg('path',{d:'M -4 -7 L 2 -2 L 1 1 L 7 8 L 3 8 L -4 1 L -6 -3 Z',fill:'#73351e',stroke:'#9a4030','stroke-width':.5},g)}
-  else{txt(0,-.8,'M',{class:'motor-letter',style:opts.large?'font-size:15px':''},g);if(opts.direction)svg('path',{d:opts.direction==='left'?'M2 5 L-3 8 L2 10':'M-2 5 L3 8 L-2 10',fill:'none',stroke:'#edf9e9','stroke-width':1.1},g)}
+  else if(o.kind==='selector'){svg('path',{d:'M -5 -8 L -1 -9 L 2 -3 L 0 -2 L 6 8 L -1 3 L 0 1 L -6 -5 Z',fill:'#c85327',stroke:'#73381d','stroke-width':1.1},g)}
+  else{txt(0,opts.direction?-2:-.8,'M',{class:'motor-letter',style:opts.large?'font-size:15px':''},g);if(opts.direction)svg('path',{d:opts.direction==='left'?'M3 5 L-4 8 L3 11':'M-3 5 L4 8 L-3 11',fill:'none',stroke:'#f9fff2','stroke-width':1.7,'stroke-linecap':'round','stroke-linejoin':'round'},g)}
  }
- if(o.kind!=='indicator'&&opts.showFlag!==false){const f=opts.large?10:8;svg('rect',{x:-r-7,y:-r-9,width:f,height:f,rx:0,class:'statebox'},g);txt(-r-7+f/2,-r-9+f/2,'A',{class:'stateletter',style:opts.large?'font-size:8px':''},g)}
+ if(o.kind!=='indicator'&&opts.showFlag!==false)statusFlag(g,r,opts.large);
  if(opts.showSpeed!==false&&o.kind==='motor'){svg('rect',{x:-r+1,y:r+4,width:2*r-2,height:13,class:'motor-readout'},g);txt(0,r+10,'',{class:'symbol-note',style:opts.large?'font-size:13px':''},g);txt(r+3,r+10,'%',{class:'motor-percent'},g)}
  svg('rect',{x:-r-2,y:-r-2,width:2*r+4,height:2*r+4,class:'highlight'},g);
  tagGroup(g,4,-r-11,id,67);bind(o,g);return o
 }
 let instrumentSerial=0;
 function meter(x,y,w,name,value,unit,min,max,opts={}){
- const type=opts.type||'meter',id='L4-'+(type==='regulator'?'C':'I')+String(++instrumentSerial).padStart(3,'0'),o={id,type,name,x,y,value,initial:value,unit,min,max,mode:opts.mode||'Auto',initialMode:opts.mode||'Auto',setpoint:opts.setpoint??value,nominal:value,decimals:opts.decimals};
- const g=svg('g',{transform:'translate('+x+' '+y+')'},objects);svg('rect',{x:-2,y:-10,width:w+4,height:24,class:'hit'},g);
+ const type=opts.type||'meter',id='L4-'+(type==='regulator'?'C':'I')+String(++instrumentSerial).padStart(3,'0'),o={id,type,name,x,y,value,initial:value,unit,min,max,mode:opts.mode||'Auto',initialMode:opts.mode||'Auto',setpoint:opts.setpoint??value,nominal:value,decimals:opts.decimals,valueStyle:opts.valueStyle};
+ const g=svg('g',{transform:'translate('+x+' '+y+')'},objects);
+ const showFlags=opts.showFlags!==false&&(type==='regulator'||opts.flags);
+ const top=showFlags?-10:0;
+ svg('rect',{x:-2,y:top-2,width:w+4,height:15-top,class:'hit'},g);
  svg('rect',{x:0,y:0,width:w,height:13,class:'meter-bg'},g);
- const unitW=Math.max(unit.length*5+5,10);svg('rect',{x:w-unitW,y:0,width:unitW,height:13,fill:'#cfd2cd',stroke:'#9ba099','stroke-width':.5},g);txt(w-unitW-3,7,'',{class:'meter-value'},g);txt(w-unitW+2,7,unit,{class:'meter-unit'},g);
- if(type==='regulator'||opts.flags){let cols=Math.max(5,Math.round(w/10));let cw=w/cols;for(let j=0;j<cols;j++){
- const cell=svg('rect',{x:j*cw,y:-9,width:cw,height:9,fill:j===2?'#369235':j===3?'#1e59a1':'#d7dbd5',stroke:'#8c928a','stroke-width':.45,class:j===2?'reg-mode':''},g);
- if(j===0)svg('path',{d:'M1 -6 h'+(cw-2)+' M1 -3 h'+(cw-2),stroke:'#717b72','stroke-width':.6},g);
- if(j===2||j===3)txt(j*cw+cw/2,-4.5,j===2?'A':(opts.external?'E':'I'),{class:j===2?'reg-mode-letter':'','font-size':7,'font-weight':700,'text-anchor':'middle','dominant-baseline':'middle',style:'fill:#fff'},g)
- }}
- svg('rect',{x:-2,y:type==='regulator'||opts.flags?-11:-2,width:w+4,height:type==='regulator'||opts.flags?26:17,class:'highlight'},g);tagGroup(g,w/2,-10,id,67);bind(o,g);return o
+ const unitW=Math.max(unit.length*5+5,Math.round(w*.34)),split=w-unitW;
+ svg('rect',{x:split,y:0,width:unitW,height:13,class:'meter-unit-bg'},g);
+ txt(split-3,7,'',{class:'meter-value'},g);txt(split+3,7,unit,{class:'meter-unit'},g);
+ if(showFlags){
+  const cols=opts.external?7:5,cw=w/cols,modeIndex=opts.external?2:1,sourceIndex=modeIndex+1;
+  for(let j=0;j<cols;j++){
+   const cls=j===modeIndex?'reg-mode':'';
+   const fill=j===modeIndex?'url(#autoFlag)':j===sourceIndex?(opts.external?'#235bb9':'url(#manualFlag)'):'url(#unitGradient)';
+   svg('rect',{x:j*cw,y:-9,width:cw,height:9,fill,stroke:'#888e86','stroke-width':.6,class:cls},g);
+   if(opts.external&&j===0)svg('path',{d:'M1 -4.5 h'+(cw-2),stroke:'#717b72','stroke-width':.65},g);
+   if(j===modeIndex||j===sourceIndex)txt(j*cw+cw/2,-4.5,j===modeIndex?'A':(opts.external?'E':'I'),{class:j===modeIndex?'reg-mode-letter':'','font-size':8,'font-weight':700,'text-anchor':'middle','dominant-baseline':'middle',style:j===sourceIndex&&opts.external?'fill:#fff':'fill:#202d22'},g);
+  }
+ }
+ svg('rect',{x:-2,y:top-1,width:w+4,height:16-top,class:'highlight'},g);
+ tagGroup(g,w/2,top-2,id,67);bind(o,g);return o
 }
 function valve(x,y,name,opts={}){
  const id='L4-V'+String(++instrumentSerial).padStart(3,'0');const o={id,type:'valve',name,x,y,run:true,initial:true,mode:'Auto',value:65,setpoint:65,nominal:65,unit:'%',min:0,max:100,initialMode:'Auto',neutral:!!opts.neutral};
- const g=svg('g',{transform:'translate('+x+' '+y+')'},objects);svg('rect',{x:-17,y:-18,width:34,height:36,class:'hit'},g);if(opts.disc){svg('circle',{r:12,class:'valvecore'},g);svg('path',{d:opts.vertical?'M-4 -11 L-1 11 M4 -11 L1 11':'M-11 -3 L11 -1 M-11 3 L11 5',class:'disc-line',fill:'none'},g)}else{svg('path',{d:'M -10 -6 L 10 6 L 10 -6 L -10 6 Z',class:'valvecore',style:opts.neutral?'fill:url(#greyMotor)':''},g);if(!opts.neutral)lineValve(g)}svg('rect',{x:-13,y:-15,width:26,height:28,class:'highlight'},g);tagGroup(g,0,-13,id,67);bind(o,g);return o
+ const g=svg('g',{transform:'translate('+x+' '+y+')'},objects);svg('rect',{x:-17,y:-18,width:34,height:36,class:'hit'},g);if(opts.disc){svg('circle',{r:12,class:'valvecore'},g);svg('path',{d:opts.vertical?'M-4 -11 L-1 11 M4 -11 L1 11':'M-11 -3 L11 -1 M-11 3 L11 5',class:'disc-line',fill:'none'},g);if(opts.flag)statusFlag(g,12,false,false)}else{svg('path',{d:'M -10 -6 L 0 0 L -10 6 Z M 10 -6 L 0 0 L 10 6 Z',class:'valvecore',style:opts.neutral?'fill:url(#valveMetal)':''},g);if(!opts.neutral)lineValve(g)}svg('rect',{x:-13,y:-15,width:26,height:28,class:'highlight'},g);tagGroup(g,0,-13,id,67);bind(o,g);return o
 }
 function lineValve(g){svg('path',{d:'M0 0 V-12 M-6 -12 Q0 -22 6 -12 Z',fill:'#b1b8b0',stroke:'#777d76','stroke-width':.7},g)}
 function updateObject(o){const g=o.g;if(!g)return;
  if(o.type==='motor'){g.classList.toggle('off',!o.run);g.classList.toggle('fault',!!o.fault);const note=g.querySelector('.symbol-note');if(note)note.textContent=o.run?Math.round(o.speed):'0';const letter=g.querySelector('.stateletter'),flag=g.querySelector('.statebox');if(letter)letter.textContent=o.local?'L':o.mode==='Auto'?'A':'M';if(flag){flag.classList.toggle('manualflag',!o.local&&o.mode!=='Auto');flag.classList.toggle('localflag',o.local)}}
- else if(o.type==='valve'){g.classList.toggle('off',o.setpoint===0)}
- else {const v=g.querySelector('.meter-value');v.textContent=Number(o.value).toFixed(o.decimals??(o.unit==='%'||o.unit==='°C'?1:2));v.classList.toggle('regvalue',o.type==='regulator'&&o.mode==='Auto');v.classList.toggle('manualvalue',o.type==='regulator'&&o.mode!=='Auto');const flag=g.querySelector('.reg-mode'),label=g.querySelector('.reg-mode-letter');if(flag)flag.setAttribute('fill',o.mode==='Auto'?'#359131':'#393c39');if(label)label.textContent=o.mode==='Auto'?'A':'M'}
+ else if(o.type==='valve'){g.classList.toggle('off',o.setpoint===0);const flag=g.querySelector('.statebox'),letter=g.querySelector('.stateletter');if(flag)flag.classList.toggle('manualflag',o.mode!=='Auto');if(letter)letter.textContent=o.mode==='Auto'?'A':'M'}
+ else {const v=g.querySelector('.meter-value');v.textContent=Number(o.value).toFixed(o.decimals??(o.unit==='%'||o.unit==='°C'?1:2));const style=o.valueStyle||(o.type==='regulator'?(o.mode==='Auto'?'blue':'orange'):'green');v.classList.toggle('regvalue',style==='blue');v.classList.toggle('manualvalue',style==='orange');v.classList.toggle('tealvalue',style==='teal');const flag=g.querySelector('.reg-mode'),label=g.querySelector('.reg-mode-letter');if(flag)flag.setAttribute('fill',o.mode==='Auto'?'url(#autoFlag)':'url(#manualFlag)');if(label)label.textContent=o.mode==='Auto'?'A':'M'}
 }
 function fmt(v,u){return Number(v).toFixed(u==='%'||u==='°C'?1:2)}
 // Standalone training diagram. Approved tag labels transcribed from the supplied image; no real control logic, network addresses, screenshots or operating data are included.
-txt(207,18,'HOMO BOTTEN',{'font-size':15,'font-weight':700,'text-anchor':'middle'});
+txt(207,18,'HOMO BOTTEN',{'font-size':16,'font-weight':600,'text-anchor':'middle'});
 groupBox(7,7,445,302,'');
 txt(102,34,'SÅG',{'font-size':9,'text-anchor':'middle'});txt(340,34,'TRUM',{'font-size':9,'text-anchor':'middle'});
-rect(86,39,28,66);rect(325,39,28,66);rect(86,199,28,72);rect(325,199,28,72);
-belt(43,124,367);belt(43,176,367);
-txt(204,120,'NORRA FLISREMMEN',{'font-size':10,'text-anchor':'middle'});txt(204,172,'SÖDRA FLISREMMEN',{'font-size':10,'text-anchor':'middle'});
-line('M100 105 V124');line('M338 105 V124');line('M100 176 V199');line('M338 176 V199');
-line('M410 133 H438 V155 H465');line('M410 185 H438 V155',true);
+rect(86,39,28,76);rect(325,39,28,76);rect(86,205,28,70);rect(325,205,28,70);
+for(const [x,y] of [[86,39],[325,39],[86,205],[325,205]])line('M '+x+' '+(y+28)+' L '+(x+28)+' '+(y+8)+' M '+x+' '+(y+42)+' L '+(x+28)+' '+(y+64),true);
+belt(43,124,367,'blank',22);belt(43,181,367,'blank',22);
+txt(252,138,'NORRA FLISREMMEN',{'font-size':10,'text-anchor':'middle'});txt(252,195,'SÖDRA FLISREMMEN',{'font-size':10,'text-anchor':'middle'});line('M320 135 H378');line('M320 192 H378');
+line('M100 115 V124');line('M338 115 V124');line('M100 203 V205');line('M338 203 V205');
+line('M410 135 H438 V155 H465');line('M410 192 H438 V155',true);
 line('M114 57 H147 V124',true);line('M353 57 H387 V124',true);
-line('M114 234 H146 V185',true);line('M353 234 H382 V185',true);
-line('M40 95 H65 V132');line('M40 245 H65 V185');
-txt(224,146,'ANDEL SÅGFLIS',{'font-size':9,'text-anchor':'middle','font-weight':700});txt(329,150,'STUPVAKT',{'font-size':9});txt(329,168,'STUPVAKT',{'font-size':9});
-action(196,26,90,'Kurva • SIM',()=>showTrend(map.get('L4-C001')));
+line('M114 234 H146 V203',true);line('M353 234 H382 V203',true);
+line('M40 95 H65 V135');line('M40 245 H65 V192');
+txt(224,155,'ANDEL SÅGFLIS',{'font-size':10,'text-anchor':'middle','font-weight':700});txt(329,157,'STUPVAKT',{'font-size':9});txt(329,175,'STUPVAKT',{'font-size':9});
+action(196,26,90,'Kurva 567',()=>showTrend(map.get('L4-C001')));
 for(const [x,y] of [[63,48],[295,48],[63,211],[295,211]])svg('rect',{x,y,width:9,height:11,fill:'#e5e6e1',stroke:'#9c9d97','stroke-width':.8});
-txt(100,284,'SÅG',{'font-size':10,'text-anchor':'middle'});txt(339,284,'TRUM',{'font-size':10,'text-anchor':'middle'});svg('path',{d:'M 69 57 H 84 M69 57 l7 -4 v8 z M 355 260 H 372 M372 260 l-7 -4 v8 z',stroke:'#f9faf7',fill:'#f9faf7','stroke-width':1.2});
+svg('path',{d:'M75 199 v-3 a4 4 0 0 1 8 0 v3 M73 199 h12 v8 h-12 z',fill:'none',stroke:'#444a43','stroke-width':1.2});txt(100,284,'SÅG',{'font-size':10,'text-anchor':'middle'});txt(339,284,'TRUM',{'font-size':10,'text-anchor':'middle'});svg('path',{d:'M 69 57 H 84 M69 57 l7 -4 v8 z M 355 260 H 372 M372 260 l-7 -4 v8 z',stroke:'#f9faf7',fill:'#f9faf7','stroke-width':1.2});
 
-motor(30,26,'Inmatningsdrift A',{showSpeed:false});motor(101,52,'Såg – övre drivning',{speed:46,direction:'left'});motor(101,89,'Såg – matarskruv',{speed:52,mode:'Manuell'});motor(101,215,'Såg – nedre matarskruv',{speed:41,mode:'Manuell'});motor(397,133,'Norra flisremmen',{speed:37,mode:'Manuell',showSpeed:false});motor(397,185,'Södra flisremmen',{speed:59,mode:'Manuell',showSpeed:false});motor(48,133,'Hjälpdrift 1',{run:false,showSpeed:false});motor(48,185,'Hjälpdrift 2',{run:false,showSpeed:false});motor(339,52,'Trummotor',{run:false,speed:42,local:true});motor(339,89,'Trum – övre matarskruv',{speed:60,mode:'Manuell'});motor(339,215,'Trum – nedre matarskruv',{speed:44,mode:'Manuell'});motor(438,28,'Avluftningsmotor',{showSpeed:false});motor(438,286,'Transportdrift D',{showSpeed:false});motor(101,259,'Såg – utmatningsmotor',{speed:35,direction:'left',showSpeed:false});
-meter(127,40,67,'Börvärde matning A',48.0,'%',0,100,{type:'regulator'});meter(127,65,67,'Hastighet A',28.0,'rpm',0,60);meter(127,86,67,'Belastning A',35.0,'%',0,100,{type:'regulator'});meter(222,157,69,'Belastning B',44.3,'%',0,100,{type:'regulator'});meter(360,40,68,'Flöde B',43,'%',0,100,{type:'regulator'});meter(360,66,68,'Hastighet B',24.0,'rpm',0,60);meter(222,272,74,'Utgående flöde',21,'t/h',0,65);valve(278,94,'Rund fördelningsindikering',{disc:true});
+motor(30,26,'Inmatningsdrift A',{showSpeed:false});motor(101,52,'Såg – övre drivning',{speed:46,direction:'left',showSpeed:false});motor(101,89,'Såg – matarskruv',{speed:52,mode:'Manuell'});motor(101,218,'Såg – nedre matarskruv',{speed:41,mode:'Manuell'});motor(397,135,'Norra flisremmen',{speed:37,mode:'Manuell',showSpeed:false});motor(397,192,'Södra flisremmen',{speed:59,mode:'Manuell',showSpeed:false});motor(48,135,'Hjälpdrift 1',{run:false,showSpeed:false});motor(48,192,'Hjälpdrift 2',{run:false,showSpeed:false});motor(339,52,'Trummotor',{run:false,speed:42,local:true});motor(339,89,'Trum – övre matarskruv',{speed:60,mode:'Manuell'});motor(339,218,'Trum – nedre matarskruv',{speed:44,mode:'Manuell'});motor(438,28,'Avluftningsmotor',{showSpeed:false});motor(438,286,'Transportdrift D',{showSpeed:false});motor(101,259,'Såg – utmatningsmotor',{speed:35,direction:'left',showSpeed:false});
+meter(127,45,77,'Börvärde matning A',48.0,'%',0,100,{type:'regulator'});meter(127,70,91,'Hastighet A',28.0,'rpm',0,60);meter(127,97,91,'Belastning A',35.0,'%',0,100,{type:'regulator',external:true,valueStyle:'orange'});meter(225,166,69,'Belastning B',44.3,'%',0,100,{type:'regulator',valueStyle:'teal'});meter(360,45,77,'Flöde B',43,'%',0,100,{type:'regulator'});meter(360,70,77,'Hastighet B',24.0,'rpm',0,60);meter(222,272,74,'Utgående flöde',21,'t/h',0,65);valve(278,108,'Rund fördelningsindikering',{disc:true,flag:true});
 txt(571,30,'VENTILATION',{'font-size':10});line('M555 27 H438');line('M466 155 H485 V77 H570',true);
 belt(485,77,215,'cross');motor(690,85,'Bandtransportör 1',{speed:47,mode:'Manuell'});
 belt(682,116,124,'cross');motor(795,125,'Bandtransportör 2',{speed:55,mode:'Manuell'});line('M690 95 V125 H682',true);line('M795 136 V151');line('M700 134 V151');meter(725,98,67,'Drifttemperatur',34,'°C',0,80);
@@ -323,8 +352,14 @@ belt(568,313,250,'cross',22);motor(805,324,'Bandtransportör 5',{speed:58,large:
 belt(568,365,250,'blank',22);motor(805,376,'Bandtransportör 6',{speed:45,showSpeed:false,showFlag:false,large:true});line('M685 335 V365');meter(620,369,88,'Motorbelastning',42.3,'% A',0,100,{decimals:2});
 belt(835,344,119,'cross',22);motor(944,355,'Sidotransport 1',{speed:48});txt(944,383,'LINJE 3',{'text-anchor':'middle','font-size':10});line('M835 355 H806 V365');
 line('M567 162 H540 V492');line('M568 271 H555 V492');
-belt(953,58,114);motor(1054,67,'Fördelare A',{speed:51,direction:'right',showSpeed:false});belt(937,92,90);motor(1016,101,'Fördelare B',{speed:44});line('M1054 78 V92 H1027');line('M1067 67 H1100 V175 H818',true);meter(846,64,70,'Fördröjning',0,'s',0,30);txt(920,75,'STUPVAKT',{'font-size':10});line('M1016 112 V137');txt(1021,149,'UT',{'font-size':10});
-groupBox(7,314,397,175,'ÖVRIGA DRIFTER');const extra=['Skräptransportör kortare rem','Skräptransportör längre rem','Smörjsystem avskiljning','Magnet före avskiljning','Metalldetektor','Stenfälla'];extra.forEach((s,i)=>{txt(17,344+i*24,s.toUpperCase(),{'font-size':10});if(i<4)motor(369,338+i*24,s,{run:i===3,showSpeed:false,kind:i===1||i===2?'selector':'motor',mode:i===1||i===2?'Manuell':'Auto',local:i===0||i===3})});
+belt(964,58,130,'blank',23);line('M1009 69 H977');line('M1051 69 H1082');
+svg('path',{d:'M1005 69 H990 M990 69 l7 -3.8 v7.6 Z',fill:'#f8faf2',stroke:'#f8faf2','stroke-width':1.2});
+motor(1029,69,'Fördelare A',{speed:51,direction:'right',showSpeed:false,large:true});belt(938,94,83,'blank',22);
+motor(979,105,'Fördelare B',{speed:44,large:true});line('M978 81 V94');
+line('M818 162 H1109 V36 H1029 V54');line('M1057 81 V99');
+svg('path',{d:'M1045 101 L1057 108 L1069 101 M1057 108 V118',fill:'none',stroke:'#747974','stroke-width':1});
+txt(1035,116,'UT',{'font-size':10});meter(824,64,70,'Fördröjning',0,'s',0,30);txt(898,74,'STUPVAKT',{'font-size':10});
+groupBox(7,314,397,175,'ÖVRIGA DRIFTER');const extra=['Skräptransportör kortaremmen','Skräptransportör långaremmen','Smörjsystem avskiljning','Magnet före avskiljning','Metalldetektor','Stenfälla'];extra.forEach((s,i)=>{txt(17,344+i*24,s.toUpperCase(),{'font-size':10});if(i<4)motor(369,338+i*24,s,{run:i===3,fault:i===1,showSpeed:false,kind:i===1||i===2?'selector':'motor',mode:i===1||i===2?'Manuell':'Auto',local:i===0||i===3})});
 groupBox(7,496,397,100,'MÄTVÄRDEN');
 txt(17,527,'FLISFUKT',{'font-size':10});meter(127,516,76,'Materialfukt',32,'%',0,100);txt(17,550,'FÖRORENINGAR',{'font-size':10});meter(127,539,76,'Fördelning',2.2,'%',0,100);txt(17,573,'MASSFLÖDE',{'font-size':10});meter(127,562,76,'Massflöde',15.8,'t/h',0,60);txt(225,527,'UTGÅENDE FLÖDE',{'font-size':10});meter(248,539,76,'Utgående flöde',14.3,'t/h',0,60);
 belt(511,492,472,'blank',22);line('M740 503 H947');motor(640,474,'Transportsystem A',{showSpeed:false,large:true});motor(970,501,'Långa remmen',{speed:67,mode:'Manuell'});txt(604,506,'LÅNGA REMMEN',{'font-size':11});line('M983 501 V536 H1085');
@@ -334,20 +369,20 @@ svg('path',{d:'M1237 483 L1264 459 H1330 L1357 483 V585 H1237 Z',class:'equipmen
 rect(1347,487,9,94);svg('line',{x1:1347,y1:498,x2:1347,y2:511,stroke:'#b54f2d','stroke-width':1.3});svg('line',{x1:1347,y1:530,x2:1347,y2:542,stroke:'#d6c03a','stroke-width':1.1});const levelBar=rect(1348,539,7,41);levelBar.setAttribute('style','fill:#59ac47;stroke:none');line('M1357 520 H1374',true);const tank=meter(1365,512,69,'Buffertnivå',55,'%',0,100,{flags:true});meter(1262,587,76,'Produktion',18.4,'t/h',0,70,{flags:true,decimals:1});txt(1255,601,'PRODUKTION',{'font-size':9,'text-anchor':'end'});meter(1360,418,65,'Bufferttemperatur',24.2,'°C',0,80);valve(1315,416,'Spjäll buffert',{disc:true,vertical:true});line('M1315 428 V459',true);txt(1428,455,'SIDOFLÖDE',{'font-size':8,'text-anchor':'end'});line('M1422 459 H1335',true)
 action(536,537,105,'Startvarning|Homostack',()=>toast('Simulerad startvarning A'));action(536,570,105,'Startvarning|Sållhus',()=>toast('Simulerad startvarning B'));
 action(654,537,145,'GS HOMO TILL SÅLL',()=>groupStart(1,8),true);action(654,570,145,'GS SÅLL TILL KOK4',()=>groupStart(9,18),true);
-meter(77,140,68,'Transport A - flöde',17.2,'t/h',0,60);
-meter(77,191,68,'Transport B - flöde',18.7,'t/h',0,60);
-meter(129,207,70,'Matning A - belastning',24.3,'%',0,100,{type:'regulator'});
-meter(129,226,70,'Matning A - hastighet',23.2,'rpm',0,60);
-meter(360,207,69,'Matning B - belastning',52.1,'%',0,100,{type:'regulator'});
-meter(360,227,69,'Matning B - hastighet',31.6,'rpm',0,60);
-meter(161,157,54,'Transport A - fördelning',34.7,'%',0,100,{type:'regulator'});
-meter(283,252,65,'Inmatning B - flöde',18.4,'t/h',0,70);
+meter(77,133,98,'Transport A - flöde',17.2,'t/h',0,60,{flags:true,external:true,decimals:1});
+meter(77,190,98,'Transport B - flöde',18.7,'t/h',0,60,{flags:true,external:true,decimals:1});
+meter(129,209,90,'Matning A - belastning',24.3,'%',0,100,{type:'regulator',showFlags:false,valueStyle:'green',decimals:2});
+meter(129,222,90,'Matning A - hastighet',23.2,'rpm',0,60,{decimals:2});
+meter(360,209,77,'Matning B - belastning',52.1,'%',0,100,{type:'regulator',showFlags:false,valueStyle:'green',decimals:2});
+meter(360,222,77,'Matning B - hastighet',31.6,'rpm',0,60,{decimals:2});
+meter(150,166,68,'Transport A - fördelning',34.7,'%',0,100,{type:'regulator'});
+meter(360,244,77,'Inmatning B - flöde',18.4,'t/h',0,70);
 motor(28,289,'Såg – hjälpmotor',{showSpeed:false});
 motor(339,259,'Trum – utmatningsmotor',{direction:'right',showSpeed:false});
 belt(430,151,104,'blank');motor(520,161,'Samlingsrem',{mode:'Manuell',showSpeed:false});
 motor(520,198,'Trumflis – hjälpmotor',{run:false,showSpeed:false});
 motor(36,89,'Såg – rund indikering A',{kind:'disc',showSpeed:false});
-motor(210,247,'Såg – rund indikering B',{kind:'disc',showSpeed:false});
+motor(210,252,'Såg – rund indikering B',{kind:'disc',showSpeed:false});
 motor(278,250,'Trum – rund indikering B',{kind:'disc',showSpeed:false});
 motor(555,27,'Ventilation – rund indikering',{kind:'disc',showSpeed:false,run:false});
 motor(369,434,'Metalldetektor',{kind:'indicator',glyph:'M',showSpeed:false});
@@ -356,8 +391,8 @@ txt(501,221,'TRUMFLIS',{'font-size':10,'text-anchor':'middle','font-weight':700}
 meter(432,153,70,'Samlingsrem – flöde',29.5,'t/h',0,100,{flags:true,external:true});
 meter(469,239,67,'Beräknat flöde',31.1,'t/h',0,100);
 txt(574,405,'UT',{'font-size':9});line('M585 387 V395');svg('path',{d:'M579 398 L585 402 L591 398 M585 402 V410',fill:'none',stroke:'#757a73','stroke-width':.8});
-meter(235,70,62,'Fördelning – börvärde',48,'%',0,100,{type:'regulator',mode:'Manuell',external:true});
-meter(360,96,68,'Trum – fördelning',37.2,'%',0,100,{type:'regulator'});
+meter(235,75,77,'Fördelning – börvärde',48,'%',0,100,{type:'regulator',external:true,valueStyle:'orange',decimals:0});
+meter(360,97,77,'Trum – fördelning',37.2,'%',0,100,{type:'regulator'});
 // A separate layer for faceplates ensures hovering never changes diagram geometry.
 function toast(s){$('toast').textContent=s;$('toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('visible'),2200)}
 function groupStart(a,b){let motors=[...map.values()].filter(o=>o.type==='motor');motors.slice(a-1,b).forEach(o=>{if(!o.fault){o.run=true;updateObject(o);refreshFaces(o)}});toast('Simulerad gruppstart')}
